@@ -42,6 +42,7 @@
                 'hue_backend_theme/static/src/components/app_menu/menu_order.css',
                 'hue_backend_theme/static/src/layout/style/layout_style.scss',
                 'hue_backend_theme/static/src/components/app_menu/search_apps.js',
+                'hue_backend_theme/static/src/layout/style/odoo20_ui.scss',
                 'hue_backend_theme/static/src/home/home_background.scss',
                 'hue_backend_theme/static/src/home/home_background.js',
         ],
