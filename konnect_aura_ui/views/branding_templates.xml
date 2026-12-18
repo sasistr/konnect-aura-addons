@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Browser tab: Konnect Aura name and icon instead of Odoo's, on every page that does not set its own -->
+    <template id="branding_layout" inherit_id="web.layout" name="Konnect Aura Tab Title and Icon">
+        <xpath expr="//title" position="attributes">
+            <attribute name="t-esc">title or 'Konnect Aura'</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">x_icon or '/konnect_aura_ui/static/description/icon.png'</attribute>
+            <attribute name="type">image/png</attribute>
+        </xpath>
+    </template>
+</odoo>

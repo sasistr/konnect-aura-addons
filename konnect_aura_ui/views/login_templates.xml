@@ -44,7 +44,7 @@
                             </div>
                             <div class="ka-auth-foot" t-if="not disable_footer">
                                 <a t-if="not disable_database_manager" href="/web/database/manager">Manage databases</a>
-                                <a href="https://www.odoo.com?utm_source=db&amp;utm_medium=auth" target="_blank" rel="noopener">Powered by Odoo</a>
+                                <span>&#169; <t t-esc="ka_company_name"/></span>
                             </div>
                         </section>
 

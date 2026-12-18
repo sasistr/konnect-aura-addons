@@ -47,6 +47,11 @@ def _dress(html, manage):
     html = html.replace('</head>', _HEAD + '</head>', 1)
     html = re.sub(r'<body([^>]*)>', r'<body\1 class="ka-db">' + _DECOR, html, count=1)
     html = _LOGO.sub(_ka_header(manage), html, count=1)
+    # Konnect Aura name and icon in the browser tab
+    html = html.replace('<title>Odoo</title>', '<title>Konnect Aura</title>', 1)
+    html = html.replace('href="/web/static/img/favicon.ico" type="image/x-icon"',
+                        'href="/konnect_aura_ui/static/description/icon.png" type="image/png"', 1)
+    html = html.replace('your Odoo database manager is not protected', 'your database manager is not protected', 1)
     return html
 
 

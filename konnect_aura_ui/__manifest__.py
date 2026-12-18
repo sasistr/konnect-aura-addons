@@ -9,6 +9,8 @@
         * Full backend theme: blue top bar, full-screen app launcher with app icons, rounded
           control panel, lists, kanban, forms, status bar, chatter, settings and dialogs.
         * Database manager and selector pages in the same design.
+        * Konnect Aura name and icon in the browser tab instead of Odoo; Odoo's help links
+          (Documentation, Support, Odoo.com account) are hidden from the user menu.
         The company name shown on the login page comes from the company (res.company).
     """,
     'author': 'Konnect Aura',
@@ -18,6 +20,7 @@
     'depends': ['web', 'auth_signup'],
     'data': [
         'views/login_templates.xml',
+        'views/branding_templates.xml',
     ],
     'assets': {
         # brand colours: loaded before Odoo's own (!default) variables so they win
@@ -31,10 +34,8 @@
         'web.assets_backend': [
             'konnect_aura_ui/static/src/scss/fonts.scss',
             'konnect_aura_ui/static/src/scss/backend.scss',
-        ],
-        # app launcher with icons (OWL template extension)
-        'web.assets_qweb': [
-            'konnect_aura_ui/static/src/xml/navbar.xml',
+            # app icons in the launcher and the tab title, added at run time (no template changes)
+            'konnect_aura_ui/static/src/js/backend.js',
         ],
         'web.assets_frontend': [
             'konnect_aura_ui/static/src/scss/fonts.scss',
