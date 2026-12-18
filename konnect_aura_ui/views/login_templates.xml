@@ -96,7 +96,7 @@
                 <a class="ka-forgot" t-attf-href="/web/reset_password?{{ keep_query() }}" data-ka-swap="">Forgot password?</a>
             </div>
         </xpath>
-        <xpath expr="//div[hasclass('oe_login_buttons')]/button[@type='submit'][1]" position="replace">
+        <xpath expr="//div[contains(@t-attf-class, 'oe_login_buttons')]/button[@type='submit'][not(@name)]" position="replace">
             <button type="submit" class="btn btn-primary btn-block">Sign in</button>
         </xpath>
     </template>
