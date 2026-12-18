@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_employee_form_ribs_lock" model="ir.ui.view">
+        <field name="name">hr.employee.form.ribs.lock</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="ribs_timesheet_compliance" string="Timesheet Compliance" groups="hr.group_hr_user">
+                    <div class="alert alert-danger" role="alert" invisible="not is_timesheet_locked">
+                        Timesheet locked since <field name="timesheet_locked_since" readonly="1" class="oe_inline" />
+                        (<field name="timesheet_missing_days" readonly="1" class="oe_inline" /> working days missing).
+                    </div>
+                    <group>
+                        <group>
+                            <field name="is_timesheet_locked" />
+                            <field name="last_timesheet_date" />
+                            <field name="timesheet_missing_days" />
+                        </group>
+                        <group>
+                            <field name="unlock_grace_until" />
+                            <field name="timesheet_lock_exempt" />
+                            <button name="action_ribs_unlock_now" type="object" string="Unlock Now (24h)"
+                                    class="btn-secondary" invisible="not is_timesheet_locked" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_locked_employees" model="ir.actions.act_window">
+        <field name="name">Locked Employees</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_timesheet_locked', '=', True)]</field>
+    </record>
+</odoo>

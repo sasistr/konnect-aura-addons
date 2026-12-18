@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Website assistant: floating button + chat panel on every website page.
+         Answers come from /ka/bot/ask (Website > Configuration > Website Assistant). -->
+    <template id="ka_bot" name="Konnect Aura Website Assistant" inherit_id="web.frontend_layout">
+        <xpath expr="//div[@id='wrapwrap']" position="after">
+            <t t-if="website and not (request and request.httprequest.args.get('enable_editor'))">
+                <t t-set="ka_bot_company" t-value="website.company_id.name"/>
+                <div class="ka-bot" data-ka-bot="">
+                    <button type="button" class="ka-bot-fab" aria-expanded="false" aria-controls="ka-bot-panel">
+                        <span class="ka-bot-fab-ring" aria-hidden="true"/>
+                        <t t-call="konnect_aura_website.ka_symbol" ka_symbol_class="'ka-bot-fab-symbol'"/>
+                        <i class="oi ka-bot-fab-close" data-icon="close" aria-hidden="true"/>
+                        <span class="ka-bot-fab-label">Ask us anything</span>
+                    </button>
+                    <section id="ka-bot-panel" class="ka-bot-panel" role="dialog" aria-label="Chat with us" aria-hidden="true">
+                        <header class="ka-bot-head">
+                            <span class="ka-bot-avatar"><t t-call="konnect_aura_website.ka_symbol"/></span>
+                            <div>
+                                <strong><t t-out="ka_bot_company"/> Assistant</strong>
+                                <small><i/>Online · instant answers</small>
+                            </div>
+                            <button type="button" class="ka-bot-x" aria-label="Close chat"><i class="oi" data-icon="close"/></button>
+                        </header>
+                        <div class="ka-bot-log" aria-live="polite">
+                            <div class="ka-bot-msg ka-bot-msg-bot">
+                                Hi! I'm the <t t-out="ka_bot_company"/> assistant. Ask me about our services, Odoo ERP, pricing, timelines or support.
+                            </div>
+                        </div>
+                        <div class="ka-bot-chips">
+                            <t t-foreach="request.env['ka.bot.answer'].sudo().search([('suggest', '=', True)], limit=4)" t-as="ka_suggestion">
+                                <button type="button" class="ka-bot-chip" t-att-data-q="ka_suggestion.name" t-out="ka_suggestion.name"/>
+                            </t>
+                        </div>
+                        <form class="ka-bot-form" autocomplete="off">
+                            <input type="text" name="q" maxlength="300" placeholder="Type your question…" aria-label="Your question"/>
+                            <button type="submit" aria-label="Send"><i class="oi" data-icon="arrow_upward"/></button>
+                        </form>
+                        <a href="/contactus" class="ka-bot-human">Prefer a person? Contact the team</a>
+                    </section>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

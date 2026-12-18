@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ka_bot_answer_view_list" model="ir.ui.view">
+        <field name="name">ka.bot.answer.list</field>
+        <field name="model">ka.bot.answer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="keywords"/>
+                <field name="suggest"/>
+                <field name="hit_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ka_bot_answer_view_form" model="ir.ui.view">
+        <field name="name">ka.bot.answer.form</field>
+        <field name="model">ka.bot.answer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="keywords" placeholder="price, cost, quote, how much"/>
+                        <field name="answer" placeholder="Use {company} for the company name."/>
+                        <field name="link_url" placeholder="/contactus"/>
+                        <field name="link_label"/>
+                        <field name="suggest"/>
+                        <field name="hit_count"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ka_bot_answer_view_search" model="ir.ui.view">
+        <field name="name">ka.bot.answer.search</field>
+        <field name="model">ka.bot.answer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="keywords"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="ka_bot_answer_action" model="ir.actions.act_window">
+        <field name="name">Assistant Answers</field>
+        <field name="res_model">ka.bot.answer</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add an answer for the website assistant</p>
+            <p>Each answer has keywords; the chat replies with the answer whose keywords best match the visitor's question.</p>
+        </field>
+    </record>
+
+    <record id="ka_bot_question_view_list" model="ir.ui.view">
+        <field name="name">ka.bot.question.list</field>
+        <field name="model">ka.bot.question</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="false" decoration-muted="done">
+                <field name="create_date" string="Asked on"/>
+                <field name="question"/>
+                <field name="website_id" optional="hide"/>
+                <field name="done"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ka_bot_question_action" model="ir.actions.act_window">
+        <field name="name">Unanswered Questions</field>
+        <field name="res_model">ka.bot.question</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_todo': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No unanswered questions yet</p>
+            <p>Questions the website assistant could not answer appear here, so you can add answers for them.</p>
+        </field>
+    </record>
+
+    <record id="ka_bot_question_view_search" model="ir.ui.view">
+        <field name="name">ka.bot.question.search</field>
+        <field name="model">ka.bot.question</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="question"/>
+                <filter name="todo" string="To handle" domain="[('done', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <menuitem id="ka_bot_menu" name="Website Assistant" parent="website.menu_website_global_configuration" sequence="90"/>
+    <menuitem id="ka_bot_answer_menu" name="Answers" parent="ka_bot_menu" action="ka_bot_answer_action" sequence="1"/>
+    <menuitem id="ka_bot_question_menu" name="Unanswered Questions" parent="ka_bot_menu" action="ka_bot_question_action" sequence="2"/>
+</odoo>

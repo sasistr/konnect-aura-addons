@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Project Task Form View -->
+    <record id="view_task_form_inherit_timer" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.timer</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']" position="attributes">
+                <attribute name="domain">[('last_update_status', '=', 'on_track')]</attribute>
+                <attribute name="groups">base.group_system</attribute>
+            </xpath>
+            <!-- Timer Toggle -->
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <label for="task_timer"/>
+                <div class="o_row">
+                    <field name="task_timer" widget="boolean_toggle" invisible="True"/>
+                </div>
+
+                <field name="show_timer" invisible="True"/>
+                <field name="is_user_working" invisible="True"/>
+
+                <label for="duration" invisible="show_timer != True"/>
+
+                <div>
+                    <field name="duration"
+                           id="duration"
+                           widget="task_timer"
+                           style="color:red;"
+                           invisible="show_timer != True"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='timesheet_ids']/list/field[@name='unit_amount']" position="before">
+                <field name="date_start" string="Start time"/>
+                <field name="date_end" string="End time"/>
+            </xpath>
+	        <xpath expr="//field[@name='timesheet_ids']/list/field[@name='unit_amount']" position="attributes">
+            	<attribute name="readonly">1</attribute>
+            </xpath>
+
+
+        </field>
+    </record>
+    <!-- Odoo 20: the task kanban card no longer shows project_id, so the
+         former view_task_kanban_inherit_timer restriction was dropped. -->
+
+
+    <!-- Timesheet Tree View (Odoo 19 compatible) -->
+    <record id="view_timesheet_tree_inherit_timer" model="ir.ui.view">
+        <field name="name">account.analytic.line.tree.inherit.timer</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='unit_amount']" position="before">
+                <field name="date_start" string="Start Time"/>
+                <field name="date_end" string="End Time"/>
+                <field name="timer_duration" column_invisible="True"/>
+            </xpath>
+        
+            <xpath expr="//field[@name='unit_amount']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="attributes">
+                <attribute name="domain">[('last_update_status', '=', 'on_track')]</attribute>
+                <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='task_id']" position="attributes">
+                <attribute name="required">1</attribute>
+                <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+            </xpath>
+
+           
+
+        </field>
+    </record>
+
+    <record id="view_timesheet_form_inherit_timer" model="ir.ui.view">
+        <field name="name">account.analytic.line.form.inherit.timer</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add fields before unit_amount -->
+            <xpath expr="//field[@name='unit_amount']" position="before">
+                <field name="date_start" string="Start Time"/>
+                <field name="date_end" string="End Time"/>
+                <field name="timer_duration" invisible="0"/>
+            </xpath>
+
+            <!-- Make unit_amount readonly -->
+            <xpath expr="//field[@name='unit_amount']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="attributes">
+                <attribute name="required">1</attribute>
+                <attribute name="domain">[('last_update_status', '=', 'on_track')]</attribute>
+                <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='task_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+                <attribute name="required">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

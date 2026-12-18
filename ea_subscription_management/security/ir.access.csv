@@ -1,0 +1,22 @@
+id,name,model_id,group_id/id,operation,domain
+access_sale_subscription_template_manager,sale.subscription.template.manager,sale.subscription.template,sales_team.group_sale_manager,crud,
+access_sale_subscription_template_user,sale.subscription.template.user,sale.subscription.template,sales_team.group_sale_salesman,crud,
+access_sale_subscription_template_base_user,sale.subscription.template.base.user,sale.subscription.template,base.group_user,r,
+access_sale_subscription_manager,sale.subscription.manager,sale.subscription,sales_team.group_sale_manager,crud,
+access_sale_subscription_user,sale.subscription.user,sale.subscription,sales_team.group_sale_salesman,crud,
+access_sale_subscription_base_user,sale.subscription.base.user,sale.subscription,base.group_user,r,
+access_sale_subscription_close_reason_manager,sale.subscription.close.reason.manager,sale.subscription.close.reason,sales_team.group_sale_manager,crud,
+access_sale_subscription_close_reason_user,sale.subscription.close.reason.user,sale.subscription.close.reason,sales_team.group_sale_salesman,crud,
+access_sale_subscription_close_reason_base_user,sale.subscription.close.reason.base.user,sale.subscription.close.reason,base.group_user,r,
+access_sale_subscription_stage_manager,sale.subscription.stage.manager,sale.subscription.stage,sales_team.group_sale_manager,crud,
+access_sale_subscription_stage_user,sale.subscription.stage.user,sale.subscription.stage,sales_team.group_sale_salesman,crud,
+access_sale_subscription_stage_base_user,sale.subscription.stage.base.user,sale.subscription.stage,base.group_user,r,
+access_sale_subscription_line_manager,sale.subscription.line.manager,sale.subscription.line,sales_team.group_sale_manager,crud,
+access_sale_subscription_line_user,sale.subscription.line.user,sale.subscription.line,sales_team.group_sale_salesman,crud,
+access_sale_subscription_line_base_user,sale.subscription.line.base.user,sale.subscription.line,base.group_user,r,
+access_sale_subscription_tag_manager,sale.subscription.tag.manager,sale.subscription.tag,sales_team.group_sale_manager,crud,
+access_sale_subscription_tag_user,sale.subscription.tag.user,sale.subscription.tag,sales_team.group_sale_salesman,crud,
+access_sale_subscription_tag_base_user,sale.subscription.tag.base.user,sale.subscription.tag,base.group_user,r,
+access_close_subscription_user,Close subscription access,close.reason.wizard,base.group_user,crud,
+subscription_comp_rule,Subscription multi-company,sale.subscription,,crud,"[('company_id', 'in', company_ids + [False])]"
+subscription_line_comp_rule,Subscription Line multi-company,sale.subscription.line,,crud,"[('company_id', 'in', company_ids + [False])]"

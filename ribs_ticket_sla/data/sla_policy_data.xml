@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Default SLA targets in WORKING hours (9:30-18:30 = 8 h per day). Edit freely. -->
+<odoo noupdate="1">
+    <record id="sla_bug_urgent" model="ribs.ticket.sla.policy"><field name="ticket_category">bug</field><field name="ticket_priority">urgent</field><field name="response_hours">0.5</field><field name="resolution_hours">2</field><field name="sequence">1</field></record>
+    <record id="sla_bug_high" model="ribs.ticket.sla.policy"><field name="ticket_category">bug</field><field name="ticket_priority">high</field><field name="response_hours">1</field><field name="resolution_hours">4</field><field name="sequence">2</field></record>
+    <record id="sla_bug_medium" model="ribs.ticket.sla.policy"><field name="ticket_category">bug</field><field name="ticket_priority">medium</field><field name="response_hours">2</field><field name="resolution_hours">8</field><field name="sequence">3</field></record>
+    <record id="sla_bug_low" model="ribs.ticket.sla.policy"><field name="ticket_category">bug</field><field name="ticket_priority">low</field><field name="response_hours">4</field><field name="resolution_hours">16</field><field name="sequence">4</field></record>
+    <record id="sla_support_urgent" model="ribs.ticket.sla.policy"><field name="ticket_category">support</field><field name="ticket_priority">urgent</field><field name="response_hours">0.5</field><field name="resolution_hours">2</field><field name="sequence">5</field></record>
+    <record id="sla_support_high" model="ribs.ticket.sla.policy"><field name="ticket_category">support</field><field name="ticket_priority">high</field><field name="response_hours">1</field><field name="resolution_hours">4</field><field name="sequence">6</field></record>
+    <record id="sla_support_any" model="ribs.ticket.sla.policy"><field name="ticket_category">support</field><field name="response_hours">2</field><field name="resolution_hours">8</field><field name="sequence">7</field></record>
+    <record id="sla_new_requirement" model="ribs.ticket.sla.policy"><field name="ticket_category">new_requirement</field><field name="response_hours">4</field><field name="resolution_hours">24</field><field name="sequence">8</field></record>
+    <record id="sla_change_request" model="ribs.ticket.sla.policy"><field name="ticket_category">change_request</field><field name="response_hours">4</field><field name="resolution_hours">24</field><field name="sequence">9</field></record>
+    <record id="sla_development" model="ribs.ticket.sla.policy"><field name="ticket_category">development</field><field name="response_hours">8</field><field name="resolution_hours">40</field><field name="sequence">10</field></record>
+    <record id="sla_meeting" model="ribs.ticket.sla.policy"><field name="ticket_category">meeting</field><field name="response_hours">4</field><field name="resolution_hours">8</field><field name="sequence">11</field></record>
+</odoo>

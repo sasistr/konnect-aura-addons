@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_ticket_config_form" model="ir.ui.view">
+        <field name="name">ribs.ticket.config.form</field>
+        <field name="model">ribs.ticket.config</field>
+        <field name="arch" type="xml">
+            <form string="Tickets &amp; SLA Settings">
+                <p class="text-muted">Settings of company <field name="company_id" readonly="1" class="oe_inline" />
+                    (switch company at the top right to configure another one).</p>
+                <group>
+                    <group string="Tickets &amp; SLA">
+                        <field name="ribs_ticket_project_id" />
+                        <field name="company_calendar_id" readonly="1" />
+                        <field name="ribs_ticket_calendar_id" placeholder="Company working hours" />
+                        <field name="ribs_sla_warning_pct" />
+                    </group>
+                    <group string="Calendar Rules">
+                        <field name="ribs_first_saturday_off" />
+                        <field name="ribs_month_first_mode" />
+                        <field name="ribs_month_first_leave_type_id" invisible="ribs_month_first_mode != 'leave_type'"
+                               required="ribs_month_first_mode == 'leave_type'" />
+                    </group>
+                    <group string="3-Day Timesheet Lock">
+                        <field name="ribs_lock_enabled" />
+                        <field name="ribs_lock_days" invisible="not ribs_lock_enabled" />
+                        <field name="ribs_lock_min_hours" invisible="not ribs_lock_enabled" />
+                        <field name="ribs_lock_start_date" invisible="not ribs_lock_enabled" />
+                        <field name="ribs_unlock_grace_hours" invisible="not ribs_lock_enabled" />
+                    </group>
+                </group>
+                <p class="text-muted small">
+                    Outlook: configure the mailbox in Settings &gt; Technical &gt; Incoming Mail Servers
+                    (Server Type "Outlook OAuth Authentication") with "Create a New Record" =
+                    <b>Ticket Email (Triage Queue)</b>. Mail is fetched every 5 minutes.
+                </p>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary" />
+                    <button name="action_generate_first_saturdays" type="object" string="Save &amp; Generate 1st Saturdays (12 months)"
+                            invisible="not ribs_first_saturday_off" />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ticket_config" model="ir.actions.act_window">
+        <field name="name">Tickets &amp; SLA Settings</field>
+        <field name="res_model">ribs.ticket.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

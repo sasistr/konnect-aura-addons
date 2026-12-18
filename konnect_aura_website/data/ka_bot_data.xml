@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Starter answers for the website assistant. Edit them in Website > Configuration > Assistant Answers.
+     noupdate: your edits are kept when the module is upgraded. -->
+<odoo noupdate="1">
+    <record id="ka_bot_hello" model="ka.bot.answer">
+        <field name="sequence">1</field>
+        <field name="name">Hello</field>
+        <field name="keywords">hi, hello, hey, hii, good morning, good afternoon, good evening, salam, assalamualaikum, namaste</field>
+        <field name="answer">Hello! I'm the {company} assistant. Ask me about our services, Odoo ERP, timelines, pricing or support.</field>
+    </record>
+    <record id="ka_bot_services" model="ka.bot.answer">
+        <field name="sequence">2</field>
+        <field name="suggest" eval="True"/>
+        <field name="name">What services do you offer?</field>
+        <field name="keywords">service, services, what do you do, what you do, offer, offering, provide, solutions, capabilities</field>
+        <field name="answer">{company} designs, builds and supports business software end to end:
+• Odoo ERP implementation and customisation
+• Websites, web apps and eCommerce
+• Android, iOS and Flutter mobile apps
+• APIs, integrations and automation
+• Custom software such as CRM, HRMS, billing and SaaS products</field>
+        <field name="link_url">/services</field>
+        <field name="link_label">See all services</field>
+    </record>
+    <record id="ka_bot_odoo" model="ka.bot.answer">
+        <field name="sequence">3</field>
+        <field name="suggest" eval="True"/>
+        <field name="name">Do you implement Odoo ERP?</field>
+        <field name="keywords">odoo, erp, implementation, implement, customisation, customization, customise, customize, module, modules, accounting, inventory, crm</field>
+        <field name="answer">Yes. We implement, customise and migrate Odoo for sales, CRM, inventory, accounting, HR and payroll, manufacturing, projects and POS. We start with how your business works today, then configure the standard apps and only build custom modules where they add real value.</field>
+        <field name="link_url">/services#ka-platform</field>
+        <field name="link_label">See the Odoo apps</field>
+    </record>
+    <record id="ka_bot_price" model="ka.bot.answer">
+        <field name="sequence">4</field>
+        <field name="suggest" eval="True"/>
+        <field name="name">How much does a project cost?</field>
+        <field name="keywords">price, prices, pricing, cost, costs, quote, quotation, budget, how much, charge, charges, fee, fees, rate, rates, estimate</field>
+        <field name="answer">Every project is priced on its scope: the apps or features, the number of users, data migration and integrations. Share a short description and {company} will send a clear, fixed scope and quotation with no obligation.</field>
+        <field name="link_url">/contactus</field>
+        <field name="link_label">Get a quote</field>
+    </record>
+    <record id="ka_bot_timeline" model="ka.bot.answer">
+        <field name="sequence">5</field>
+        <field name="suggest" eval="True"/>
+        <field name="name">How long does it take?</field>
+        <field name="keywords">how long, timeline, timelines, duration, time, weeks, months, deadline, deliver, delivery, go live, golive</field>
+        <field name="answer">It depends on the scope. A company website usually takes a few weeks, and a standard Odoo rollout a few weeks to a few months. Larger custom builds are delivered in stages, so you see working software early and often.</field>
+        <field name="link_url">/services#ka-process</field>
+        <field name="link_label">See how we work</field>
+    </record>
+    <record id="ka_bot_support" model="ka.bot.answer">
+        <field name="sequence">6</field>
+        <field name="name">Do you offer support after launch?</field>
+        <field name="keywords">support, maintenance, maintain, after launch, bug, bugs, issue, issues, helpdesk, help desk, sla, warranty</field>
+        <field name="answer">Yes. {company} stays on after go-live with maintenance, fixes, user support and ongoing improvements, so your system keeps up as your business grows.</field>
+    </record>
+    <record id="ka_bot_migration" model="ka.bot.answer">
+        <field name="sequence">7</field>
+        <field name="name">Can you take over or upgrade existing software?</field>
+        <field name="keywords">migrate, migration, upgrade, upgrading, existing, take over, takeover, legacy, old system, version, tally, excel</field>
+        <field name="answer">Yes. We review your current system, then upgrade it, migrate its data to a newer Odoo version, or rebuild it in stages without stopping your operations.</field>
+    </record>
+    <record id="ka_bot_website" model="ka.bot.answer">
+        <field name="sequence">8</field>
+        <field name="name">Do you build websites?</field>
+        <field name="keywords">website, websites, web site, web app, web application, landing page, redesign, seo, wordpress, web development</field>
+        <field name="answer">Yes: corporate websites, landing pages and web applications that load fast, work on every screen and are easy for your team to update.</field>
+    </record>
+    <record id="ka_bot_mobile" model="ka.bot.answer">
+        <field name="sequence">9</field>
+        <field name="name">Do you build mobile apps?</field>
+        <field name="keywords">mobile, app, apps, android, ios, iphone, flutter, play store, app store</field>
+        <field name="answer">Yes. We build Android, iOS and Flutter apps and connect them to your ERP or back office, so orders, stock and customers stay in sync.</field>
+    </record>
+    <record id="ka_bot_ecommerce" model="ka.bot.answer">
+        <field name="sequence">10</field>
+        <field name="name">Can you build an online store?</field>
+        <field name="keywords">ecommerce, e commerce, online store, online shop, shop, store, marketplace, sell online, payment, payments, payment gateway, shipping</field>
+        <field name="answer">Yes. We build online shops and multi-vendor marketplaces with payment gateways, shipping and stock connected to your inventory.</field>
+    </record>
+    <record id="ka_bot_hr" model="ka.bot.answer">
+        <field name="sequence">11</field>
+        <field name="name">Do you handle HR and payroll?</field>
+        <field name="keywords">hr, hrms, payroll, salary, salaries, payslip, wps, attendance, leave, leaves, employee, employees</field>
+        <field name="answer">Yes. We set up HR and payroll covering employees, attendance, leave, payslips and bank or WPS salary files, adapted to your local rules.</field>
+    </record>
+    <record id="ka_bot_api" model="ka.bot.answer">
+        <field name="sequence">12</field>
+        <field name="name">Can you integrate with other systems?</field>
+        <field name="keywords">api, apis, integration, integrations, integrate, connect, connector, sync, third party, gateway, webhook</field>
+        <field name="answer">Yes. We build REST APIs and connectors for payment gateways, marketplaces, shipping, banks and other software, with reliable data sync.</field>
+    </record>
+    <record id="ka_bot_ai" model="ka.bot.answer">
+        <field name="sequence">13</field>
+        <field name="name">Do you do AI and automation?</field>
+        <field name="keywords">ai, automation, automate, automated, chatbot, bot, artificial intelligence, workflow, workflows</field>
+        <field name="answer">Yes: automated workflows, scheduled reports, approvals and AI assistants that remove repetitive work from your team.</field>
+    </record>
+    <record id="ka_bot_industries" model="ka.bot.answer">
+        <field name="sequence">14</field>
+        <field name="name">Which industries do you work with?</field>
+        <field name="keywords">industry, industries, sector, retail, manufacturing, factory, healthcare, hospital, clinic, school, education, logistics, transport, real estate, restaurant, trading</field>
+        <field name="answer">We work with retail and eCommerce, education, healthcare, manufacturing, logistics, hospitality, services and real estate, and adapt the same platform to each one's way of working.</field>
+    </record>
+    <record id="ka_bot_process" model="ka.bot.answer">
+        <field name="sequence">15</field>
+        <field name="name">How does a project start?</field>
+        <field name="keywords">process, how do you work, steps, methodology, start, start a project, begin, onboarding, next step</field>
+        <field name="answer">Six steps: Discover, Design, Develop, Test, Launch and Support. It starts with a short call about your business and goals, followed by a written scope in plain language.</field>
+        <field name="link_url">/services#ka-process</field>
+        <field name="link_label">See the steps</field>
+    </record>
+    <record id="ka_bot_startups" model="ka.bot.answer">
+        <field name="sequence">16</field>
+        <field name="name">Do you work with startups?</field>
+        <field name="keywords">startup, startups, small business, sme, smes, entrepreneur, entrepreneurs, new business</field>
+        <field name="answer">Yes. We work with startups, entrepreneurs and growing companies as well as enterprises, and can start small and grow the system with you.</field>
+    </record>
+    <record id="ka_bot_training" model="ka.bot.answer">
+        <field name="sequence">17</field>
+        <field name="name">Do you provide training or a demo?</field>
+        <field name="keywords">training, train, demo, demonstration, trial, documentation, manual, user guide</field>
+        <field name="answer">Yes. We can show a demo for your use case before you decide, and every launch includes user training.</field>
+        <field name="link_url">/contactus</field>
+        <field name="link_label">Book a demo</field>
+    </record>
+    <record id="ka_bot_contact" model="ka.bot.answer">
+        <field name="sequence">18</field>
+        <field name="name">How can I contact you?</field>
+        <field name="keywords">contact, call, phone, number, email, mail, meet, meeting, talk, reach, address, location, where, office, whatsapp</field>
+        <field name="answer">You can reach the {company} team through the contact form, and we'll get back to you shortly.</field>
+        <field name="link_url">/contactus</field>
+        <field name="link_label">Contact us</field>
+    </record>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_hd_contract_list" model="ir.ui.view">
+        <field name="name">ribs.hd.support.contract.list</field>
+        <field name="model">ribs.hd.support.contract</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="status == 'exhausted'" decoration-warning="status == 'low'"
+                  decoration-muted="status == 'expired'">
+                <field name="partner_id" />
+                <field name="name" />
+                <field name="date_start" />
+                <field name="date_end" />
+                <field name="hours_purchased" widget="float_time" />
+                <field name="hours_used" widget="float_time" />
+                <field name="hours_remaining" widget="float_time" />
+                <field name="usage_pct" widget="progressbar" />
+                <field name="status" widget="badge" decoration-success="status == 'running'"
+                       decoration-warning="status == 'low'" decoration-danger="status == 'exhausted'" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hd_contract_form" model="ir.ui.view">
+        <field name="name">ribs.hd.support.contract.form</field>
+        <field name="model">ribs.hd.support.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="status" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_timesheets" type="object" class="oe_stat_button" icon="schedule">
+                            <field name="hours_used" widget="statinfo" string="Hours Used" />
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" /></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id" />
+                            <field name="date_start" />
+                            <field name="date_end" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                        <group>
+                            <field name="hours_purchased" widget="float_time" />
+                            <field name="hours_remaining" widget="float_time" decoration-danger="hours_remaining &lt;= 0" />
+                            <field name="usage_pct" widget="progressbar" />
+                            <field name="alert_pct" />
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Contract terms, rate for extra hours..." />
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hd_contract_search" model="ir.ui.view">
+        <field name="name">ribs.hd.support.contract.search</field>
+        <field name="model">ribs.hd.support.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id" />
+                <field name="name" />
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]" />
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hd_contracts" model="ir.actions.act_window">
+        <field name="name">Support Contracts</field>
+        <field name="res_model">ribs.hd.support.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No support contract yet</p>
+            <p>Record the prepaid support hours of a customer: hours logged on their tickets are
+                deducted automatically, with an alert when they run low.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_hd_contracts" name="Support Contracts" parent="ribs_ticket_sla.menu_ribs_tickets_parent"
+              action="action_hd_contracts" sequence="5" groups="ribs_ticket_sla.group_ticket_coordinator" />
+</odoo>

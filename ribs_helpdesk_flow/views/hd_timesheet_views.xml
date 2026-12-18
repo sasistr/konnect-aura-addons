@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_hd_meeting_list" model="ir.ui.view">
+        <field name="name">account.analytic.line.hd.meeting.list</field>
+        <field name="model">account.analytic.line</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <list editable="top" string="Meeting Timesheets">
+                <field name="date" />
+                <field name="employee_id" widget="many2one_avatar_employee" readonly="1" optional="show" />
+                <field name="project_id" required="1" domain="[('allow_timesheets', '=', True)]" />
+                <field name="task_id" domain="[('project_id', '=', project_id)]" optional="show" />
+                <field name="name" string="Meeting / Description" required="1" />
+                <field name="unit_amount" widget="timesheet_uom" sum="Total" />
+                <field name="hd_work_phase" column_invisible="1" />
+                <field name="company_id" column_invisible="1" />
+                <field name="user_id" column_invisible="1" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hd_meeting_search" model="ir.ui.view">
+        <field name="name">account.analytic.line.hd.meeting.search</field>
+        <field name="model">account.analytic.line</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="employee_id" />
+                <field name="project_id" />
+                <filter name="mine" string="Mine" domain="[('user_id', '=', uid)]" />
+                <filter name="date" string="Date" date="date" />
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}" />
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:day'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hd_meetings" model="ir.actions.act_window">
+        <field name="name">Meeting Timesheets</field>
+        <field name="res_model">account.analytic.line</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('hd_work_phase', '=', 'meeting')]</field>
+        <field name="context">{'default_hd_work_phase': 'meeting', 'search_default_mine': 1, 'is_timesheet': 1}</field>
+        <field name="search_view_id" ref="view_hd_meeting_search" />
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_hd_meeting_list')})]" />
+        <field name="help" type="html"><p>Log internal / customer meetings here; no task is needed.</p></field>
+    </record>
+
+    <menuitem id="menu_hd_meetings" name="Meeting Timesheets" parent="ribs_ticket_sla.menu_ribs_compliance"
+              action="action_hd_meetings" sequence="0" groups="group_hd_developer" />
+</odoo>

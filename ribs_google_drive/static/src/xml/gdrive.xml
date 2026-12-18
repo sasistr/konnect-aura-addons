@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ribs_google_drive.Browser">
+        <div class="o_gdrive">
+            <!-- =========== NOT CONFIGURED / NOT CONNECTED =========== -->
+            <t t-if="this.state.status and !this.state.status.connected">
+                <div class="o_gdrive_connect">
+                    <div class="o_gdrive_connect_card">
+                        <i class="oi o_gdrive_connect_icon" data-icon="cloud"/>
+                        <h2>Google Drive</h2>
+                        <t t-if="!this.state.status.configured">
+                            <p>Google Drive is not configured yet.</p>
+                            <p class="text-muted" t-if="!this.state.status.is_admin">Ask your administrator to set it up under Google Drive → Configuration.</p>
+                            <button t-if="this.state.status.is_admin" class="btn btn-primary btn-lg" t-on-click="() => this.openSettings()">
+                                <i class="oi" data-icon="settings"/> Configure Google Drive
+                            </button>
+                        </t>
+                        <t t-else="">
+                            <p>Connect your Google account to browse, preview and download your Drive files in Odoo.</p>
+                            <p class="text-muted small">Read-only access: Odoo can view and download, never change or delete your files.</p>
+                            <button class="btn btn-primary btn-lg" t-on-click="() => this.connect()">
+                                <i class="oi" data-icon="login"/> Connect Google Drive
+                            </button>
+                        </t>
+                        <div class="alert alert-danger mt-3" t-if="this.state.error"><t t-out="this.state.error"/></div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- =========== CONNECTED =========== -->
+            <t t-elif="this.state.status">
+                <div class="o_gdrive_layout">
+                    <!-- sidebar -->
+                    <aside class="o_gdrive_side">
+                        <div class="o_gdrive_brand"><i class="oi" data-icon="cloud"/> Drive</div>
+                        <nav>
+                            <t t-foreach="this.VIEWS" t-as="v" t-key="v.key">
+                                <a href="#" t-att-class="'o_gdrive_nav' + (!this.state.drive and this.state.view === v.key ? ' active' : '')"
+                                   t-on-click.prevent="() => this.selectView(v.key)">
+                                    <i class="oi" t-att-data-icon="v.icon"/> <t t-out="v.label"/>
+                                </a>
+                            </t>
+                            <div class="o_gdrive_side_title" t-if="this.state.drives.length">Shared drives</div>
+                            <t t-foreach="this.state.drives" t-as="d" t-key="d.id">
+                                <a href="#" t-att-class="'o_gdrive_nav' + (this.state.drive and this.state.drive.id === d.id ? ' active' : '')"
+                                   t-on-click.prevent="() => this.selectDrive(d)">
+                                    <i class="oi" data-icon="storage"/> <t t-out="d.name"/>
+                                </a>
+                            </t>
+                        </nav>
+                        <div class="o_gdrive_quota" t-if="this.state.status.quota and this.state.status.quota.limit">
+                            <div class="progress" style="height:6px;"><div class="progress-bar" t-att-style="'width:' + this.quotaPct() + '%'"/></div>
+                            <small class="text-muted"><t t-out="this.bytes(this.state.status.quota.usage)"/> of <t t-out="this.bytes(this.state.status.quota.limit)"/> used</small>
+                        </div>
+                        <div class="o_gdrive_account">
+                            <img t-if="this.state.status.photo" t-att-src="this.state.status.photo" referrerpolicy="no-referrer" alt=""/>
+                            <div class="o_gdrive_account_txt">
+                                <div class="fw-bold text-truncate" t-out="this.state.status.name or ''"/>
+                                <div class="small text-muted text-truncate" t-out="this.state.status.email or ''"/>
+                            </div>
+                            <button class="btn btn-link btn-sm p-0" title="Disconnect" t-on-click="() => this.disconnect()"><i class="oi" data-icon="logout"/></button>
+                        </div>
+                    </aside>
+
+                    <!-- main -->
+                    <section class="o_gdrive_main">
+                        <div class="o_gdrive_toolbar">
+                            <div class="o_gdrive_search">
+                                <i class="oi" data-icon="search"/>
+                                <input type="text" class="form-control" placeholder="Search in Drive (name or content)…"
+                                       t-att-value="this.state.search" t-on-input="(ev) => this.onSearchInput(ev)" t-on-keydown="(ev) => this.onSearchKey(ev)"/>
+                                <button t-if="this.state.searchActive" class="btn btn-link" title="Clear search" t-on-click="() => this.clearSearch()"><i class="oi" data-icon="close"/></button>
+                            </div>
+                            <div class="btn-group">
+                                <button t-att-class="'btn btn-light' + (this.state.layout === 'list' ? ' active' : '')" title="List" t-on-click="() => this.setLayout('list')"><i class="oi" data-icon="view_list"/></button>
+                                <button t-att-class="'btn btn-light' + (this.state.layout === 'grid' ? ' active' : '')" title="Grid" t-on-click="() => this.setLayout('grid')"><i class="oi" data-icon="grid_view"/></button>
+                            </div>
+                            <button class="btn btn-light" title="Refresh" t-on-click="() => this.loadFiles()"><i class="oi" data-icon="autorenew"/></button>
+                        </div>
+
+                        <!-- breadcrumb -->
+                        <div class="o_gdrive_crumbs">
+                            <t t-if="this.state.searchActive">
+                                <span>Search results for “<t t-out="this.state.searchActive"/>”</span>
+                            </t>
+                            <t t-else="">
+                                <a href="#" t-on-click.prevent="() => this.goTo(-1)"><t t-out="this.rootLabel()"/></a>
+                                <t t-foreach="this.state.path" t-as="p" t-key="p.id">
+                                    <i class="oi" data-icon="chevron_right"/>
+                                    <a href="#" t-on-click.prevent="() => this.goTo(p_index)"><t t-out="p.name"/></a>
+                                </t>
+                            </t>
+                        </div>
+
+                        <div class="alert alert-danger" t-if="this.state.error"><t t-out="this.state.error"/></div>
+
+                        <div class="o_gdrive_loading" t-if="this.state.loading"><i class="oi o_gdrive_spin" data-icon="autorenew"/> Loading…</div>
+
+                        <t t-elif="!this.state.files.length">
+                            <div class="o_gdrive_empty"><i class="oi" data-icon="folder_open"/><p>No files here.</p></div>
+                        </t>
+
+                        <!-- list layout -->
+                        <t t-elif="this.state.layout === 'list'">
+                            <table class="table table-hover o_gdrive_table">
+                                <thead><tr><th>Name</th><th>Owner</th><th>Modified</th><th class="text-end">Size</th><th class="text-end">Actions</th></tr></thead>
+                                <tbody>
+                                    <t t-foreach="this.state.files" t-as="f" t-key="f.id">
+                                        <tr t-on-click="() => this.onItemClick(f)">
+                                            <td class="o_gdrive_name">
+                                                <i class="oi" t-att-data-icon="this.icon(f)" t-att-style="'color:' + this.color(f)"/>
+                                                <span t-out="f.name"/>
+                                                <i t-if="f.starred" class="oi o_gdrive_star" data-icon="star" title="Starred"/>
+                                                <i t-if="f.shared" class="oi o_gdrive_muted" data-icon="group" title="Shared"/>
+                                            </td>
+                                            <td class="text-muted"><t t-out="f.owner"/></td>
+                                            <td class="text-muted"><t t-out="this.date(f)"/></td>
+                                            <td class="text-end text-muted"><t t-out="this.size(f)"/></td>
+                                            <td class="text-end o_gdrive_actions" t-on-click.stop="">
+                                                <button t-if="f.previewable" class="btn btn-sm btn-link" title="Preview" t-on-click="() => this.preview(f)"><i class="oi" data-icon="visibility"/></button>
+                                                <button t-if="!f.is_folder" class="btn btn-sm btn-link" title="Download" t-on-click="() => this.downloadFile(f)">
+                                                    <i t-att-class="'oi' + (this.state.downloading === f.id ? ' o_gdrive_spin' : '')" t-att-data-icon="this.state.downloading === f.id ? 'autorenew' : 'download'"/>
+                                                </button>
+                                                <button class="btn btn-sm btn-link" title="Open in Google Drive" t-on-click="() => this.openInDrive(f)"><i class="oi" data-icon="open_in_new"/></button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- grid layout -->
+                        <t t-else="">
+                            <div class="o_gdrive_grid">
+                                <t t-foreach="this.state.files" t-as="f" t-key="f.id">
+                                    <div class="o_gdrive_card" t-on-click="() => this.onItemClick(f)" t-att-title="f.name">
+                                        <div class="o_gdrive_thumb">
+                                            <img t-if="f.thumbnailLink and !f.is_folder" t-att-src="f.thumbnailLink" referrerpolicy="no-referrer" loading="lazy" alt=""/>
+                                            <i t-else="" class="oi" t-att-data-icon="this.icon(f)" t-att-style="'color:' + this.color(f)"/>
+                                        </div>
+                                        <div class="o_gdrive_card_name">
+                                            <i class="oi" t-att-data-icon="this.icon(f)" t-att-style="'color:' + this.color(f)"/>
+                                            <span t-out="f.name"/>
+                                        </div>
+                                        <div class="o_gdrive_card_actions" t-if="!f.is_folder" t-on-click.stop="">
+                                            <button t-if="f.previewable" class="btn btn-sm btn-light" title="Preview" t-on-click="() => this.preview(f)"><i class="oi" data-icon="visibility"/></button>
+                                            <button class="btn btn-sm btn-light" title="Download" t-on-click="() => this.downloadFile(f)"><i class="oi" data-icon="download"/></button>
+                                            <button class="btn btn-sm btn-light" title="Open in Google Drive" t-on-click="() => this.openInDrive(f)"><i class="oi" data-icon="open_in_new"/></button>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+
+                        <div class="text-center my-3" t-if="!this.state.loading and this.state.nextPageToken">
+                            <button class="btn btn-secondary" t-att-disabled="this.state.loadingMore" t-on-click="() => this.loadFiles(true)">
+                                <i t-att-class="'oi' + (this.state.loadingMore ? ' o_gdrive_spin' : '')" t-att-data-icon="this.state.loadingMore ? 'autorenew' : 'more_vert'"/> Load more
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- preview overlay -->
+                <div class="o_gdrive_preview" t-if="this.state.preview" t-on-click="() => this.closePreview()">
+                    <div class="o_gdrive_preview_box" t-on-click.stop="">
+                        <div class="o_gdrive_preview_head">
+                            <i class="oi" t-att-data-icon="this.icon(this.state.preview)" t-att-style="'color:' + this.color(this.state.preview)"/>
+                            <span class="text-truncate fw-bold" t-out="this.state.preview.name"/>
+                            <span class="ms-auto"/>
+                            <button class="btn btn-sm btn-light" t-on-click="() => this.downloadFile(this.state.preview)"><i class="oi" data-icon="download"/> Download</button>
+                            <button class="btn btn-sm btn-light" t-on-click="() => this.openInDrive(this.state.preview)"><i class="oi" data-icon="open_in_new"/> Open in Drive</button>
+                            <button class="btn btn-sm btn-link" title="Close" t-on-click="() => this.closePreview()"><i class="oi" data-icon="close"/></button>
+                        </div>
+                        <div class="o_gdrive_preview_body">
+                            <t t-set="kind" t-value="this.previewKind(this.state.preview)"/>
+                            <img t-if="kind === 'image'" t-att-src="this.previewUrl(this.state.preview)" alt=""/>
+                            <video t-elif="kind === 'video'" t-att-src="this.previewUrl(this.state.preview)" controls="controls"/>
+                            <audio t-elif="kind === 'audio'" t-att-src="this.previewUrl(this.state.preview)" controls="controls"/>
+                            <iframe t-else="" t-att-src="this.previewUrl(this.state.preview)" title="Preview"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <div class="o_gdrive_loading" t-else=""><i class="oi o_gdrive_spin" data-icon="autorenew"/> Loading…</div>
+        </div>
+    </t>
+
+</templates>

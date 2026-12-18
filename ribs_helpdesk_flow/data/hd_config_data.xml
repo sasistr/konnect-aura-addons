@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Starter configuration (editable): Project Stages, Request Types and Activity Types -->
+<odoo noupdate="1">
+    <record id="activity_full" model="ribs.hd.activity.type">
+        <field name="name">Development (full testing, test &amp; live server)</field>
+        <field name="sequence">1</field>
+        <field name="is_testing" eval="True" />
+        <field name="is_test_server" eval="True" />
+        <field name="is_production_server" eval="True" />
+    </record>
+    <record id="activity_test_live" model="ribs.hd.activity.type">
+        <field name="name">Fix (testing, live server only)</field>
+        <field name="sequence">2</field>
+        <field name="is_testing" eval="True" />
+        <field name="is_production_server" eval="True" />
+    </record>
+    <record id="activity_config" model="ribs.hd.activity.type">
+        <field name="name">Configuration (no testing, live server)</field>
+        <field name="sequence">3</field>
+        <field name="is_production_server" eval="True" />
+    </record>
+    <record id="activity_simple" model="ribs.hd.activity.type">
+        <field name="name">Data / User Correction (no testing, no server)</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="stage_support" model="ribs.hd.request.stage">
+        <field name="name">Support</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_development" model="ribs.hd.request.stage">
+        <field name="name">Development</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="rtype_bug" model="ribs.hd.request.type"><field name="name">Bug Fix</field><field name="stage_id" ref="stage_support" /><field name="activity_type_id" ref="activity_test_live" /><field name="is_default" eval="True" /><field name="sequence">1</field></record>
+    <record id="rtype_config" model="ribs.hd.request.type"><field name="name">Configuration Change</field><field name="stage_id" ref="stage_support" /><field name="activity_type_id" ref="activity_config" /><field name="sequence">2</field></record>
+    <record id="rtype_data" model="ribs.hd.request.type"><field name="name">Data Correction</field><field name="stage_id" ref="stage_support" /><field name="activity_type_id" ref="activity_simple" /><field name="sequence">3</field></record>
+    <record id="rtype_user" model="ribs.hd.request.type"><field name="name">User ID Creation / Deletion</field><field name="stage_id" ref="stage_support" /><field name="activity_type_id" ref="activity_simple" /><field name="sequence">4</field></record>
+    <record id="rtype_new_dev" model="ribs.hd.request.type"><field name="name">New Development</field><field name="stage_id" ref="stage_development" /><field name="activity_type_id" ref="activity_full" /><field name="is_default" eval="True" /><field name="sequence">1</field></record>
+    <record id="rtype_change" model="ribs.hd.request.type"><field name="name">Change Request</field><field name="stage_id" ref="stage_development" /><field name="activity_type_id" ref="activity_full" /><field name="sequence">2</field></record>
+    <record id="rtype_report" model="ribs.hd.request.type"><field name="name">Report Development</field><field name="stage_id" ref="stage_development" /><field name="activity_type_id" ref="activity_test_live" /><field name="sequence">3</field></record>
+</odoo>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- KA monogram: the K's upper arm is also the A's left stroke; the dot is the A's crossbar -->
+    <template id="ka_symbol" name="Konnect Aura Symbol">
+        <svg t-attf-class="ka-symbol #{ka_symbol_class or ''}" viewBox="0 0 120 100" role="img"
+             t-att-aria-label="website.company_id.name">
+            <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 12 L18 88"/>
+                <path d="M18 60 L60 12 L102 88"/>
+                <path d="M36 40 L60 88"/>
+            </g>
+            <circle class="ka-symbol-dot" cx="70" cy="66" r="8"/>
+        </svg>
+    </template>
+
+    <!-- Company name from res.company; the last word is shown in the accent colour (Konnect *Aura*) -->
+    <template id="ka_wordmark" name="Konnect Aura Wordmark">
+        <t t-set="ka_name_parts" t-value="(website.company_id.name or '').rsplit(' ', 1)"/>
+        <span class="ka-wordmark">
+            <span class="ka-wordmark-strong" t-out="ka_name_parts[0]"/>
+            <t t-if="len(ka_name_parts) &gt; 1">
+                <span class="ka-wordmark-light" t-out="ka_name_parts[1]"/>
+            </t>
+        </span>
+    </template>
+
+    <template id="ka_logo" name="Konnect Aura Logo">
+        <!-- The symbol sits in a glowing tile with an orbiting aura: the brand mark always stands out. -->
+        <span class="ka-logo">
+            <span class="ka-brand-tile"><t t-call="konnect_aura_website.ka_symbol"/></span>
+            <t t-call="konnect_aura_website.ka_wordmark"/>
+        </span>
+    </template>
+
+    <!-- Header: symbol + company name instead of the uploaded logo image -->
+    <template id="ka_header_brand" inherit_id="website.option_header_brand_logo" name="Konnect Aura Header Brand">
+        <xpath expr="//a[@data-name='Navbar Logo']" position="replace">
+            <a data-name="Navbar Logo" href="/" t-attf-class="navbar-brand logo ka-navbar-brand #{_link_class}">
+                <t t-call="konnect_aura_website.ka_logo"/>
+            </a>
+        </xpath>
+    </template>
+</odoo>

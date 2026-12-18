@@ -1,0 +1,15 @@
+<odoo>
+    <record id="seq_account_move_sh" model="ir.sequence">
+        <field name="name">Account Move SH</field>
+        <field name="code">account.move.sh</field>
+        <field name="prefix">RIBS-SH-%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+
+    <record id="seq_account_move_ch" model="ir.sequence">
+        <field name="name">Account Move CH</field>
+        <field name="code">account.move.ch</field>
+        <field name="prefix">RIBS-CH-%(year)s/</field>
+        <field name="padding">6</field>
+    </record>
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_domains_root"
+        name="Domains &amp; Hosting"
+        parent="ea_subscription_management.sale_subscription_root"
+        sequence="5"
+    />
+    <menuitem
+        id="menu_domain_register"
+        name="Domain Register"
+        parent="menu_domains_root"
+        action="subscription_domain_action"
+        sequence="1"
+    />
+    <menuitem
+        id="menu_domain_renewals"
+        name="Renewals Due"
+        parent="menu_domains_root"
+        action="subscription_domain_renewals_action"
+        sequence="2"
+    />
+    <menuitem
+        id="menu_domain_analysis"
+        name="Analysis"
+        parent="menu_domains_root"
+        action="subscription_domain_analysis_action"
+        sequence="3"
+    />
+    <menuitem
+        id="menu_domain_import"
+        name="Import from Excel"
+        parent="menu_domains_root"
+        action="subscription_domain_import_action"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_domain_providers"
+        name="Registrars &amp; Providers"
+        parent="ea_subscription_management.sale_subscription_configuration_menu"
+        action="subscription_domain_provider_action"
+        sequence="40"
+    />
+</odoo>

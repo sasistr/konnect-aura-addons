@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- ================= plan lines ================= -->
+    <record id="view_hd_plan_line_list" model="ir.ui.view">
+        <field name="name">ribs.hd.plan.line.list</field>
+        <field name="model">ribs.hd.plan.line</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_late" decoration-success="status == 'done'">
+                <field name="dev_project_id" optional="hide" />
+                <field name="module_id" />
+                <field name="planned_start" />
+                <field name="planned_end" />
+                <field name="est_end" optional="show" />
+                <field name="actual_start" optional="hide" />
+                <field name="actual_end" optional="hide" />
+                <field name="task_total" />
+                <field name="task_closed" />
+                <field name="progress" widget="progressbar" />
+                <field name="status" widget="badge"
+                       decoration-muted="status == 'not_started'" decoration-info="status in ('planned', 'in_dev')"
+                       decoration-warning="status in ('testing', 'live')" decoration-success="status == 'done'" />
+                <field name="ticket_id" optional="show" />
+                <field name="is_late" column_invisible="1" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hd_plan_line_form" model="ir.ui.view">
+        <field name="name">ribs.hd.plan.line.form</field>
+        <field name="model">ribs.hd.plan.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" invisible="1" />
+                    <button name="action_create_ticket" type="object" string="Create Ticket" class="btn-primary"
+                            invisible="ticket_id or state != 'approved'" groups="ribs_helpdesk_flow.group_hd_team_lead" />
+                    <button name="action_plan_tasks" type="object" string="Plan Tasks" class="btn-primary"
+                            invisible="state != 'approved'" groups="ribs_helpdesk_flow.group_hd_team_lead" />
+                    <field name="status" widget="statusbar" statusbar_visible="not_started,planned,in_dev,testing,live,done" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_ticket" type="object" class="oe_stat_button" icon="receipt_long" invisible="not ticket_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Ticket</span></div>
+                        </button>
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="assignment" invisible="not ticket_id">
+                            <field name="task_total" widget="statinfo" string="Work Tasks" />
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="module_id" /></h1></div>
+                    <group>
+                        <group string="Plan">
+                            <field name="dev_project_id" readonly="1" />
+                            <field name="project_id" invisible="1" />
+                            <field name="planned_start" />
+                            <field name="planned_end" />
+                            <field name="request_type_id" />
+                            <field name="document" filename="document_name" />
+                            <field name="document_name" invisible="1" />
+                        </group>
+                        <group string="Estimated &amp; Actual">
+                            <field name="est_start" />
+                            <field name="est_end" />
+                            <field name="actual_start" />
+                            <field name="actual_end" />
+                            <field name="is_late" />
+                            <field name="ticket_id" readonly="1" />
+                        </group>
+                    </group>
+                    <group string="Progress">
+                        <group>
+                            <field name="count_assigned" />
+                            <field name="count_in_dev" />
+                            <field name="count_testing" />
+                            <field name="count_tested" />
+                        </group>
+                        <group>
+                            <field name="count_test_server" />
+                            <field name="count_live" />
+                            <field name="task_closed" />
+                            <field name="count_rework" />
+                            <field name="progress" widget="progressbar" />
+                        </group>
+                    </group>
+                    <field name="remarks" placeholder="Scope / remarks for this module..." />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hd_plan_line_kanban" model="ir.ui.view">
+        <field name="name">ribs.hd.plan.line.kanban</field>
+        <field name="model">ribs.hd.plan.line</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" group_create="false" group_delete="false" records_draggable="false" quick_create="false">
+                <field name="status" />
+                <field name="is_late" />
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <field name="module_id" class="fw-bold fs-5" />
+                            <span t-if="record.is_late.raw_value" class="badge text-bg-danger">Late</span>
+                        </div>
+                        <field name="dev_project_id" class="text-muted small" />
+                        <div class="small text-muted mt-1">
+                            <field name="planned_start" /> → <field name="planned_end" />
+                        </div>
+                        <field name="progress" widget="progressbar" class="mt-2" />
+                        <div class="d-flex flex-wrap gap-1 mt-2 small">
+                            <span class="badge text-bg-light" title="Assigned">Assigned <field name="count_assigned" /></span>
+                            <span class="badge text-bg-info" title="In development">Dev <field name="count_in_dev" /></span>
+                            <span class="badge text-bg-warning" title="Unit / functional testing">Test <field name="count_testing" /></span>
+                            <span class="badge text-bg-primary" title="Customer test server">Test server <field name="count_test_server" /></span>
+                            <span class="badge text-bg-primary" title="Production">Live <field name="count_live" /></span>
+                            <span class="badge text-bg-success" title="Closed">Closed <field name="task_closed" /></span>
+                            <span class="badge text-bg-danger" title="Rework">Rework <field name="count_rework" /></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_hd_plan_line_calendar" model="ir.ui.view">
+        <field name="name">ribs.hd.plan.line.calendar</field>
+        <field name="model">ribs.hd.plan.line</field>
+        <field name="arch" type="xml">
+            <calendar string="Plan Timeline" date_start="planned_start" date_stop="planned_end" color="dev_project_id"
+                      mode="month" quick_create="0" event_open_popup="1">
+                <field name="dev_project_id" filters="1" />
+                <field name="module_id" />
+                <field name="status" />
+                <field name="progress" />
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_hd_plan_line_search" model="ir.ui.view">
+        <field name="name">ribs.hd.plan.line.search</field>
+        <field name="model">ribs.hd.plan.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="dev_project_id" />
+                <field name="module_id" />
+                <filter name="late" string="Behind Plan" domain="[('is_late', '=', True)]" />
+                <filter name="open" string="Not Completed" domain="[('status', '!=', 'done')]" />
+                <filter name="approved" string="Approved Projects" domain="[('state', '=', 'approved')]" />
+                <group>
+                    <filter name="group_project" string="Development Project" context="{'group_by': 'dev_project_id'}" />
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hd_plan_timeline" model="ir.actions.act_window">
+        <field name="name">Plan Timeline</field>
+        <field name="res_model">ribs.hd.plan.line</field>
+        <field name="view_mode">calendar,kanban,list,form,pivot</field>
+        <field name="context">{'search_default_approved': 1}</field>
+    </record>
+
+    <!-- ================= development projects ================= -->
+    <record id="view_hd_dev_project_list" model="ir.ui.view">
+        <field name="name">ribs.hd.dev.project.list</field>
+        <field name="model">ribs.hd.dev.project</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="name" />
+                <field name="project_id" />
+                <field name="partner_id" optional="show" />
+                <field name="planned_start" />
+                <field name="planned_end" />
+                <field name="module_count" />
+                <field name="task_total" />
+                <field name="progress" widget="progressbar" />
+                <field name="status" widget="badge"
+                       decoration-muted="status == 'not_started'" decoration-info="status in ('planned', 'in_dev')"
+                       decoration-warning="status in ('testing', 'live')" decoration-success="status == 'done'" />
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-muted="state == 'cancel'" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hd_dev_project_form" model="ir.ui.view">
+        <field name="name">ribs.hd.dev.project.form</field>
+        <field name="model">ribs.hd.dev.project</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'"
+                            groups="ribs_helpdesk_flow.group_hd_team_lead" />
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"
+                            groups="ribs_helpdesk_flow.group_hd_team_lead" />
+                    <button name="action_reset" type="object" string="Reset to New" invisible="state != 'cancel'"
+                            groups="ribs_helpdesk_flow.group_hd_team_lead" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="assignment">
+                            <field name="task_total" widget="statinfo" string="Work Tasks" />
+                        </button>
+                        <button name="action_view_timeline" type="object" class="oe_stat_button" icon="calendar_today">
+                            <div class="o_stat_info"><span class="o_stat_text">Timeline</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Acme ERP implementation" /></h1></div>
+                    <group>
+                        <group>
+                            <field name="project_id" readonly="state != 'draft'" />
+                            <field name="partner_id" />
+                            <field name="document" filename="document_name" />
+                            <field name="document_name" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="planned_start" />
+                            <field name="planned_end" />
+                            <field name="progress" widget="progressbar" />
+                            <field name="status" widget="badge" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Project Plan" name="plan">
+                            <field name="line_ids" context="{'default_dev_project_id': id}">
+                                <list editable="bottom" decoration-danger="is_late" decoration-success="status == 'done'">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="project_id" column_invisible="1" />
+                                    <field name="module_id" />
+                                    <field name="planned_start" />
+                                    <field name="planned_end" />
+                                    <field name="request_type_id" optional="hide" />
+                                    <field name="ticket_id" readonly="1" optional="show" />
+                                    <field name="task_total" />
+                                    <field name="progress" widget="progressbar" />
+                                    <field name="status" widget="badge"
+                                           decoration-info="status in ('planned', 'in_dev')" decoration-warning="status in ('testing', 'live')"
+                                           decoration-success="status == 'done'" />
+                                    <field name="is_late" column_invisible="1" />
+                                    <field name="state" column_invisible="1" />
+                                    <button name="action_create_ticket" type="object" string="Create Ticket" class="btn-link"
+                                            invisible="ticket_id or state != 'approved'" groups="ribs_helpdesk_flow.group_hd_team_lead" />
+                                    <button name="action_plan_tasks" type="object" string="Plan Tasks" class="btn-link"
+                                            invisible="state != 'approved'" groups="ribs_helpdesk_flow.group_hd_team_lead" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" />
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hd_dev_project_search" model="ir.ui.view">
+        <field name="name">ribs.hd.dev.project.search</field>
+        <field name="model">ribs.hd.dev.project</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="project_id" />
+                <field name="partner_id" />
+                <filter name="active_projects" string="Running" domain="[('state', '=', 'approved'), ('status', '!=', 'done')]" />
+                <filter name="draft" string="New" domain="[('state', '=', 'draft')]" />
+                <filter name="done" string="Completed" domain="[('status', '=', 'done')]" />
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}" />
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'partner_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hd_dev_projects" model="ir.actions.act_window">
+        <field name="name">Development Projects</field>
+        <field name="res_model">ribs.hd.dev.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Plan a development project</p>
+            <p>One per customer project: list the modules with planned dates, approve, then create the module tickets and plan the tasks.</p></field>
+    </record>
+
+    <!-- ================= work task timeline ================= -->
+    <record id="view_hd_work_task_calendar" model="ir.ui.view">
+        <field name="name">project.task.hd.work.calendar</field>
+        <field name="model">project.task</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <calendar string="Work Timeline" date_start="hd_expected_start" date_stop="hd_due_date" color="hd_developer_id"
+                      mode="week" quick_create="0" event_open_popup="1">
+                <field name="hd_developer_id" filters="1" />
+                <field name="hd_ref" />
+                <field name="hd_state" />
+                <field name="hd_module_id" />
+            </calendar>
+        </field>
+    </record>
+    <record id="action_hd_work_timeline" model="ir.actions.act_window">
+        <field name="name">Work Timeline</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="domain">[('hd_is_work_task', '=', True), ('hd_expected_start', '!=', False)]</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="search_view_id" ref="view_hd_work_task_search" />
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'calendar', 'view_id': ref('view_hd_work_task_calendar')}),
+                                      (0, 0, {'view_mode': 'list', 'view_id': ref('view_hd_work_task_list')})]" />
+    </record>
+
+    <!-- ================= wizard ================= -->
+    <record id="view_hd_plan_tasks_form" model="ir.ui.view">
+        <field name="name">ribs.hd.plan.tasks.form</field>
+        <field name="model">ribs.hd.plan.tasks</field>
+        <field name="arch" type="xml">
+            <form string="Plan Tasks">
+                <field name="plan_line_id" invisible="1" />
+                <p class="text-muted">Module <b><field name="module_id" readonly="1" class="oe_inline" /></b>, planned
+                    <field name="planned_start" readonly="1" class="oe_inline" /> → <field name="planned_end" readonly="1" class="oe_inline" />.
+                    Each line becomes a work task assigned to its developer (due date on the developer's working calendar).</p>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="name" />
+                        <field name="developer_id" widget="many2one_avatar_user" options="{'no_create': True}" />
+                        <field name="expected_start" />
+                        <field name="estimate_hours" widget="float_time" />
+                        <field name="due_date" />
+                        <field name="remarks" optional="hide" />
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_create" type="object" string="Create &amp; Assign Tasks" class="btn-primary" />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================= menus ================= -->
+    <menuitem id="menu_hd_planning" name="Planning" parent="project.menu_main_pm" sequence="4"
+              groups="group_hd_developer" />
+    <menuitem id="menu_hd_dev_projects" name="Development Projects" parent="menu_hd_planning" action="action_hd_dev_projects" sequence="1" />
+    <menuitem id="menu_hd_plan_timeline" name="Plan Timeline" parent="menu_hd_planning" action="action_hd_plan_timeline" sequence="2" />
+    <menuitem id="menu_hd_work_timeline" name="Work Timeline" parent="menu_hd_planning" action="action_hd_work_timeline" sequence="3" />
+</odoo>

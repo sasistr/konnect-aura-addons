@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_unlock_request_list" model="ir.ui.view">
+        <field name="name">ribs.timesheet.unlock.request.list</field>
+        <field name="model">ribs.timesheet.unlock.request</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'pending'" decoration-muted="state in ('approved', 'rejected')">
+                <field name="request_date" />
+                <field name="employee_id" />
+                <field name="reason" />
+                <field name="approver_id" widget="many2one_avatar_user" />
+                <field name="state" widget="badge" decoration-info="state == 'pending'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" />
+                <field name="unlocked_until" optional="show" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_unlock_request_form" model="ir.ui.view">
+        <field name="name">ribs.timesheet.unlock.request.form</field>
+        <field name="model">ribs.timesheet.unlock.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Request Unlock" class="btn-primary" invisible="state != 'draft'" />
+                    <button name="action_approve" type="object" string="Approve Unlock" class="btn-primary"
+                            invisible="state not in ('draft', 'pending') or not can_decide" />
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state not in ('draft', 'pending') or not can_decide" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved" />
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not is_locked">
+                        Timesheet locked: <field name="missing_days" class="oe_inline" readonly="1" /> working day(s) without timesheet entries.
+                    </div>
+                    <div class="alert alert-success" role="alert" invisible="is_locked or state == 'approved'">
+                        This timesheet is currently not locked.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'" />
+                            <field name="approver_id" widget="many2one_avatar_user" readonly="state != 'draft'" />
+                            <field name="request_date" />
+                        </group>
+                        <group>
+                            <field name="decided_by_id" invisible="not decided_by_id" />
+                            <field name="decided_date" invisible="not decided_date" />
+                            <field name="unlocked_until" invisible="not unlocked_until" />
+                            <field name="is_locked" invisible="1" />
+                            <field name="can_decide" invisible="1" />
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="Why were the timesheets not filled? (sick, client visit, ...)" readonly="state != 'draft'" />
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_unlock_request_search" model="ir.ui.view">
+        <field name="name">ribs.timesheet.unlock.request.search</field>
+        <field name="model">ribs.timesheet.unlock.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" />
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'pending')]" />
+                <filter name="mine" string="My Requests" domain="[('employee_user_id', '=', uid)]" />
+                <filter name="assigned" string="Assigned to Me" domain="[('approver_id', '=', uid)]" />
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}" />
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_my_unlock_requests" model="ir.actions.act_window">
+        <field name="name">Request Unlock</field>
+        <field name="res_model">ribs.timesheet.unlock.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_mine': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Timesheet locked?</p>
+            <p>Click <b>New</b>, explain why the timesheets are missing and click <b>Request Unlock</b>.
+                Your Team Lead / Manager will approve a 24-hour window to complete them.</p>
+        </field>
+    </record>
+
+    <record id="action_unlock_requests_to_approve" model="ir.actions.act_window">
+        <field name="name">Unlock Requests</field>
+        <field name="res_model">ribs.timesheet.unlock.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_approve': 1}</field>
+    </record>
+
+    <!-- lock incidents -->
+    <record id="view_lock_log_list" model="ir.ui.view">
+        <field name="name">ribs.timesheet.lock.log.list</field>
+        <field name="model">ribs.timesheet.lock.log</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="state == 'locked'">
+                <field name="lock_date" />
+                <field name="employee_id" />
+                <field name="last_timesheet_date" />
+                <field name="missing_days" />
+                <field name="state" widget="badge" decoration-danger="state == 'locked'" decoration-success="state == 'unlocked'" />
+                <field name="unlock_date" />
+                <field name="locked_hours" />
+                <field name="request_id" optional="show" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lock_log_search" model="ir.ui.view">
+        <field name="name">ribs.timesheet.lock.log.search</field>
+        <field name="model">ribs.timesheet.lock.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" />
+                <filter name="locked" string="Currently Locked" domain="[('state', '=', 'locked')]" />
+                <filter name="lock_month" string="Lock Date" date="lock_date" />
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}" />
+                    <filter name="group_month" string="Month" context="{'group_by': 'lock_date:month'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_lock_log_graph" model="ir.ui.view">
+        <field name="name">ribs.timesheet.lock.log.graph</field>
+        <field name="model">ribs.timesheet.lock.log</field>
+        <field name="arch" type="xml">
+            <graph string="Lock Incidents" type="bar">
+                <field name="lock_date" interval="month" />
+                <field name="employee_id" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_lock_log_pivot" model="ir.ui.view">
+        <field name="name">ribs.timesheet.lock.log.pivot</field>
+        <field name="model">ribs.timesheet.lock.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Lock Incidents">
+                <field name="employee_id" type="row" />
+                <field name="lock_date" interval="month" type="col" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_lock_log" model="ir.actions.act_window">
+        <field name="name">Lock Incidents</field>
+        <field name="res_model">ribs.timesheet.lock.log</field>
+        <field name="view_mode">list,graph,pivot</field>
+    </record>
+</odoo>

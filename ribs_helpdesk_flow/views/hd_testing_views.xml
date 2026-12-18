@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- ================= templates ================= -->
+    <record id="view_hd_test_template_list" model="ir.ui.view">
+        <field name="name">ribs.hd.test.template.list</field>
+        <field name="model">ribs.hd.test.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="module_id" placeholder="Default (all modules)" />
+                <field name="line_count" string="Cases" />
+            </list>
+        </field>
+    </record>
+    <record id="view_hd_test_template_form" model="ir.ui.view">
+        <field name="name">ribs.hd.test.template.form</field>
+        <field name="model">ribs.hd.test.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Payroll unit tests" /></h1></div>
+                    <group>
+                        <field name="module_id" placeholder="Empty = default template for modules without their own" />
+                        <field name="active" invisible="1" />
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="category_id" />
+                            <field name="code" />
+                            <field name="feature" />
+                            <field name="scenario" />
+                            <field name="precondition" optional="hide" />
+                            <field name="steps" optional="show" />
+                            <field name="test_data" optional="hide" />
+                            <field name="expected" />
+                            <field name="priority" optional="show" />
+                            <field name="test_type" optional="show" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hd_test_templates" model="ir.actions.act_window">
+        <field name="name">Unit Test Templates</field>
+        <field name="res_model">ribs.hd.test.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p>A checklist per module. When a task goes to Unit Testing, its module's template
+            (or the default template) is copied to the task.</p></field>
+    </record>
+
+    <record id="view_hd_test_category_list" model="ir.ui.view">
+        <field name="name">ribs.hd.test.category.list</field>
+        <field name="model">ribs.hd.test.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle" />
+                <field name="code" />
+                <field name="name" />
+                <field name="active" widget="boolean_toggle" optional="hide" />
+            </list>
+        </field>
+    </record>
+    <record id="action_hd_test_categories" model="ir.actions.act_window">
+        <field name="name">Test Categories</field>
+        <field name="res_model">ribs.hd.test.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ================= test cases (analysis / full-screen checklist) ================= -->
+    <record id="view_hd_test_case_list" model="ir.ui.view">
+        <field name="name">ribs.hd.test.case.list</field>
+        <field name="model">ribs.hd.test.case</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" decoration-success="status in ('pass', 'na')" decoration-danger="status == 'fail'"
+                  decoration-muted="not is_applicable">
+                <field name="task_id" optional="hide" />
+                <field name="category_id" readonly="1" />
+                <field name="code" readonly="1" />
+                <field name="scenario" readonly="1" />
+                <field name="steps" readonly="1" optional="show" />
+                <field name="expected" readonly="1" />
+                <field name="actual" />
+                <field name="status" widget="badge" decoration-success="status == 'pass'" decoration-danger="status == 'fail'"
+                       decoration-warning="status == 'pending'" />
+                <field name="tester_id" optional="hide" />
+                <field name="is_applicable" column_invisible="1" />
+            </list>
+        </field>
+    </record>
+    <record id="view_hd_test_case_search" model="ir.ui.view">
+        <field name="name">ribs.hd.test.case.search</field>
+        <field name="model">ribs.hd.test.case</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="task_id" />
+                <field name="scenario" />
+                <filter name="applicable" string="Applicable" domain="[('is_applicable', '=', True)]" />
+                <filter name="todo" string="To Test" domain="[('status', '=', 'pending')]" />
+                <filter name="failed" string="Failed" domain="[('status', '=', 'fail')]" />
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}" />
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}" />
+                    <filter name="group_task" string="Task" context="{'group_by': 'task_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_hd_test_case_pivot" model="ir.ui.view">
+        <field name="name">ribs.hd.test.case.pivot</field>
+        <field name="model">ribs.hd.test.case</field>
+        <field name="arch" type="xml">
+            <pivot string="Test Results">
+                <field name="category_id" type="row" />
+                <field name="status" type="col" />
+            </pivot>
+        </field>
+    </record>
+    <record id="action_hd_test_results" model="ir.actions.act_window">
+        <field name="name">Test Results</field>
+        <field name="res_model">ribs.hd.test.case</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_applicable': 1}</field>
+    </record>
+
+    <!-- ================= work task: checklist page + buttons ================= -->
+    <record id="view_task_form_hd_testing" model="ir.ui.view">
+        <field name="name">project.task.form.hd.testing</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="ribs_helpdesk_flow.view_task_form_hd" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_hd_open_checklist" type="object" class="oe_stat_button" icon="checklist"
+                        invisible="not hd_is_work_task or not hd_test_total">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="hd_test_passed" nolabel="1" /> / <field name="hd_test_total" nolabel="1" /></span>
+                        <span class="o_stat_text">Tests Passed</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='hd_workflow']" position="after">
+                <page string="Test Checklist" name="hd_checklist" invisible="not hd_is_work_task or not hd_is_testing">
+                    <field name="hd_checklist_ok" invisible="1" />
+                    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                        <span class="badge rounded-pill text-bg-success">Passed <field name="hd_test_passed" class="oe_inline" /></span>
+                        <span class="badge rounded-pill text-bg-danger">Failed <field name="hd_test_failed" class="oe_inline" /></span>
+                        <span class="badge rounded-pill text-bg-warning">To test <field name="hd_test_pending" class="oe_inline" /></span>
+                        <span class="text-muted small">Template: <field name="hd_test_template_id" class="oe_inline" readonly="1" /></span>
+                        <button name="action_hd_load_checklist" type="object" string="Load / Reload Checklist" class="btn-link"
+                                invisible="hd_state != 'testing' or not (hd_is_my_unit or hd_can_lead)" />
+                        <button name="action_hd_mark_remaining_pass" type="object" string="Mark Remaining as Pass" class="btn-link"
+                                invisible="hd_state != 'testing' or not (hd_is_my_unit or hd_is_admin) or not hd_test_pending"
+                                confirm="Mark every applicable test that is still 'To Test' as Pass?" />
+                    </div>
+                    <group>
+                        <field name="hd_test_category_ids" widget="many2many_tags"
+                               readonly="hd_state != 'testing' or not (hd_is_my_unit or hd_can_lead)" />
+                    </group>
+                    <field name="hd_test_case_ids" readonly="hd_state != 'testing' or not (hd_is_my_unit or hd_can_lead)">
+                        <list editable="bottom" decoration-success="status in ('pass', 'na')" decoration-danger="status == 'fail'"
+                              decoration-muted="not is_applicable">
+                            <field name="sequence" widget="handle" />
+                            <field name="category_id" />
+                            <field name="code" />
+                            <field name="scenario" />
+                            <field name="steps" optional="show" />
+                            <field name="test_data" optional="hide" />
+                            <field name="expected" />
+                            <field name="actual" />
+                            <field name="status" widget="badge" decoration-success="status == 'pass'"
+                                   decoration-danger="status == 'fail'" decoration-warning="status == 'pending'" />
+                            <field name="is_applicable" column_invisible="1" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_hd_test_results" name="Test Results" parent="menu_hd_work" action="action_hd_test_results"
+              sequence="5" groups="group_hd_team_lead" />
+    <menuitem id="menu_hd_config_test_templates" name="Unit Test Templates" parent="ribs_ticket_sla.menu_ribs_config"
+              action="action_hd_test_templates" sequence="15" groups="group_hd_team_lead" />
+    <menuitem id="menu_hd_config_test_categories" name="Test Categories" parent="ribs_ticket_sla.menu_ribs_config"
+              action="action_hd_test_categories" sequence="16" groups="group_hd_admin" />
+</odoo>

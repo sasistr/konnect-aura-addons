@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="ribs_gdrive_config_form" model="ir.ui.view">
+        <field name="name">ribs.gdrive.config.form</field>
+        <field name="model">ribs.gdrive.config</field>
+        <field name="arch" type="xml">
+            <form string="Google Drive Configuration">
+                <div class="alert alert-info" role="alert">
+                    <b>One-time setup in Google Cloud Console</b>
+                    (console.cloud.google.com, signed in with your Google account):
+                    <ol class="mb-0 mt-2">
+                        <li>Create a project, then <b>APIs &amp; Services → Library</b> → enable <b>Google Drive API</b>.</li>
+                        <li><b>OAuth consent screen</b>: User type <i>External</i> (or Internal for Google Workspace),
+                            add your Google account(s) under <b>Test users</b>.</li>
+                        <li><b>Credentials → Create credentials → OAuth client ID</b> → type <b>Web application</b>.</li>
+                        <li>Under <b>Authorized redirect URIs</b> add the address(es) shown below.</li>
+                        <li>Copy the <b>Client ID</b> and <b>Client Secret</b> here and click Save.</li>
+                    </ol>
+                </div>
+                <group>
+                    <field name="client_id" placeholder="xxxxxxxx.apps.googleusercontent.com" />
+                    <field name="client_secret" password="True" />
+                </group>
+                <group string="Authorized redirect URIs to register in Google">
+                    <field name="redirect_uri_local" widget="CopyClipboardChar" />
+                    <field name="redirect_uri_current" widget="CopyClipboardChar" />
+                    <field name="connected_users" />
+                </group>
+                <p class="text-muted">
+                    Google accepts plain <b>http://</b> only for <b>localhost</b>. Connect each Google account once
+                    from the server PC using http://localhost; afterwards Drive works from every computer.
+                    A public https address can be registered instead if the server has one.
+                </p>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary" />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gdrive_config" model="ir.actions.act_window">
+        <field name="name">Google Drive Configuration</field>
+        <field name="res_model">ribs.gdrive.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

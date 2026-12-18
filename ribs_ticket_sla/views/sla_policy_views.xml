@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_sla_policy_list" model="ir.ui.view">
+        <field name="name">ribs.ticket.sla.policy.list</field>
+        <field name="model">ribs.ticket.sla.policy</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle" />
+                <field name="ticket_category" />
+                <field name="ticket_priority" />
+                <field name="response_hours" widget="float_time" />
+                <field name="resolution_hours" widget="float_time" />
+                <field name="company_id" groups="base.group_multi_company" optional="show" />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sla_policy" model="ir.actions.act_window">
+        <field name="name">SLA Policies</field>
+        <field name="res_model">ribs.ticket.sla.policy</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p>Response and resolution targets in <b>working hours</b> per category and priority.
+                Empty priority = applies to any priority of that category.</p>
+        </field>
+    </record>
+</odoo>

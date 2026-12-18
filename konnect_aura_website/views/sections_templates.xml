@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Section heading: number, label, title -->
+    <template id="ka_section_head" name="Aura Section Heading">
+        <div t-attf-class="ka-section-head ka-reveal #{'ka-head-center' if ka_center else ''}">
+            <span class="ka-pill"><i/><t t-out="ka_label"/></span>
+            <h2 class="ka-h2" t-out="ka_title"/>
+            <p t-if="ka_lead" class="ka-lead" t-out="ka_lead"/>
+        </div>
+    </template>
+
+
+    <!-- Odoo screenshot in a browser frame. ka_img: file name in static/src/img/odoo (without .webp) -->
+    <template id="ka_shot" name="Aura Screenshot Frame">
+        <figure t-attf-class="ka-shot #{ka_class or ''}">
+            <div class="ka-shot-bar"><span class="ka-frame-dots"><i/><i/><i/></span></div>
+            <img t-attf-src="/konnect_aura_website/static/src/img/odoo/#{ka_img}.webp" t-att-alt="'Odoo %s' % (ka_label or '')" loading="lazy" decoding="async"/>
+        </figure>
+    </template>
+
+    <!-- 3D canvas: the aura particle sphere (drawn by static/src/js/aura.js) -->
+    <template id="ka_aura_canvas" name="Aura 3D Canvas">
+        <!-- Hide the animated content until the page script reveals it (CSS shows it anyway after 3s) -->
+        <script>document.documentElement.classList.add('ka-js');</script>
+        <div class="ka-aura" aria-hidden="true">
+            <div class="ka-aura-glow"/>
+            <canvas class="ka-aura-canvas"/>
+        </div>
+    </template>
+
+    <!-- Short hero for inner pages -->
+    <template id="ka_page_hero" name="Aura Page Hero">
+        <!-- Inner pages: dark editorial hero with a 3D stack of product screens.
+             Params: ka_crumb, ka_title, ka_accent (gradient words), ka_sub,
+             ka_shots ("a,b,c" screenshot names), ka_stats ([(value, label)]) -->
+        <section class="ka-phero" data-ka-section="Intro">
+            <script>document.documentElement.classList.add('ka-js');</script>
+            <div class="ka-phero-grid" aria-hidden="true"/>
+            <div class="ka-phero-glow ka-phero-glow-a" aria-hidden="true"/>
+            <div class="ka-phero-glow ka-phero-glow-b" aria-hidden="true"/>
+            <div class="container ka-phero-inner">
+                <div class="ka-phero-copy">
+                    <nav class="ka-phero-crumb ka-reveal">
+                        <a href="/">Home</a><i class="oi" data-icon="east"/><span t-out="ka_crumb"/>
+                    </nav>
+                    <h1 class="ka-phero-title ka-reveal">
+                        <t t-out="ka_title"/> <span class="ka-grad" t-out="ka_accent"/>
+                    </h1>
+                    <p class="ka-phero-sub ka-reveal" t-out="ka_sub"/>
+                    <div class="ka-phero-actions ka-reveal">
+                        <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="oi" data-icon="east"/></a>
+                        <a href="#ka-next" class="ka-btn ka-btn-ghost">Read more <i class="oi" data-icon="south"/></a>
+                    </div>
+                    <dl t-if="ka_stats" class="ka-phero-stats ka-reveal">
+                        <div t-foreach="ka_stats" t-as="stat">
+                            <dt t-out="stat[0]"/>
+                            <dd t-out="stat[1]"/>
+                        </div>
+                    </dl>
+                </div>
+                <div class="ka-phero-stage" aria-hidden="true">
+                    <div class="ka-phero-floor"/>
+                    <div class="ka-phero-stack">
+                        <t t-foreach="(ka_shots or 'website,crm_sales,project').split(',')" t-as="shot">
+                            <div t-attf-class="ka-phero-layer ka-phero-layer-#{shot_index}">
+                                <t t-call="konnect_aura_website.ka_shot" ka_img="shot.strip()"/>
+                            </div>
+                        </t>
+                        <!-- Phone built in CSS, in front of the screens -->
+                        <div class="ka-phero-phone">
+                            <div class="ka-phone">
+                                <span class="ka-phone-notch"/>
+                                <img t-attf-src="/konnect_aura_website/static/src/img/odoo/#{ka_phone or 'ecommerce'}.webp" alt=""/>
+                            </div>
+                        </div>
+                        <!-- Glass cubes with app icons (real 3D: six faces each) -->
+                        <t t-foreach="(ka_cubes or 'calculate,group,shopping_cart').split(',')" t-as="cube_icon">
+                            <div t-attf-class="ka-cube-wrap ka-cube-wrap-#{cube_icon_index}">
+                                <div class="ka-cube">
+                                    <span class="ka-cube-face ka-cube-front"><i class="oi" t-att-data-icon="cube_icon"/></span>
+                                    <span class="ka-cube-face ka-cube-back"><i class="oi" t-att-data-icon="cube_icon"/></span>
+                                    <span class="ka-cube-face ka-cube-right"/>
+                                    <span class="ka-cube-face ka-cube-left"/>
+                                    <span class="ka-cube-face ka-cube-top"/>
+                                    <span class="ka-cube-face ka-cube-bottom"/>
+                                </div>
+                            </div>
+                        </t>
+                        <div class="ka-phero-badge">
+                            <t t-call="konnect_aura_website.ka_symbol" ka_symbol_class="'ka-phero-badge-symbol'"/>
+                            <span>Built and supported by <b t-out="website.company_id.name"/></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span id="ka-next" class="ka-phero-anchor"/>
+        </section>
+    </template>
+
+    <!-- The eight service lines -->
+    <template id="ka_services_grid" name="Aura Services Bento">
+        <!-- (size, icon, title, text, screenshot or False) -->
+        <t t-set="ka_services" t-value="[
+            ('xl', 'deployed_code', 'Odoo ERP Solutions', 'Implementation, customisation and migration of Odoo for sales, inventory, accounting, HR and the rest of your operations.', 'crm_sales'),
+            ('wide', 'desktop_windows', 'Website Development', 'Corporate sites, web apps and landing pages that load fast and are easy to update.', 'website'),
+            ('square', 'smartphone', 'Mobile Apps', 'Android, iOS and Flutter apps connected to your systems.', False),
+            ('square dark', 'link', 'API &amp; Integration', 'REST APIs, payment gateways and reliable data sync.', False),
+            ('wide', 'shopping_bag', 'eCommerce', 'Online shops and multi-vendor marketplaces with payments and shipping.', 'ecommerce'),
+            ('small', 'flash_on', 'AI &amp; Automation', 'Automated workflows, reporting and AI assistants.', 'analytics'),
+            ('small', 'group', 'CRM, HRMS &amp; POS', 'Customers, people and checkout in one place.', 'point_of_sale'),
+            ('banner', 'code', 'Custom Software Development', 'Business management, ERP, CRM, HRMS, billing, school and hospital software, and SaaS products, planned and delivered in stages.', 'project'),
+        ]"/>
+        <div class="ka-bento">
+            <t t-foreach="ka_services" t-as="svc">
+                <article t-attf-class="ka-tile ka-tile-#{svc[0].replace(' ', ' ka-tile-')} ka-reveal" t-attf-style="--ka-delay: #{svc_index * 60}ms">
+                    <div class="ka-tile-text">
+                        <span class="ka-tile-icon"><i class="oi" t-att-data-icon="svc[1]"/></span>
+                        <h3 class="ka-h3" t-out="svc[2]"/>
+                        <p t-out="svc[3]"/>
+                    </div>
+                    <div t-if="svc[4]" class="ka-tile-shot">
+                        <t t-call="konnect_aura_website.ka_shot" ka_img="svc[4]" ka_label="svc[2]"/>
+                    </div>
+                    <div t-elif="'dark' in svc[0]" class="ka-tile-art ka-tile-art-links" aria-hidden="true"><i/><i/><i/><i/><i/></div>
+                    <div t-else="" class="ka-tile-art ka-tile-art-phone" aria-hidden="true"><span/></div>
+                </article>
+            </t>
+        </div>
+    </template>
+
+    <!-- Platform showcase: Odoo apps as 3D stacked browser frames (screenshots from the Odoo documentation) -->
+    <template id="ka_platform" name="Aura Platform Showcase">
+        <t t-set="ka_apps" t-value="[
+            ('group', 'CRM &amp; Sales', 'Pipeline, quotations and orders in one view.', 'crm_sales', 'cover', 'CRM'),
+            ('bar_chart', 'Analytics', 'Live dashboards for revenue, leads and teams.', 'analytics', 'cover', 'Dashboards'),
+            ('calculate', 'Accounting', 'Bank reconciliation, taxes and financial reports.', 'accounting', 'cover', 'Accounting'),
+            ('badge', 'HR &amp; Payroll', 'Payslips, pay runs and employee costs.', 'payroll', 'contain', 'Payroll'),
+            ('storefront', 'Point of Sale', 'Fast checkout for shops and restaurants.', 'point_of_sale', 'contain', 'Point of Sale'),
+            ('account_tree', 'Projects', 'Planning, milestones and timesheets.', 'project', 'cover', 'Project'),
+            ('factory', 'Manufacturing', 'Work orders and full lot traceability.', 'manufacturing', 'contain', 'Manufacturing'),
+            ('desktop_windows', 'Website', 'Drag-and-drop website and eCommerce.', 'website', 'cover', 'Website'),
+        ]"/>
+        <div class="ka-platform">
+            <div class="ka-platform-tabs ka-reveal" role="tablist" aria-label="Odoo apps">
+                <t t-foreach="ka_apps" t-as="app">
+                    <button type="button" role="tab" t-attf-class="ka-ptab #{'is-active' if app_index == 0 else ''}"
+                            t-att-data-ka-tab="str(app_index)" t-att-aria-selected="'true' if app_index == 0 else 'false'">
+                        <i class="oi" t-att-data-icon="app[0]"/>
+                        <span class="ka-ptab-text">
+                            <strong t-out="app[1]"/>
+                            <small t-out="app[2]"/>
+                        </span>
+                    </button>
+                </t>
+            </div>
+            <div class="ka-stage-wrap ka-reveal">
+                <div class="ka-stage-glow" aria-hidden="true"/>
+                <div class="ka-stage">
+                    <div class="ka-stage-inner">
+                        <t t-foreach="ka_apps" t-as="app">
+                            <figure class="ka-frame" t-att-data-ka-frame="str(app_index)" t-att-data-pos="str(app_index)">
+                                <div class="ka-frame-bar">
+                                    <span class="ka-frame-dots"><i/><i/><i/></span>
+                                    <span class="ka-frame-url">odoo <span>›</span> <t t-out="app[5]"/></span>
+                                </div>
+                                <div t-attf-class="ka-frame-body ka-fit-#{app[4]}">
+                                    <img t-attf-src="/konnect_aura_website/static/src/img/odoo/#{app[3]}.webp"
+                                         t-att-alt="'Odoo %s' % app[5]" loading="lazy" decoding="async"/>
+                                </div>
+                            </figure>
+                        </t>
+                    </div>
+                </div>
+                <div class="ka-stage-badge">
+                    <t t-call="konnect_aura_website.ka_symbol"/>
+                    <span>Implemented, customised and supported by <strong t-out="website.company_id.name"/></span>
+                </div>
+            </div>
+        </div>
+        <p class="ka-credit">Product screenshots from the
+            <a href="https://www.odoo.com/documentation/19.0/" target="_blank" rel="noopener">Odoo documentation</a>,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+    </template>
+
+    <!-- How we work: six steps -->
+    <template id="ka_process" name="Aura Process Timeline">
+        <t t-set="ka_steps" t-value="[
+            ('Discover', 'Your business, your users and the problem worth solving.'),
+            ('Design', 'Scope, screens and architecture agreed in plain language.'),
+            ('Develop', 'Short stages, with working software along the way.'),
+            ('Test', 'Every feature checked against real scenarios.'),
+            ('Launch', 'Careful go-live, data migration and training.'),
+            ('Support', 'Maintenance and improvements after launch.'),
+        ]"/>
+        <div class="ka-timeline">
+            <div class="ka-timeline-track" aria-hidden="true"><i/></div>
+            <ol class="ka-timeline-steps">
+                <t t-foreach="ka_steps" t-as="step">
+                    <li class="ka-tstep ka-reveal" t-attf-style="--ka-delay: #{step_index * 90}ms">
+                        <span class="ka-tstep-dot"/>
+                        <span class="ka-tstep-week" t-out="'Step %s' % (step_index + 1)"/>
+                        <h3 class="ka-h3" t-out="step[0]"/>
+                        <p t-out="step[1]"/>
+                    </li>
+                </t>
+            </ol>
+        </div>
+    </template>
+
+    <!-- Closing call to action -->
+    <template id="ka_cta" name="Aura Call to Action">
+        <section class="ka-cta" data-ka-section="Contact">
+            <t t-call="konnect_aura_website.ka_aura_canvas"/>
+            <div class="container ka-cta-inner ka-reveal">
+                <t t-call="konnect_aura_website.ka_symbol" ka_symbol_class="'ka-cta-symbol'"/>
+                <h2 class="ka-h2">Tell us what you want to build.</h2>
+                <p class="ka-lead">Share your idea, your current system or the problem you are facing.
+                    <t t-out="website.company_id.name"/> will reply with a clear scope and next steps, with no obligation.</p>
+                <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="oi" data-icon="east"/></a>
+            </div>
+        </section>
+    </template>
+</odoo>

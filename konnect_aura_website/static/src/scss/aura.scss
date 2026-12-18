@@ -1,0 +1,2765 @@
+// Konnect Aura website theme
+// Palette taken from the KA monogram: ink strokes, aura-violet dot, lavender ground.
+
+$ka-ink: #12306E;
+$ka-ink-2: #0F2A62;
+$ka-violet: #F26A1B;
+$ka-violet-2: #FF9A52;
+$ka-cyan: #FFC078;
+$ka-lavender: #F3F6FC;
+$ka-muted: #5D6178;
+$ka-line: rgba(22, 26, 51, 0.12);
+$ka-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+// ---------- Brand (header logo, also used in the CTA) ----------
+.ka-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    line-height: 1;
+}
+.ka-symbol {
+    width: 2.4rem;
+    height: auto;
+    color: $ka-ink;
+    flex-shrink: 0;
+    .ka-symbol-dot { fill: $ka-violet; }
+}
+.ka-wordmark {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: $ka-ink;
+    white-space: nowrap;
+    .ka-wordmark-strong { font-weight: 700; }
+    .ka-wordmark-light { font-weight: 400; color: $ka-violet; }
+}
+.ka-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none !important;
+}
+
+// ---------- Page ----------
+.ka-page {
+    --ka-delay: 0ms;
+    color: $ka-ink;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+
+    a { text-decoration: none; }
+    p { color: $ka-muted; line-height: 1.7; }
+
+    .ka-h1 {
+        font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        max-width: 15ch;
+        margin: 0 0 1.5rem;
+        em {
+            font-style: normal;
+            background: linear-gradient(100deg, $ka-violet-2, $ka-cyan);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    }
+    .ka-h2 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        max-width: 22ch;
+        margin: 0.9rem 0 1rem;
+    }
+    .ka-h3 {
+        font-size: 1.15rem;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        margin: 0 0 0.5rem;
+    }
+    .ka-lead { font-size: 1.15rem; max-width: 60ch; }
+}
+
+.ka-eyebrow, .ka-index {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $ka-violet;
+}
+.ka-index-line {
+    display: inline-block;
+    width: 2.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+// ---------- Buttons & links ----------
+.ka-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: transform 0.4s $ka-ease, box-shadow 0.4s $ka-ease, background 0.3s;
+    &:hover { transform: translateY(-2px); }
+}
+.ka-btn-primary {
+    background: $ka-violet;
+    color: #fff !important;
+    box-shadow: 0 10px 30px -10px rgba($ka-violet, 0.8);
+    &:hover { box-shadow: 0 18px 40px -12px rgba($ka-violet, 0.9); background: lighten($ka-violet, 4%); }
+}
+.ka-btn-ghost {
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(6px);
+    &:hover { border-color: #fff; }
+}
+.ka-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: $ka-violet !important;
+    i { transition: transform 0.3s $ka-ease; }
+    &:hover i { transform: translateX(4px); }
+}
+
+// ---------- Hero: light sky, glossy particle waves, KA symbol with its aura ring ----------
+$ka-sky-1: #5D79E4;
+$ka-sky-2: #8EA8F4;
+$ka-sky-3: #C9D8FC;
+$ka-sky-4: #EEF3FF;
+$ka-navy: #1A3F86;
+$ka-violet-deep: #B8460A;
+
+.ka-hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, $ka-sky-1 0%, $ka-sky-2 38%, $ka-sky-3 72%, $ka-sky-4 100%);
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+    .ka-h1 {
+        color: #fff;
+        font-weight: 300;
+        text-shadow: 0 2px 40px rgba(14, 45, 110, 0.25);
+        b { font-weight: 700; }
+        em { font-style: normal; font-weight: 700; color: $ka-violet-deep; text-shadow: none; }
+    }
+    .ka-hero-sub { color: $ka-navy; font-size: 1.15rem; max-width: 48ch; opacity: 0.9; }
+    .ka-eyebrow { color: #fff; opacity: 0.9; }
+    .ka-btn-ghost { color: $ka-navy !important; border-color: rgba($ka-navy, 0.3); background: rgba(255, 255, 255, 0.35); &:hover { border-color: $ka-navy; } }
+}
+.ka-hero-sm { min-height: 78vh; }
+.ka-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+    padding-top: 9.5rem;   // room for the transparent header
+    padding-bottom: 10rem;
+    .ka-h1 { font-size: clamp(2.4rem, 5.2vw, 4.7rem); max-width: 16ch; }
+    @media (max-width: 767.98px) { padding-top: 7.5rem; padding-bottom: 24rem; }
+}
+.ka-hero-sm .ka-hero-inner { padding-bottom: 8rem; @media (max-width: 767.98px) { padding-bottom: 16rem; } }
+.ka-hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+// The 3D layer sits behind the content.
+// Odoo's website CSS sets `position: relative` on section children, hence the !important.
+.ka-page .ka-hero > .ka-aura,
+.ka-page .ka-cta > .ka-aura,
+.ka-aura {
+    position: absolute !important;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+.ka-aura-canvas { width: 100%; height: 100%; display: block; }
+.ka-aura-glow {
+    position: absolute;
+    right: 12%;
+    top: 40%;
+    width: 38vmax;
+    height: 38vmax;
+    transform: translate(20%, -50%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%);
+    @media (max-width: 767.98px) { right: 50%; top: auto; bottom: 0; transform: translate(50%, 0); }
+}
+
+// Bottom strip: logo / scroll more / tagline
+.ka-hero-foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.4rem;
+    z-index: 2;
+    color: #fff;
+    .ka-hero-foot-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        > * { flex: 1 1 0; }
+        > .ka-scroll-cue { flex: 0 0 auto; }
+    }
+    font-size: 0.8rem;
+    .ka-symbol { width: 1.9rem; color: #fff; }
+    .ka-wordmark { font-size: 1rem; color: #fff; .ka-wordmark-light { color: rgba(255, 255, 255, 0.85); } }
+    .ka-hero-tagline { text-align: right; letter-spacing: 0.08em; opacity: 0.85; }
+    @media (max-width: 767.98px) { .ka-hero-foot-row { justify-content: center; } .ka-logo, .ka-hero-tagline { display: none !important; } }
+}
+.ka-scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    i { animation: ka-bob 1.8s $ka-ease infinite; }
+}
+
+// Mobile timeline: Discover -> Build -> Grow
+.ka-hero-timeline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4.2rem;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: #fff;
+    .ka-tl-step { text-align: center; }
+    .ka-tl-name { display: block; font-size: 1.35rem; font-weight: 300; letter-spacing: -0.01em; }
+    .ka-tl-step:last-child .ka-tl-name { font-weight: 700; }
+    .ka-tl-sub { display: block; font-size: 0.68rem; letter-spacing: 0.08em; opacity: 0.85; }
+    .ka-tl-arrow { margin-top: 0.55rem; opacity: 0.8; }
+    @media (min-width: 768px) { display: none; }
+}
+
+// Breadcrumb on the sky
+.ka-hero .ka-breadcrumb { color: rgba(255, 255, 255, 0.8); a { color: #fff !important; } }
+
+// Headline words blur in one by one
+.ka-js .ka-reveal-words .ka-w {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(0.3em);
+    transition: opacity 1s $ka-ease, filter 1.1s $ka-ease, transform 1s $ka-ease;
+    transition-delay: calc(var(--i, 0) * 75ms + 150ms);
+}
+.ka-js .ka-reveal-words.is-in .ka-w { opacity: 1; filter: blur(0); transform: none; }
+
+// ---------- Header: floating glass bar with the glowing KA tile (Konnect Aura pages) ----------
+#wrapwrap:has(.ka-page) > header#top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    padding-top: 0.9rem;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: padding 0.35s $ka-ease;
+    .navbar { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0; }
+    .o_main_nav {
+        align-items: center;
+        padding: 0.45rem 0.5rem 0.45rem 0.55rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(18px) saturate(1.5);
+        -webkit-backdrop-filter: blur(18px) saturate(1.5);
+        box-shadow: 0 24px 50px -28px rgba(12, 36, 88, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        transition: background 0.35s $ka-ease, box-shadow 0.35s $ka-ease;
+    }
+    .o_header_mobile .o_main_nav { border-radius: 1.4rem; padding: 0.4rem 0.4rem 0.4rem 0.5rem; margin: 0 0.75rem; width: auto; }
+    .top_menu { margin: 0 auto !important; gap: 0.15rem; }
+    .nav-link, .o_search_btn, .navbar-toggler { color: #fff !important; }
+    .top_menu .nav-link {
+        padding: 0.5rem 1rem !important;
+        border-radius: 999px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        text-decoration: none !important;
+        transition: background 0.25s;
+        &:hover { background: rgba(255, 255, 255, 0.12); }
+        &.active { background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+    }
+    .navbar-toggler-icon { filter: brightness(0) invert(1); }
+    .o_navlink_background { background: rgba(255, 255, 255, 0.14) !important; }
+    .o_nav_link_btn { border-color: rgba(255, 255, 255, 0.4) !important; border-radius: 999px; text-decoration: none !important; }
+    .o_nav-link_secondary small { opacity: 0.85; }
+    .ka-wordmark { color: #fff; .ka-wordmark-light { color: rgba(255, 255, 255, 0.9); } }
+    .btn_cta {
+        border-radius: 999px;
+        padding: 0.6rem 1.3rem;
+        background: #fff !important;
+        border-color: #fff !important;
+        color: $ka-navy !important;
+        font-weight: 600;
+        box-shadow: 0 8px 24px -10px rgba(20, 52, 118, 0.5);
+        &::after { content: "\2192"; margin-left: 0.6rem; display: inline-block; transition: transform 0.3s $ka-ease; }
+        &:hover::after { transform: translateX(3px); }
+    }
+    // Pinned on scroll: the bar itself turns deep ink glass, the page behind stays visible around it.
+    &.o_header_affixed { position: fixed; padding-top: 0.55rem; }
+    &.o_header_is_scrolled .o_main_nav, &.o_header_affixed .o_main_nav {
+        background: rgba($ka-ink-2, 0.84);
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 20px 45px -18px rgba(5, 8, 30, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+}
+.ka-page [id] { scroll-margin-top: 6rem; }
+// While editing, keep Odoo's normal header so its tools stay usable
+.editor_enable #wrapwrap:has(.ka-page) > header#top { position: relative; }
+
+// ---------- Section rail (fixed "01 / Intro" indicator) ----------
+.ka-rail {
+    position: fixed;
+    left: 1.4rem;
+    top: 50%;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    transform: translateY(-50%);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: $ka-violet;
+    pointer-events: none;
+    .ka-rail-bar { position: relative; width: 1px; height: 90px; background: rgba(242, 106, 27, 0.25); i { position: absolute; inset: 0 0 auto; height: 0; background: $ka-violet; } }
+    .ka-rail-label { writing-mode: vertical-rl; transform: rotate(180deg); text-transform: uppercase; }
+    @media (max-width: 991.98px) { display: none; }
+}
+
+// ---------- Sections ----------
+.ka-section {
+    position: relative;
+    padding: clamp(5rem, 11vw, 9rem) 0;
+}
+.ka-section-dark {
+    background: $ka-ink;
+    color: #fff;
+    .ka-h2, .ka-h3, .ka-h1 { color: #fff; }
+    p, .ka-lead { color: rgba(255, 255, 255, 0.68); }
+    .ka-index { color: $ka-violet-2; }
+    .ka-link { color: $ka-violet-2 !important; }
+}
+.ka-section-tint { background: $ka-lavender; }
+.ka-section-head { margin-bottom: 3.5rem; }
+
+.ka-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; }
+}
+.ka-sticky { position: sticky; top: 7rem; }
+
+.ka-checks {
+    list-style: none;
+    padding: 0;
+    margin: 1.6rem 0 2rem;
+    li {
+        position: relative;
+        padding: 0.9rem 0 0.9rem 2.2rem;
+        border-bottom: 1px solid rgba(127, 127, 160, 0.22);
+        font-weight: 500;
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 0.9rem;
+            height: 0.9rem;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            background: radial-gradient(circle at 35% 35%, $ka-violet-2, $ka-violet);
+            box-shadow: 0 0 0 5px rgba($ka-violet, 0.15);
+        }
+    }
+}
+.ka-checks-lg li { font-size: 1.2rem; padding-top: 1.3rem; padding-bottom: 1.3rem; }
+
+// ---------- Cards with 3D tilt ----------
+.ka-tilt {
+    --ka-rx: 0deg;
+    --ka-ry: 0deg;
+    transform-style: preserve-3d;
+    transition: transform 0.6s $ka-ease, box-shadow 0.6s $ka-ease, opacity 0.9s $ka-ease;
+}
+
+.ka-services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    @media (max-width: 1199.98px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 575.98px) { grid-template-columns: 1fr; }
+}
+.ka-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.6rem 1.7rem;
+    border-radius: 1.4rem;
+    background: #fff;
+    border: 1px solid $ka-line;
+    box-shadow: 0 1px 0 rgba(22, 26, 51, 0.04);
+    p { flex: 1; font-size: 0.95rem; }
+    &:hover { box-shadow: 0 30px 60px -30px rgba($ka-violet, 0.45); border-color: rgba($ka-violet, 0.35); }
+}
+.ka-card-num { position: absolute; top: 1.4rem; right: 1.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; color: rgba(22, 26, 51, 0.35); }
+.ka-card-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-bottom: 1.4rem;
+    border-radius: 1rem;
+    font-size: 1.3rem;
+    color: #fff;
+    background: linear-gradient(140deg, $ka-violet-2, $ka-violet 55%, $ka-ink);
+    box-shadow: 0 12px 24px -10px rgba($ka-violet, 0.8);
+    transform: translateZ(40px);
+}
+
+.ka-why {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid $ka-line;
+    border-left: 1px solid $ka-line;
+    @media (max-width: 991.98px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 575.98px) { grid-template-columns: 1fr; }
+}
+.ka-values { grid-template-columns: repeat(5, minmax(0, 1fr)); @media (max-width: 1199.98px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ka-why-item {
+    padding: 2.2rem 1.8rem;
+    border-right: 1px solid $ka-line;
+    border-bottom: 1px solid $ka-line;
+    transition: background 0.4s;
+    i { font-size: 1.5rem; color: $ka-violet; margin-bottom: 1.2rem; display: block; }
+    &:hover { background: $ka-lavender; }
+}
+
+.ka-industries {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    @media (max-width: 991.98px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ka-industry {
+    padding: 1.6rem;
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba($ka-violet, 0.12);
+    backdrop-filter: blur(8px);
+    i { font-size: 1.4rem; color: $ka-violet; margin-bottom: 1rem; display: block; }
+    p { font-size: 0.92rem; margin: 0; }
+}
+
+// ---------- Projects ----------
+.ka-projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; }
+}
+.ka-project {
+    padding: 1.2rem 1.2rem 1.8rem;
+    border-radius: 1.6rem;
+    background: #fff;
+    border: 1px solid $ka-line;
+    .ka-h3 { font-size: 1.3rem; margin: 0.8rem 0.4rem 1rem; }
+    &:hover { box-shadow: 0 40px 70px -35px rgba($ka-ink, 0.45); }
+}
+.ka-project-visual {
+    position: relative;
+    height: 240px;
+    margin-bottom: 1.3rem;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    background: radial-gradient(120% 120% at 30% 20%, #2B2F63, $ka-ink 60%);
+    transform: translateZ(30px);
+}
+.ka-project-2 .ka-project-visual { background: radial-gradient(120% 120% at 70% 30%, $ka-violet, #2A1F7A 55%, $ka-ink); }
+.ka-project-3 .ka-project-visual { background: radial-gradient(120% 120% at 50% 80%, #1B6E8C, #1F2453 60%, $ka-ink); }
+.ka-orb {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 140px;
+    height: 140px;
+    margin: -70px 0 0 -70px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #fff 0%, $ka-violet-2 18%, $ka-violet 45%, rgba($ka-ink, 0.2) 75%);
+    box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.5), inset -12px -16px 30px rgba(0, 0, 0, 0.35);
+    animation: ka-float 7s ease-in-out infinite;
+}
+.ka-orb-2 {
+    width: 54px;
+    height: 54px;
+    margin: 0;
+    left: 68%;
+    top: 22%;
+    background: radial-gradient(circle at 32% 30%, #fff, $ka-cyan 30%, #1B6E8C 80%);
+    animation-delay: -3s;
+    animation-duration: 9s;
+}
+.ka-tag {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $ka-violet;
+    background: $ka-lavender;
+}
+.ka-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0.4rem;
+    span { padding: 0.25rem 0.7rem; border-radius: 0.5rem; font-size: 0.8rem; border: 1px solid $ka-line; color: $ka-muted; }
+}
+
+// ---------- Process ----------
+.ka-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: none;
+}
+.ka-step {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    &:first-child { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    .ka-h3 { font-size: 1.5rem; }
+    p { margin: 0; }
+}
+.ka-step-num {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(160deg, $ka-violet-2, $ka-cyan);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+// ---------- Technology marquee ----------
+.ka-tech { padding: 2.2rem 0; border-top: 1px solid $ka-line; border-bottom: 1px solid $ka-line; overflow: hidden; }
+.ka-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.4rem;
+    white-space: nowrap;
+    animation: ka-marquee 32s linear infinite;
+    span { font-size: clamp(1.6rem, 3.4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; color: $ka-ink; }
+    .ka-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: $ka-violet; }
+}
+
+// ---------- FAQ ----------
+.ka-faq details {
+    border-bottom: 1px solid $ka-line;
+    summary {
+        position: relative;
+        list-style: none;
+        cursor: pointer;
+        padding: 1.5rem 3rem 1.5rem 0;
+        font-size: 1.15rem;
+        font-weight: 600;
+        &::-webkit-details-marker { display: none; }
+        &::after {
+            content: "+";
+            position: absolute;
+            right: 0.4rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: $ka-violet;
+            transition: transform 0.4s $ka-ease;
+        }
+    }
+    &[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    p { padding-bottom: 1.4rem; margin: 0; }
+}
+
+// ---------- Journey ("Where are you?") ----------
+.ka-journey {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    @media (max-width: 1199.98px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 575.98px) { grid-template-columns: 1fr; }
+}
+.ka-journey-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 2.2rem 1.8rem 1.8rem;
+    border-radius: 1.4rem;
+    background: #fff;
+    border: 1px solid rgba($ka-violet, 0.14);
+    color: $ka-ink !important;
+    overflow: hidden;
+    > i { font-size: 1.6rem; color: $ka-violet; margin-bottom: 1.4rem; transform: translateZ(30px); }
+    p { flex: 1; font-size: 0.95rem; }
+    &::after {
+        content: "";
+        position: absolute;
+        right: -30%;
+        bottom: -40%;
+        width: 70%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($ka-violet, 0.18), transparent 65%);
+        transition: transform 0.6s $ka-ease;
+    }
+    &:hover { box-shadow: 0 30px 60px -30px rgba($ka-violet, 0.5); &::after { transform: scale(1.6); } }
+}
+.ka-journey-num {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.4rem;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba($ka-violet, 0.12);
+}
+
+// ---------- By role ----------
+.ka-roles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.ka-role {
+    display: grid;
+    grid-template-columns: 3.4rem 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    padding: 1.6rem 1rem;
+    border-bottom: 1px solid $ka-line;
+    border-radius: 0.8rem;
+    transition: background 0.4s, padding 0.4s $ka-ease;
+    &:first-child { border-top: 1px solid $ka-line; }
+    > i {
+        display: inline-grid;
+        place-items: center;
+        width: 3.2rem;
+        height: 3.2rem;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        color: $ka-violet;
+        background: $ka-lavender;
+        transition: background 0.4s, color 0.4s;
+    }
+    p { margin: 0; }
+    &:hover { background: $ka-lavender; padding-left: 1.6rem; > i { background: $ka-violet; color: #fff; } }
+}
+
+// ---------- Platform showcase: Odoo apps in 3D browser frames ----------
+.ka-section-sky {
+    background:
+        radial-gradient(60% 50% at 85% 30%, rgba(142, 168, 244, 0.35), transparent 70%),
+        linear-gradient(180deg, #FFFFFF 0%, #EEF3FF 100%);
+}
+.ka-platform {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; }
+}
+.ka-platform-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    @media (max-width: 991.98px) {
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.5rem;
+        .ka-ptab { flex: 0 0 auto; width: auto; scroll-snap-align: start; padding: 0.55rem 0.9rem 0.55rem 0.55rem; &.is-active { transform: none; } > i { width: 2.1rem; height: 2.1rem; font-size: 1.05rem; } small { display: none; } }
+    }
+}
+.ka-ptab {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    background: transparent;
+    text-align: left;
+    color: $ka-ink;
+    transition: background 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.35s $ka-ease;
+    > i {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: 0.8rem;
+        font-size: 1.25rem;
+        color: $ka-violet;
+        background: $ka-lavender;
+        transition: background 0.35s, color 0.35s;
+    }
+    strong { display: block; font-size: 1rem; font-weight: 650; }
+    small { display: block; font-size: 0.84rem; color: $ka-muted; line-height: 1.4; }
+    &:hover { background: rgba(255, 255, 255, 0.7); }
+    &.is-active {
+        background: #fff;
+        border-color: rgba($ka-violet, 0.18);
+        box-shadow: 0 18px 40px -24px rgba(20, 52, 118, 0.45);
+        transform: translateX(6px);
+        > i { background: $ka-violet; color: #fff; }
+    }
+}
+
+.ka-stage-wrap { position: relative; padding: 4% 6% 8% 2%; }
+.ka-stage-glow {
+    position: absolute;
+    inset: 5% 0 0 10%;
+    background:
+        radial-gradient(45% 45% at 60% 45%, rgba(242, 106, 27, 0.28), transparent 70%),
+        radial-gradient(40% 40% at 30% 70%, rgba(255, 192, 120, 0.18), transparent 70%);
+    filter: blur(10px);
+}
+.ka-stage {
+    position: relative;
+    aspect-ratio: 16 / 10.4;
+    perspective: 1800px;
+    perspective-origin: 30% 40%;
+}
+.ka-stage-inner {
+    --ka-sp: 0;      // scroll progress through the section, set by the script
+    --ka-mx: 0;      // mouse position over the stage, -0.5..0.5
+    --ka-my: 0;
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform:
+        rotateX(calc(9deg - var(--ka-sp) * 6deg - var(--ka-my) * 6deg))
+        rotateY(calc(-20deg + var(--ka-sp) * 12deg + var(--ka-mx) * 8deg));
+    transition: transform 0.25s linear;
+}
+.ka-frame {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(20, 52, 118, 0.1);
+    box-shadow:
+        0 50px 90px -40px rgba(20, 52, 118, 0.55),
+        0 20px 40px -30px rgba(242, 106, 27, 0.5);
+    opacity: 0;
+    transform: translate3d(24%, -22%, -520px);
+    transition: transform 0.9s $ka-ease, opacity 0.9s $ka-ease, filter 0.9s;
+    pointer-events: none;
+    &[data-pos="0"] { opacity: 1; transform: translate3d(0, 0, 0); z-index: 4; pointer-events: auto; }
+    &[data-pos="1"] { opacity: 0.6; transform: translate3d(7%, -7%, -150px); z-index: 3; filter: saturate(0.7); }
+    &[data-pos="2"] { opacity: 0.3; transform: translate3d(14%, -14%, -300px); z-index: 2; filter: saturate(0.5) blur(1px); }
+    &[data-pos="7"] { opacity: 0; transform: translate3d(-10%, 12%, 160px); z-index: 5; }   // the frame that just left
+}
+.ka-frame-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 2.1rem;
+    padding: 0 0.9rem;
+    background: linear-gradient(180deg, #F7F8FD, #EEF0F8);
+    border-bottom: 1px solid rgba(20, 52, 118, 0.08);
+}
+.ka-frame-dots { display: inline-flex; gap: 0.35rem; i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #D5D9EA; &:first-child { background: $ka-violet; } } }
+.ka-frame-url {
+    flex: 1;
+    max-width: 22rem;
+    margin: 0 auto;
+    padding: 0.18rem 0.8rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid rgba(20, 52, 118, 0.08);
+    font-size: 0.72rem;
+    color: $ka-muted;
+    text-align: center;
+    span { opacity: 0.5; }
+}
+.ka-frame-body {
+    flex: 1;
+    min-height: 0;
+    background: #F8F9FC;
+    img { width: 100%; height: 100%; display: block; }
+    &.ka-fit-cover img { object-fit: cover; object-position: top left; }
+    &.ka-fit-contain { display: grid; place-items: center; padding: 4%; img { object-fit: contain; border-radius: 0.4rem; box-shadow: 0 10px 30px -18px rgba(20, 52, 118, 0.4); } }
+}
+.ka-stage-badge {
+    position: absolute;
+    left: 0;
+    bottom: 2%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    max-width: 21rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 50px -24px rgba(20, 52, 118, 0.5);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: $ka-ink;
+    animation: ka-float 8s ease-in-out infinite;
+    .ka-symbol { width: 2.2rem; }
+    @media (max-width: 767.98px) { position: relative; bottom: auto; margin-top: 1.2rem; max-width: none; animation: none; }
+}
+.ka-credit {
+    margin: 2.2rem 0 0;
+    font-size: 0.75rem;
+    color: $ka-muted;
+    opacity: 0.8;
+    a { color: inherit !important; text-decoration: underline; }
+}
+
+// Real screenshots on the project cards
+.ka-project-visual img {
+    position: absolute;
+    left: 8%;
+    top: 12%;
+    width: 120%;
+    max-width: none;
+    border-radius: 0.6rem;
+    box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.55);
+    transform: perspective(900px) rotateY(-14deg) rotateX(6deg);
+    transform-origin: left center;
+    transition: transform 0.8s $ka-ease;
+}
+.ka-project:hover .ka-project-visual img { transform: perspective(900px) rotateY(-6deg) rotateX(3deg) translateY(-6px); }
+
+// =====================================================================
+// Designer layouts: every section has its own composition
+// =====================================================================
+
+// ---------- Section heading: small pill tag instead of numbers ----------
+.ka-section-head { max-width: 46rem; }
+.ka-head-center { margin-left: auto; margin-right: auto; text-align: center; .ka-h2, .ka-lead { margin-left: auto; margin-right: auto; } }
+.ka-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.85rem 0.38rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $ka-violet;
+    background: rgba($ka-violet, 0.08);
+    border: 1px solid rgba($ka-violet, 0.14);
+    i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: $ka-violet; box-shadow: 0 0 0 3px rgba($ka-violet, 0.18); }
+}
+.ka-section-dark .ka-pill, .ka-pill-light {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    i { background: $ka-violet-2; box-shadow: 0 0 0 3px rgba($ka-violet-2, 0.25); }
+}
+.ka-split-center { align-items: center; }
+
+// ---------- Screenshot frame ----------
+.ka-shot {
+    margin: 0;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(20, 52, 118, 0.1);
+    box-shadow: 0 40px 80px -40px rgba(20, 52, 118, 0.55), 0 12px 30px -20px rgba(242, 106, 27, 0.45);
+    img { display: block; width: 100%; height: auto; }
+}
+.ka-shot-bar {
+    display: flex;
+    align-items: center;
+    height: 1.6rem;
+    padding: 0 0.7rem;
+    background: linear-gradient(180deg, #F7F8FD, #EEF0F8);
+    border-bottom: 1px solid rgba(20, 52, 118, 0.07);
+    .ka-frame-dots i { width: 0.5rem; height: 0.5rem; }
+}
+
+// ---------- Services: bento grid ----------
+.ka-bento {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(15rem, auto);
+    grid-template-areas:
+        "xl xl w1 w1"
+        "xl xl s1 s2"
+        "w2 w2 m1 m2"
+        "bn bn bn bn";
+    gap: 1.1rem;
+    @media (max-width: 991.98px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: "xl xl" "w1 w1" "s1 s2" "w2 w2" "m1 m2" "bn bn";
+    }
+    @media (max-width: 575.98px) {
+        grid-template-columns: 1fr;
+        grid-template-areas: "xl" "w1" "s1" "s2" "w2" "m1" "m2" "bn";
+    }
+    > :nth-child(1) { grid-area: xl; } > :nth-child(2) { grid-area: w1; } > :nth-child(3) { grid-area: s1; }
+    > :nth-child(4) { grid-area: s2; } > :nth-child(5) { grid-area: w2; } > :nth-child(6) { grid-area: m1; }
+    > :nth-child(7) { grid-area: m2; } > :nth-child(8) { grid-area: bn; }
+}
+.ka-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: linear-gradient(160deg, #FFFFFF 0%, #F4F6FF 100%);
+    border: 1px solid rgba(20, 52, 118, 0.08);
+    isolation: isolate;
+    transition: box-shadow 0.5s $ka-ease, border-color 0.5s;
+    &:hover { box-shadow: 0 40px 70px -40px rgba(20, 52, 118, 0.45); border-color: rgba($ka-violet, 0.25); }
+    p { font-size: 0.93rem; margin: 0; max-width: 34ch; }
+}
+.ka-tile-text { position: relative; z-index: 2; padding: 1.7rem 1.7rem 1.2rem; }
+.ka-tile-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-bottom: 1rem;
+    border-radius: 0.8rem;
+    font-size: 1.25rem;
+    color: #fff;
+    background: linear-gradient(140deg, $ka-violet-2, $ka-violet);
+    box-shadow: 0 10px 20px -10px rgba($ka-violet, 0.9);
+}
+.ka-tile-shot {
+    position: relative;
+    flex: 1;
+    min-height: 9rem;
+    .ka-shot {
+        position: absolute;
+        left: 1.7rem;
+        top: 0;
+        width: 118%;
+        transform: perspective(1200px) rotateX(8deg) rotateY(-10deg);
+        transform-origin: left top;
+        transition: transform 0.8s $ka-ease;
+    }
+}
+.ka-tile:hover .ka-tile-shot .ka-shot { transform: perspective(1200px) rotateX(3deg) rotateY(-4deg) translateY(-8px); }
+.ka-tile-xl {
+    background: radial-gradient(90% 70% at 100% 100%, rgba(142, 168, 244, 0.55), transparent 70%), linear-gradient(160deg, #FFFFFF 0%, #EEF3FF 100%);
+    .ka-h3 { font-size: 1.7rem; }
+    .ka-tile-shot { min-height: 18rem; }
+}
+.ka-tile-wide {
+    flex-direction: row;
+    .ka-tile-text { flex: 0 0 46%; }
+    .ka-tile-shot .ka-shot { top: 1.6rem; left: 0; width: 135%; }
+    @media (max-width: 767.98px) {
+        flex-direction: column;
+        .ka-tile-text { flex: none; }
+        .ka-tile-shot { min-height: 12rem; }
+        .ka-tile-shot .ka-shot { top: 0.4rem; width: 115%; }
+    }
+}
+.ka-tile-small .ka-tile-shot .ka-shot { width: 150%; }
+.ka-tile-banner {
+    flex-direction: row;
+    min-height: 17rem;
+    background: radial-gradient(70% 120% at 85% 50%, rgba(242, 106, 27, 0.28), transparent 70%), linear-gradient(120deg, $ka-ink 0%, #1D4795 100%);
+    color: #fff;
+    .ka-h3 { color: #fff; font-size: 1.6rem; }
+    p { color: rgba(255, 255, 255, 0.7); }
+    .ka-tile-text { flex: 0 0 38%; padding: 2.2rem; }
+    .ka-tile-shot .ka-shot { top: 2rem; left: 0; width: 112%; }
+    @media (max-width: 767.98px) { flex-direction: column; .ka-tile-shot { min-height: 12rem; } }
+}
+.ka-tile-square { justify-content: space-between; }
+.ka-tile-dark {
+    background: linear-gradient(160deg, #1D4795 0%, $ka-ink 100%);
+    color: #fff;
+    .ka-h3 { color: #fff; }
+    p { color: rgba(255, 255, 255, 0.7); }
+}
+// decorative art for the tiles without screenshots
+.ka-tile-art { position: relative; flex: 1; min-height: 5rem; }
+.ka-tile-art-phone span {
+    position: absolute;
+    right: 1.4rem;
+    bottom: -1.4rem;
+    width: 5.4rem;
+    height: 9rem;
+    border-radius: 1.1rem;
+    border: 3px solid $ka-ink;
+    background: linear-gradient(170deg, $ka-sky-2, $ka-violet 70%);
+    box-shadow: 0 20px 40px -15px rgba($ka-violet, 0.8);
+    transform: rotate(-10deg);
+    &::after { content: ""; position: absolute; left: 50%; top: 0.45rem; width: 1.6rem; height: 0.3rem; margin-left: -0.8rem; border-radius: 1rem; background: $ka-ink; }
+}
+.ka-tile-art-links i {
+    position: absolute;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: $ka-violet-2;
+    box-shadow: 0 0 0 6px rgba($ka-violet-2, 0.18), 0 0 18px rgba($ka-violet-2, 0.8);
+    animation: ka-pulse 3s ease-in-out infinite;
+    &:nth-child(1) { left: 20%; top: 30%; } &:nth-child(2) { left: 48%; top: 62%; animation-delay: -0.6s; }
+    &:nth-child(3) { left: 75%; top: 24%; animation-delay: -1.2s; } &:nth-child(4) { left: 86%; top: 70%; animation-delay: -1.8s; }
+    &:nth-child(5) { left: 33%; top: 82%; animation-delay: -2.4s; }
+}
+.ka-tile-art-links {
+    background:
+        linear-gradient(28deg, transparent 49.4%, rgba($ka-violet-2, 0.35) 50%, transparent 50.6%),
+        linear-gradient(-32deg, transparent 49.4%, rgba($ka-violet-2, 0.3) 50%, transparent 50.6%);
+}
+
+// ---------- Who we are: parallax collage on dark ----------
+.ka-collage { position: relative; min-height: 30rem; @media (max-width: 991.98px) { min-height: 22rem; } }
+.ka-collage-item { position: absolute; will-change: transform; transition: transform 0.2s linear; }
+.ka-collage-a { left: 0; top: 4%; width: 78%; z-index: 1; }
+.ka-collage-b { right: 0; top: 40%; width: 70%; z-index: 2; }
+.ka-collage-c { left: 8%; bottom: 0; width: 56%; z-index: 3; }
+.ka-collage-chip { right: 4%; top: 0; z-index: 4; }
+.ka-partner .ka-shot { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7); border-color: rgba(255, 255, 255, 0.1); }
+.ka-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    i { color: #FFC078; }
+}
+
+// Bootstrap's clearfix pseudo-elements would take up cells in grid/flex containers.
+.ka-page .container::before,
+.ka-page .container::after { display: none !important; }
+
+// ---------- Why us: product collage with floating labels ----------
+.ka-why2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; }
+}
+.ka-why2-visual { position: relative; min-height: 32rem; @media (max-width: 991.98px) { min-height: 26rem; } }
+.ka-why2-main { position: absolute; left: 0; top: 0; width: 62%; }
+.ka-why2-side { position: absolute; right: 0; bottom: 6%; width: 78%; }
+.ka-float-label {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-radius: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $ka-ink;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #fff;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px -20px rgba(20, 52, 118, 0.5);
+    animation: ka-float 7s ease-in-out infinite;
+    i { color: $ka-violet; font-size: 1.1rem; }
+}
+.ka-float-1 { right: 6%; top: 8%; }
+.ka-float-2 { left: 4%; bottom: 2%; animation-delay: -3s; }
+.ka-why2-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem 2rem;
+    @media (max-width: 575.98px) { grid-template-columns: 1fr; }
+    li { display: flex; gap: 0.9rem; align-items: flex-start; }
+    li > i { flex-shrink: 0; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 0.75rem; color: $ka-violet; background: #fff; box-shadow: 0 8px 20px -12px rgba(20, 52, 118, 0.4); font-size: 1.15rem; }
+    strong { display: block; font-size: 1rem; margin-bottom: 0.2rem; }
+    span { display: block; font-size: 0.9rem; color: $ka-muted; line-height: 1.5; }
+}
+
+// ---------- By role: segmented control + product panel ----------
+.ka-seg {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto 2.6rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: $ka-lavender;
+    border: 1px solid rgba($ka-violet, 0.1);
+    @media (max-width: 767.98px) {
+        flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; border-radius: 1rem;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+    }
+}
+.ka-seg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $ka-muted;
+    white-space: nowrap;
+    transition: background 0.35s, color 0.35s, box-shadow 0.35s;
+    i { font-size: 1.05rem; }
+    &:hover { color: $ka-ink; }
+    &.is-active { background: #fff; color: $ka-violet; box-shadow: 0 8px 20px -10px rgba(20, 52, 118, 0.35); }
+}
+.ka-role-panels { position: relative; }
+.ka-role-panel {
+    display: none;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding: clamp(1.6rem, 4vw, 3rem);
+    border-radius: 2rem;
+    background: radial-gradient(70% 90% at 100% 0%, rgba(142, 168, 244, 0.35), transparent 70%), linear-gradient(160deg, #FFFFFF, #F3F5FF);
+    border: 1px solid rgba(20, 52, 118, 0.07);
+    &.is-active { display: grid; animation: ka-panel-in 0.6s $ka-ease; }
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; }
+}
+.ka-role-icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1rem; font-size: 1.4rem; color: #fff; background: linear-gradient(140deg, $ka-violet-2, $ka-violet); margin-bottom: 1.2rem; }
+.ka-role-title { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+.ka-role-shot .ka-shot { transform: perspective(1400px) rotateY(-8deg) rotateX(3deg); transition: transform 0.8s $ka-ease; &:hover { transform: none; } }
+
+// ---------- Industries: large type list with cursor preview ----------
+.ka-industries2 { position: relative; overflow: hidden; }
+.ka-ind-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.ka-ind {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.35rem 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: default;
+    transition: padding 0.5s $ka-ease, background 0.5s;
+    &:hover { padding-left: 1.4rem; background: linear-gradient(90deg, rgba($ka-violet, 0.18), transparent 70%); }
+    &:hover .ka-ind-arrow { transform: rotate(45deg); color: #fff; background: $ka-violet; }
+    @media (max-width: 767.98px) { grid-template-columns: 1fr auto; .ka-ind-desc { grid-column: 1; font-size: 0.85rem; } }
+}
+.ka-ind-name { font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 300; letter-spacing: -0.03em; color: #fff; }
+.ka-ind:hover .ka-ind-name { font-weight: 600; }
+.ka-ind-desc { color: rgba(255, 255, 255, 0.6); }
+.ka-ind-arrow { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.7); transition: transform 0.4s $ka-ease, background 0.4s, color 0.4s; }
+.ka-ind-thumb { display: none; }
+@media (max-width: 767.98px) {
+    .ka-ind-thumb { display: block; grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 5.5rem; height: 3.8rem; object-fit: cover; object-position: top left; border-radius: 0.5rem; }
+    .ka-ind-arrow { display: none; }
+}
+.ka-ind-preview {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    width: 22rem;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.85) rotate(-4deg);
+    transition: opacity 0.35s $ka-ease, transform 0.35s $ka-ease;
+    img { width: 100%; border-radius: 0.8rem; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7); border: 1px solid rgba(255, 255, 255, 0.2); }
+    &.is-on { opacity: 1; transform: translate3d(-50%, -50%, 0) scale(1) rotate(-4deg); }
+    @media (max-width: 767.98px) { display: none; }
+}
+
+// ---------- How we work: horizontal timeline ----------
+.ka-timeline { position: relative; margin-top: 1rem; }
+.ka-timeline-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0.55rem;
+    height: 2px;
+    background: rgba($ka-violet, 0.15);
+    i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--ka-progress, 0%); background: linear-gradient(90deg, $ka-violet, $ka-cyan); box-shadow: 0 0 12px rgba($ka-violet, 0.6); transition: width 0.2s linear; }
+    @media (max-width: 991.98px) { left: 0.55rem; right: auto; top: 0; bottom: 0; width: 2px; height: auto; i { width: 100%; height: var(--ka-progress, 0%); } }
+}
+.ka-timeline-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.6rem;
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; padding-left: 2.2rem; }
+}
+.ka-tstep {
+    position: relative;
+    padding-top: 2.2rem;
+    p { font-size: 0.9rem; margin: 0; }
+    @media (max-width: 991.98px) { padding-top: 0; }
+}
+.ka-tstep-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid $ka-violet;
+    box-shadow: 0 0 0 5px rgba($ka-violet, 0.15);
+    @media (max-width: 991.98px) { left: -2.2rem; top: 0.2rem; }
+}
+.ka-tstep-week { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: $ka-violet; margin-bottom: 0.4rem; }
+.ka-section-dark {
+    .ka-timeline-track { background: rgba(255, 255, 255, 0.12); }
+    .ka-tstep-dot { background: $ka-ink; border-color: $ka-violet-2; }
+    .ka-tstep-week { color: $ka-violet-2; }
+}
+
+@keyframes ka-pulse { 50% { transform: scale(1.35); opacity: 0.7; } }
+@keyframes ka-panel-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+// ---------- Mission / vision ----------
+.ka-mv { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; @media (max-width: 991.98px) { grid-template-columns: 1fr; } }
+.ka-mv-item {
+    padding: 2.6rem;
+    border-radius: 1.6rem;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    .ka-quote { margin: 1.4rem 0 0; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.3; color: #fff !important; letter-spacing: -0.02em; }
+}
+
+// ---------- Breadcrumb ----------
+.ka-breadcrumb {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.6rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    a { color: rgba(255, 255, 255, 0.85) !important; }
+}
+
+// ---------- Closing CTA: the sky again, waves at the bottom ----------
+.ka-cta {
+    position: relative;
+    padding: clamp(6rem, 12vw, 10rem) 0 clamp(10rem, 18vw, 15rem);
+    text-align: center;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EEF3FF 30%, #C9D8FC 65%, #8EA8F4 100%);
+    color: #1A3F86;
+    overflow: hidden;
+    isolation: isolate;
+    .ka-h2 { color: #1A3F86; margin-left: auto; margin-right: auto; }
+    .ka-lead { color: rgba(20, 52, 118, 0.8); margin: 0 auto 2.4rem; }
+    .ka-aura-glow { display: none; }
+}
+.ka-cta-inner { position: relative; z-index: 2; }
+.ka-cta-symbol { width: 4.5rem; color: #1A3F86; margin-bottom: 1.6rem; filter: drop-shadow(0 12px 30px rgba(242, 106, 27, 0.35)); }
+
+// ---------- Reveal on scroll ----------
+// Content is hidden only while the page script runs (the page adds .ka-js to <html>;
+// the script adds .ka-ready). If the script never starts, everything shows after 3s.
+.ka-js:not(.ka-ready) .ka-reveal,
+.ka-js:not(.ka-ready) .ka-reveal-words .ka-w { animation: ka-failsafe 0.6s 3s forwards; }
+.ka-js .ka-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s $ka-ease var(--ka-delay), transform 0.9s $ka-ease var(--ka-delay);
+    &.is-in { opacity: 1; transform: none; }
+}
+// Never hide content in the website editor or for visitors who prefer less motion
+.editor_enable .ka-reveal,
+.o_editable .ka-reveal,
+.editor_enable .ka-w { opacity: 1 !important; transform: none !important; filter: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    .ka-reveal { opacity: 1; transform: none; transition: none; }
+    .ka-ticker-track, .ka-marquee-track, .ka-orb, .ka-scroll-cue i { animation: none; }
+}
+
+// Tilt after the reveal (declared after .ka-reveal so it wins)
+.ka-reveal.is-in.ka-tilt { transform: perspective(900px) rotateX(var(--ka-rx)) rotateY(var(--ka-ry)); }
+.ka-reveal.is-in.ka-tilt.is-tilting { transition: transform 0.12s linear, box-shadow 0.6s $ka-ease; }
+
+@keyframes ka-failsafe { to { opacity: 1; transform: none; filter: none; } }
+@keyframes ka-marquee { to { transform: translateX(-50%); } }
+@keyframes ka-bob { 50% { transform: translateY(4px); } }
+@keyframes ka-float { 50% { transform: translate3d(0, -14px, 0) rotate(6deg); } }
+
+// ---------- Inner-page hero: dark editorial, 3D stack of product screens ----------
+.ka-phero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    padding: 10.5rem 0 7rem;
+    background:
+        radial-gradient(60% 80% at 78% 40%, rgba(242, 106, 27, 0.35), transparent 70%),
+        linear-gradient(180deg, $ka-ink-2 0%, $ka-ink 100%);
+    @media (max-width: 991.98px) { padding: 8rem 0 4.5rem; }
+}
+.ka-page .ka-phero > .ka-phero-grid,
+.ka-page .ka-phero > .ka-phero-glow { position: absolute !important; pointer-events: none; z-index: -1; }
+.ka-phero-grid {
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(75% 70% at 60% 45%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(75% 70% at 60% 45%, #000 20%, transparent 75%);
+}
+.ka-phero-glow { border-radius: 50%; filter: blur(90px); }
+.ka-phero-glow-a { width: 34rem; height: 34rem; right: -8rem; top: -6rem; background: rgba($ka-violet, 0.55); }
+.ka-phero-glow-b { width: 26rem; height: 26rem; left: 30%; bottom: -16rem; background: rgba($ka-cyan, 0.28); }
+.ka-phero-anchor { position: absolute !important; bottom: 0; }
+
+.ka-phero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; }
+}
+.ka-phero-crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.95rem;
+    margin-bottom: 1.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    a { color: rgba(255, 255, 255, 0.7); text-decoration: none; &:hover { color: #fff; } }
+    i { font-size: 0.9rem; opacity: 0.5; }
+    span { color: #fff; font-weight: 600; }
+}
+.ka-phero-title {
+    margin: 0 0 1.4rem;
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 4.8vw, 4.4rem);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+}
+.ka-grad {
+    background: linear-gradient(95deg, $ka-violet-2 0%, #FFBF8F 45%, $ka-cyan 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.ka-phero-sub { max-width: 34rem; margin: 0 0 2.2rem; font-size: 1.15rem; line-height: 1.65; color: rgba(255, 255, 255, 0.72); }
+.ka-phero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.ka-phero-stats {
+    display: flex;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin: 2.8rem 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    dt { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+    dd { margin: 0.45rem 0 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+}
+
+.ka-phero-stage { perspective: 1600px; @media (max-width: 991.98px) { margin-top: 1rem; } }
+.ka-phero-stack {
+    --ka-mx: 0;
+    --ka-my: 0;
+    position: relative;
+    aspect-ratio: 16 / 12.5;
+    transform-style: preserve-3d;
+    transform: rotateY(calc(-14deg + var(--ka-mx) * 6deg)) rotateX(calc(7deg - var(--ka-my) * 5deg));
+    transition: transform 0.6s $ka-ease;
+    @media (max-width: 991.98px) { transform: rotateY(-8deg) rotateX(5deg); }
+}
+.ka-phero-layer {
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: ka-phero-in 1s $ka-ease both;
+    .ka-shot { box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+}
+// --ka-explode (0 → 1, set from scroll) pulls the layers apart in depth: an "exploded" view of the software.
+.ka-phero-layer-0 { right: 0; top: 0; width: 84%; transform: translateZ(calc(var(--ka-explode, 0) * -90px)); }
+.ka-phero-layer-1 { left: 0; top: 36%; width: 58%; transform: translate3d(calc(var(--ka-explode, 0) * -40px), 0, calc(70px + var(--ka-explode, 0) * 110px)); animation-delay: 0.15s; }
+.ka-phero-layer-2 { right: 3%; bottom: 0; width: 54%; transform: translate3d(calc(var(--ka-explode, 0) * 40px), calc(var(--ka-explode, 0) * 30px), calc(130px + var(--ka-explode, 0) * 190px)); animation-delay: 0.3s; }
+.ka-phero-layer, .ka-phero-phone, .ka-cube-wrap { transition: transform 0.25s linear; }
+
+// Glowing floor + reflection under the stack
+.ka-phero-stage { position: relative; }
+.ka-phero-floor {
+    position: absolute;
+    left: 4%;
+    right: -4%;
+    bottom: -14%;
+    height: 34%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba($ka-violet-2, 0.55), rgba($ka-cyan, 0.18) 55%, transparent 100%);
+    filter: blur(22px);
+    transform: rotateX(72deg);
+    pointer-events: none;
+}
+
+// Phone built in CSS
+.ka-phero-phone {
+    position: absolute;
+    left: 3%;
+    top: 12%;
+    width: 21%;
+    transform-style: preserve-3d;
+    transform: translateZ(calc(150px + var(--ka-explode, 0) * 150px)) rotateY(10deg);
+    animation: ka-phero-in 1s 0.4s $ka-ease both;
+    @media (max-width: 575.98px) { left: -2%; width: 24%; }
+}
+.ka-phone {
+    position: relative;
+    aspect-ratio: 9 / 19;
+    padding: 0.4rem;
+    border-radius: 1.7rem;
+    background: linear-gradient(150deg, #3A438C 0%, #141B4D 45%, #081A40 100%);
+    box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
+        inset 0 0 0 4px rgba(0, 0, 0, 0.35),
+        -8px 0 0 -2px #232B6B,                   // side thickness
+        0 50px 80px -20px rgba(0, 0, 0, 0.8),
+        0 0 40px -10px rgba($ka-violet-2, 0.6);
+    img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 1.3rem; background: #fff; }
+    &::after {   // glass glare
+        content: "";
+        position: absolute;
+        inset: 0.4rem;
+        border-radius: 1.3rem;
+        background: linear-gradient(125deg, rgba(255, 255, 255, 0.35) 0%, transparent 38%);
+        pointer-events: none;
+    }
+}
+.ka-phone-notch { position: absolute; z-index: 1; top: 0.75rem; left: 50%; width: 30%; height: 0.55rem; transform: translateX(-50%); border-radius: 999px; background: #081A40; }
+
+// Glass cubes: real 3D boxes, six faces each
+.ka-cube-wrap {
+    --s: 3.6rem;
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    transform-style: preserve-3d;
+    animation: ka-phero-in 1s 0.6s $ka-ease both;
+    @media (max-width: 575.98px) { display: none; }
+}
+.ka-cube-wrap-0 { left: 33%; top: -13%; transform: translateZ(calc(170px + var(--ka-explode, 0) * 140px)); }
+.ka-cube-wrap-1 { --s: 2.8rem; right: 1%; top: 34%; transform: translateZ(calc(210px + var(--ka-explode, 0) * 170px)); }
+.ka-cube-wrap-2 { --s: 3.1rem; right: 30%; bottom: -3%; transform: translateZ(calc(260px + var(--ka-explode, 0) * 200px)); }
+.ka-cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: ka-cube-spin 16s linear infinite;
+}
+.ka-cube-wrap-1 .ka-cube { animation-duration: 20s; animation-direction: reverse; }
+.ka-cube-wrap-2 .ka-cube { animation-duration: 13s; }
+.ka-cube-face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: linear-gradient(135deg, rgba($ka-violet-2, 0.92), rgba($ka-violet, 0.85) 55%, rgba($ka-cyan, 0.75));
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.25);
+    color: #fff;
+    i { font-size: calc(var(--s) * 0.48); }
+}
+.ka-cube-front  { transform: translateZ(calc(var(--s) / 2)); }
+.ka-cube-back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.ka-cube-right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.ka-cube-left   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.ka-cube-top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.ka-cube-bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+@keyframes ka-cube-spin {
+    from { transform: rotateX(-22deg) rotateY(0deg); }
+    to { transform: rotateX(-22deg) rotateY(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ka-cube { animation: none; transform: rotateX(-22deg) rotateY(35deg); }
+}
+.ka-phero-badge {
+    position: absolute;
+    left: 6%;
+    bottom: 4%;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 1.1rem 0.6rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: $ka-ink;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    transform: translateZ(190px);
+    animation: ka-phero-in 1s 0.5s $ka-ease both;
+    b { font-weight: 700; }
+    @media (max-width: 575.98px) { display: none; }
+}
+.ka-phero-badge-symbol { width: 2.2rem; height: 2.2rem; padding: 0.4rem; border-radius: 50%; background: $ka-lavender; }
+@keyframes ka-phero-in { from { opacity: 0; translate: 0 40px; } }
+@media (prefers-reduced-motion: reduce) {
+    .ka-phero-layer, .ka-phero-badge { animation: none; }
+}
+.ka-page .ka-phero .ka-phero-sub { color: rgba(255, 255, 255, 0.78); }
+.ka-page .ka-phero .ka-phero-stats dd { color: rgba(255, 255, 255, 0.62); }
+
+// ---------- Website assistant (chat bot) ----------
+.ka-bot {
+    position: fixed;
+    right: 1.4rem;
+    bottom: 1.4rem;
+    z-index: 1060;
+    font-size: 0.95rem;
+    @media (max-width: 575.98px) { right: 1rem; bottom: 1rem; }
+}
+.editor_enable .ka-bot, .o_website_preview .ka-bot { display: none; }
+.ka-bot-fab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 3.6rem;
+    padding: 0 1.3rem 0 0.55rem;
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    background: linear-gradient(135deg, $ka-violet 0%, #D9560B 100%);
+    box-shadow: 0 18px 40px -12px rgba($ka-violet, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.35s $ka-ease, box-shadow 0.35s $ka-ease;
+    &:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -14px rgba($ka-violet, 0.85); }
+    .ka-bot-fab-symbol {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0.45rem;
+        border-radius: 50%;
+        background: #fff;
+        color: $ka-ink;
+    }
+    .ka-bot-fab-close { display: none; width: 2.5rem; text-align: center; font-size: 1.5rem; }
+    @media (max-width: 575.98px) { padding-right: 0.55rem; .ka-bot-fab-label { display: none; } }
+}
+.ka-bot-fab-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    border: 2px solid rgba($ka-violet-2, 0.6);
+    animation: ka-bot-ring 2.6s $ka-ease infinite;
+    pointer-events: none;
+}
+@keyframes ka-bot-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.25); } }
+.ka-bot.is-open {
+    .ka-bot-fab { padding-right: 0.55rem; }
+    .ka-bot-fab-symbol, .ka-bot-fab-label, .ka-bot-fab-ring { display: none; }
+    .ka-bot-fab-close { display: block; }
+}
+
+.ka-bot-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.9rem);
+    width: #{"min(24rem, calc(100vw - 2rem))"};
+    height: #{"min(36rem, calc(100vh - 8rem))"};
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.4rem;
+    background: #fff;
+    box-shadow: 0 40px 90px -25px rgba(12, 36, 88, 0.55), 0 0 0 1px rgba(20, 52, 118, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.96);
+    transform-origin: bottom right;
+    transition: opacity 0.3s $ka-ease, transform 0.35s $ka-ease, visibility 0s 0.35s;
+}
+.ka-bot.is-open .ka-bot-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.ka-bot-head {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.1rem;
+    color: #fff;
+    background:
+        radial-gradient(80% 140% at 100% 0%, rgba($ka-cyan, 0.35), transparent 60%),
+        linear-gradient(135deg, $ka-ink 0%, #B8460A 100%);
+    strong { display: block; font-size: 1rem; }
+    small { display: flex; align-items: center; gap: 0.4rem; opacity: 0.8; font-size: 0.78rem; }
+    small i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #3DDC97; box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.25); }
+}
+.ka-bot-avatar { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; flex-shrink: 0; .ka-symbol { width: 1.6rem; } }
+.ka-bot-x { margin-left: auto; border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; &:hover { background: rgba(255, 255, 255, 0.25); } }
+.ka-bot-log {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.1rem;
+    background: linear-gradient(180deg, #F7F8FF 0%, #fff 100%);
+}
+.ka-bot-msg {
+    max-width: 86%;
+    padding: 0.7rem 0.95rem;
+    border-radius: 1.1rem;
+    line-height: 1.5;
+    white-space: pre-line;
+    animation: ka-panel-in 0.35s $ka-ease both;
+}
+.ka-bot-msg-bot { align-self: flex-start; color: $ka-ink; background: #fff; border: 1px solid rgba(20, 52, 118, 0.08); border-bottom-left-radius: 0.3rem; box-shadow: 0 6px 18px -12px rgba(20, 52, 118, 0.35); }
+.ka-bot-msg-me { align-self: flex-end; color: #fff; background: $ka-violet; border-bottom-right-radius: 0.3rem; }
+.ka-bot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $ka-violet !important;
+    background: $ka-lavender;
+    text-decoration: none;
+    &:hover { background: darken($ka-lavender, 4%); }
+}
+.ka-bot-typing { display: inline-flex; gap: 0.25rem; i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: $ka-violet-2; animation: ka-bot-dot 1s infinite; &:nth-child(2) { animation-delay: 0.15s; } &:nth-child(3) { animation-delay: 0.3s; } } }
+@keyframes ka-bot-dot { 0%, 60%, 100% { opacity: 0.3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.ka-bot-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1.1rem 0.7rem; &:empty { display: none; } }
+.ka-bot-chip {
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba($ka-violet, 0.25);
+    background: #fff;
+    color: $ka-violet;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    &:hover { background: $ka-lavender; border-color: $ka-violet; }
+}
+.ka-bot-form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-top: 1px solid rgba(20, 52, 118, 0.08);
+    input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.7rem 1rem;
+        border: 1px solid rgba(20, 52, 118, 0.14);
+        border-radius: 999px;
+        outline: none;
+        font-size: 0.92rem;
+        &:focus { border-color: $ka-violet; box-shadow: 0 0 0 3px rgba($ka-violet, 0.15); }
+    }
+    button { flex-shrink: 0; width: 2.7rem; height: 2.7rem; border: 0; border-radius: 50%; color: #fff; background: $ka-violet; display: grid; place-items: center; cursor: pointer; &:disabled { opacity: 0.5; } }
+}
+.ka-bot-human { display: block; padding: 0 1rem 0.8rem; text-align: center; font-size: 0.78rem; color: $ka-muted !important; text-decoration: underline; text-underline-offset: 0.2em; }
+// Keep the headline above the 3D scene, and keep chips to one scrollable row once the chat has started.
+.ka-phero-copy { position: relative; z-index: 2; }
+.ka-bot.has-asked .ka-bot-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-top: 0.2rem;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+    .ka-bot-chip { flex-shrink: 0; }
+}
+
+// =====================================================================
+// Editorial type: Instrument Serif (self-hosted, SIL OFL 1.1 — see static/src/fonts/OFL.txt)
+// =====================================================================
+@font-face {
+    font-family: "Instrument Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/konnect_aura_website/static/src/fonts/InstrumentSerif-Regular.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Instrument Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/konnect_aura_website/static/src/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+}
+$ka-serif: "Instrument Serif", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+@mixin ka-display {
+    font-family: $ka-serif;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    font-feature-settings: normal;
+}
+.ka-page {
+    .ka-h1, .ka-h2, .ka-phero-title, .ka-ind-name, .ka-role-title, .ka-phero-stats dt { @include ka-display; }
+    .ka-h1 { font-size: clamp(3rem, 7.2vw, 6.6rem); line-height: 0.98; }
+    .ka-h2 { font-size: clamp(2.5rem, 4.8vw, 4.3rem); line-height: 1.02; }
+    .ka-h1 em, .ka-h1 b, .ka-h2 em, .ka-grad { font-style: italic; font-weight: 400; }
+    .ka-phero-title { font-size: clamp(3rem, 5.8vw, 5.4rem); line-height: 0.98; }
+    .ka-phero-stats dt { font-size: 2.6rem; }
+    .ka-ind-name { font-size: clamp(1.9rem, 4vw, 3.2rem); }
+    .ka-role-title { font-size: 2.4rem; }
+}
+.ka-hero .ka-h1 {
+    font-weight: 400;
+    b { font-weight: 400; font-style: italic; }
+    em { font-weight: 400; font-style: italic; }
+}
+.ka-hero-inner .ka-h1 { font-size: clamp(3rem, 6.4vw, 6rem); max-width: 14ch; }
+
+// Wordmark: serif name, italic last word
+.ka-wordmark {
+    font-family: $ka-serif;
+    font-size: 1.65rem;
+    letter-spacing: 0;
+    .ka-wordmark-strong { font-weight: 400; }
+    .ka-wordmark-light { font-weight: 400; font-style: italic; }
+}
+
+// ---------- Brand tile: the KA symbol in a glowing tile with an orbiting aura ----------
+.ka-brand-tile {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    flex-shrink: 0;
+    border-radius: 0.85rem;
+    background: linear-gradient(150deg, #FFFFFF 0%, #FFF0E5 100%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba($ka-violet, 0.85), 0 0 28px -4px rgba($ka-violet-2, 0.7);
+    isolation: isolate;
+    .ka-symbol { width: 1.75rem; color: $ka-ink; .ka-symbol-dot { fill: $ka-violet; } }
+    // rotating aura ring behind the tile
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        z-index: -1;
+        border-radius: 1rem;
+        background: conic-gradient(from var(--ka-spin, 0deg), $ka-violet-2, $ka-cyan, transparent 40%, $ka-violet-2 70%, transparent 85%, $ka-violet-2);
+        filter: blur(3px);
+        animation: ka-tile-spin 5s linear infinite;
+    }
+}
+@property --ka-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ka-tile-spin { to { --ka-spin: 360deg; } }
+.ka-navbar-brand:hover .ka-brand-tile .ka-symbol path {
+    stroke-dasharray: 160;
+    animation: ka-redraw 0.9s $ka-ease;
+}
+@keyframes ka-redraw { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .ka-brand-tile::before { animation: none; }
+}
+
+// =====================================================================
+// Footer
+// =====================================================================
+footer#bottom:has(.ka-footer) {
+    background: $ka-ink-2 !important;
+    color: rgba(255, 255, 255, 0.72);
+    border: 0 !important;
+}
+.ka-footer {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(50% 60% at 85% 0%, rgba($ka-violet, 0.35), transparent 70%),
+        radial-gradient(40% 50% at 0% 100%, rgba($ka-cyan, 0.12), transparent 70%),
+        $ka-ink-2;
+    a { color: rgba(255, 255, 255, 0.72); text-decoration: none; transition: color 0.2s; &:hover { color: #fff; } }
+    p { color: rgba(255, 255, 255, 0.62); line-height: 1.7; }
+}
+
+// 1. CTA + emblem
+.ka-foot-cta { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.ka-foot-cta-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+    padding-top: 6.5rem;
+    padding-bottom: 5.5rem;
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; padding-top: 4.5rem; padding-bottom: 3.5rem; }
+}
+.ka-foot-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $ka-violet-2;
+    &::before { content: ""; width: 2.2rem; height: 1px; background: currentColor; }
+}
+.ka-foot-title {
+    @include ka-display;
+    margin: 1.1rem 0 1.2rem;
+    color: #fff;
+    font-size: clamp(3rem, 6.5vw, 6rem);
+    line-height: 0.95;
+    em {
+        font-style: italic;
+        background: linear-gradient(95deg, $ka-violet-2, #FFC9A3 45%, $ka-cyan);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+.ka-foot-cta-copy p { max-width: 34rem; font-size: 1.1rem; }
+.ka-foot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 2rem; }
+.ka-foot-mail { font-family: $ka-serif; font-size: 1.5rem; font-style: italic; color: #fff !important; border-bottom: 1px solid rgba(255, 255, 255, 0.3); &:hover { border-color: #fff; } }
+
+.ka-foot-emblem {
+    position: relative;
+    justify-self: center;
+    width: #{"min(24rem, 80vw)"};
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    perspective: 900px;
+    @media (max-width: 991.98px) { width: #{"min(17rem, 70vw)"}; }
+}
+.ka-emblem-glow {
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba($ka-violet-2, 0.75), rgba($ka-violet, 0.25) 50%, transparent 72%);
+    filter: blur(30px);
+    animation: ka-emblem-breathe 5s ease-in-out infinite;
+}
+.ka-emblem-tile {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: 26%;
+    background: linear-gradient(150deg, #FFFFFF 0%, #FFE8D9 100%);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.8),
+        0 40px 80px -25px rgba(0, 0, 0, 0.7),
+        0 0 70px -5px rgba($ka-violet-2, 0.85),
+        inset 0 -10px 24px rgba($ka-violet, 0.18);
+    transform: rotateX(14deg) rotateY(-18deg);
+    animation: ka-emblem-float 7s ease-in-out infinite;
+    .ka-emblem-symbol { width: 64%; color: $ka-ink; .ka-symbol-dot { fill: $ka-violet; } }
+}
+// three tilted orbit rings, each carrying a glowing dot
+.ka-orbit {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transform-style: preserve-3d;
+    i {
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        width: 10px;
+        height: 10px;
+        margin-left: -5px;
+        border-radius: 50%;
+        background: $ka-cyan;
+        box-shadow: 0 0 14px 3px rgba($ka-cyan, 0.8);
+    }
+}
+.ka-orbit-1 { transform: rotateX(70deg); animation: ka-orbit-1 12s linear infinite; }
+.ka-orbit-2 { inset: 12%; transform: rotateX(70deg) rotateY(55deg); animation: ka-orbit-2 16s linear infinite; i { background: $ka-violet-2; box-shadow: 0 0 14px 3px rgba($ka-violet-2, 0.85); } }
+.ka-orbit-3 { inset: -4%; transform: rotateX(70deg) rotateY(-50deg); animation: ka-orbit-3 22s linear infinite; border-style: dashed; border-color: rgba(255, 255, 255, 0.1); i { width: 6px; height: 6px; margin-left: -3px; top: -3px; background: #fff; } }
+@keyframes ka-orbit-1 { to { transform: rotateX(70deg) rotateZ(360deg); } }
+@keyframes ka-orbit-2 { to { transform: rotateX(70deg) rotateY(55deg) rotateZ(360deg); } }
+@keyframes ka-orbit-3 { to { transform: rotateX(70deg) rotateY(-50deg) rotateZ(-360deg); } }
+@keyframes ka-emblem-float { 50% { transform: rotateX(4deg) rotateY(12deg) translateY(-10px); } }
+@keyframes ka-emblem-breathe { 50% { opacity: 0.6; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+    .ka-orbit, .ka-emblem-tile, .ka-emblem-glow { animation: none; }
+}
+
+// 2. Columns
+.ka-foot-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+    &::before, &::after { display: none !important; }
+    @media (max-width: 991.98px) { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 575.98px) { grid-template-columns: 1fr; }
+}
+.ka-foot-brand {
+    @media (max-width: 991.98px) { grid-column: 1 / -1; }
+    p { max-width: 24rem; margin: 1.2rem 0 1.4rem; }
+}
+.ka-foot-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    .ka-brand-tile { width: 3.2rem; height: 3.2rem; border-radius: 1rem; .ka-symbol { width: 2.1rem; } }
+    .ka-wordmark { color: #fff; font-size: 2rem; .ka-wordmark-light { color: $ka-violet-2; } }
+}
+.ka-foot-social {
+    display: flex;
+    gap: 0.5rem;
+    &:empty { display: none; }
+    a {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        transition: background 0.25s, border-color 0.25s, transform 0.25s;
+        &:hover { background: $ka-violet; border-color: $ka-violet; transform: translateY(-2px); }
+    }
+}
+.ka-foot-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    h6 {
+        margin: 0 0 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.45);
+    }
+    a { position: relative; width: fit-content; }
+    a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -2px; height: 1px; background: $ka-violet-2; transition: right 0.3s $ka-ease; }
+    a:hover::after { right: 0; }
+}
+.ka-foot-contact {
+    a, span { display: inline-flex; align-items: center; gap: 0.55rem; color: rgba(255, 255, 255, 0.72); }
+    a::after { display: none; }
+    i { color: $ka-violet-2; font-size: 1.1rem; }
+}
+
+// 3. Giant wordmark
+.ka-foot-word {
+    overflow: hidden;
+    padding-bottom: 0.5rem;
+    span {
+        display: block;
+        font-family: $ka-serif;
+        font-style: italic;
+        font-size: clamp(4rem, 15.5vw, 15rem);
+        line-height: 0.85;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        text-align: center;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+        background: linear-gradient(180deg, rgba($ka-violet-2, 0.35) 0%, transparent 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        user-select: none;
+    }
+}
+
+// Bottom bar
+.ka-foot-bottom {
+    background: #070B26 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+}
+.ka-foot-bottom-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+    &::before, &::after { display: none !important; }
+    a { color: rgba(255, 255, 255, 0.6); text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; &:hover { color: #fff; } }
+}
+// Odoo's footer colour presets (o_cc) style headings and links with higher specificity: win them back.
+footer#bottom {
+    .ka-footer {
+        .ka-foot-title { color: #fff; }
+        .ka-foot-col a, .ka-foot-social a { color: rgba(255, 255, 255, 0.72); &:hover { color: #fff; } }
+        .ka-foot-contact a, .ka-foot-contact span { color: rgba(255, 255, 255, 0.78); }
+        .ka-foot-logo, .ka-foot-mail { color: #fff; }
+        h6 { color: rgba(255, 255, 255, 0.45); }
+    }
+    .ka-foot-bottom, .ka-foot-bottom span { color: rgba(255, 255, 255, 0.5); }
+    .ka-foot-bottom a { color: rgba(255, 255, 255, 0.65); &:hover { color: #fff; } }
+}
+
+// =====================================================================
+// Brand violet (same gradient as the "Ask us anything" button) for header and footer
+// =====================================================================
+$ka-brand-a: $ka-violet;   // #F26A1B
+$ka-brand-b: #D9560B;
+$ka-brand-gradient: linear-gradient(135deg, $ka-brand-a 0%, $ka-brand-b 100%);
+
+#wrapwrap:has(.ka-page) > header#top {
+    .o_main_nav,
+    &.o_header_is_scrolled .o_main_nav,
+    &.o_header_affixed .o_main_nav {
+        background: $ka-brand-gradient;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 18px 40px -12px rgba($ka-brand-a, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .top_menu .nav-link {
+        &:hover { background: rgba(255, 255, 255, 0.14); }
+        &.active { background: rgba(255, 255, 255, 0.2); }
+    }
+    .o_navlink_background { background: rgba(255, 255, 255, 0.16) !important; }
+}
+
+footer#bottom:has(.ka-footer) { background: $ka-brand-b !important; }
+footer#bottom {
+    .ka-footer {
+        background:
+            radial-gradient(45% 60% at 85% 10%, rgba(255, 255, 255, 0.16), transparent 70%),
+            radial-gradient(40% 50% at 0% 100%, rgba($ka-cyan, 0.18), transparent 70%),
+            $ka-brand-gradient;
+        p { color: rgba(255, 255, 255, 0.8); }
+        .ka-foot-cta { border-bottom-color: rgba(255, 255, 255, 0.16); }
+        .ka-foot-kicker { color: #FFE1CC; }
+        .ka-foot-title em {
+            background: linear-gradient(95deg, #FFFFFF 0%, #FFE1CC 45%, #FFD9B0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        // the primary button would vanish on violet: make it white
+        .ka-btn-primary {
+            background: #fff;
+            color: $ka-brand-b !important;
+            box-shadow: 0 14px 30px -12px rgba(12, 36, 88, 0.6);
+            &:hover { background: #fff; box-shadow: 0 20px 40px -14px rgba(12, 36, 88, 0.7); }
+        }
+        .ka-foot-mail { border-bottom-color: rgba(255, 255, 255, 0.45); }
+        .ka-emblem-glow { background: radial-gradient(circle, rgba(255, 255, 255, 0.55), rgba($ka-violet-2, 0.35) 50%, transparent 72%); }
+        .ka-orbit { border-color: rgba(255, 255, 255, 0.3); }
+        .ka-orbit-3 { border-color: rgba(255, 255, 255, 0.2); }
+        h6 { color: rgba(255, 255, 255, 0.6); }
+        .ka-foot-col a, .ka-foot-social a { color: rgba(255, 255, 255, 0.85); }
+        .ka-foot-col a::after { background: #fff; }
+        .ka-foot-social a {
+            border-color: rgba(255, 255, 255, 0.3);
+            &:hover { background: #fff; border-color: #fff; color: $ka-brand-b; }
+        }
+        .ka-foot-contact a, .ka-foot-contact span { color: rgba(255, 255, 255, 0.9); }
+        .ka-foot-contact i { color: #FFE1CC; }
+        .ka-foot-logo .ka-wordmark-light { color: #FFE1CC; }
+        .ka-foot-word span {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+    }
+    .ka-foot-bottom {
+        background: #2E2299 !important;
+        border-top-color: rgba(255, 255, 255, 0.12);
+        &, span { color: rgba(255, 255, 255, 0.7); }
+        a { color: rgba(255, 255, 255, 0.85); }
+    }
+}
+
+// Brand tile, refined: clean white tile like the chat button, navy KA, violet dot, soft white halo.
+.ka-brand-tile {
+    background: #FFFFFF;
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.22),
+        0 8px 18px -8px rgba(16, 44, 102, 0.55);
+    &::before { display: none; }
+    .ka-symbol { color: $ka-ink; .ka-symbol-dot { fill: $ka-violet; } }
+}
+.ka-navbar-brand:hover .ka-brand-tile { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.32), 0 10px 22px -8px rgba(16, 44, 102, 0.6); }
+
+// =====================================================================
+// Professional palette (final): navy + white, soft indigo accents only.
+// Overrides the violet header/footer/tile/chat colours above.
+// =====================================================================
+$pro-navy: #16397F;
+$pro-navy-2: #11306E;
+$pro-navy-3: #0D285E;
+$pro-indigo: #FF9A52;     // soft accent on navy
+$pro-slate: #475569;
+$pro-line: rgba(15, 23, 42, 0.08);
+
+// ---- Header: clean white bar, navy text ----
+#wrapwrap:has(.ka-page) > header#top {
+    .o_main_nav,
+    &.o_header_is_scrolled .o_main_nav,
+    &.o_header_affixed .o_main_nav {
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid $pro-line;
+        box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.35);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+    .nav-link, .o_search_btn, .navbar-toggler { color: $pro-navy !important; }
+    .top_menu .nav-link {
+        color: $pro-slate !important;
+        &:hover { background: rgba(15, 23, 42, 0.05); color: $pro-navy !important; }
+        &.active { background: rgba(15, 23, 42, 0.07); color: $pro-navy !important; box-shadow: none; }
+    }
+    .navbar-toggler-icon { filter: none; }
+    .o_navlink_background { background: rgba(15, 23, 42, 0.06) !important; }
+    .o_nav-link_secondary { color: $pro-slate !important; }
+    .o_nav_link_btn { color: $pro-navy !important; border-color: rgba(15, 23, 42, 0.18) !important; }
+    .ka-wordmark { color: $pro-navy; .ka-wordmark-light { color: $pro-slate; } }
+    .btn_cta {
+        background: $pro-navy !important;
+        border-color: $pro-navy !important;
+        color: #fff !important;
+        box-shadow: 0 8px 20px -10px rgba(16, 44, 102, 0.6);
+        &:hover { background: #18234A !important; }
+    }
+}
+
+// ---- Brand tile: navy tile, white KA, soft indigo dot ----
+.ka-brand-tile {
+    background: $pro-navy;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 18px -10px rgba(16, 44, 102, 0.7);
+    &::before { display: none; }
+    .ka-symbol { color: #fff; .ka-symbol-dot { fill: $pro-indigo; } }
+}
+.ka-navbar-brand:hover .ka-brand-tile { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 10px 22px -10px rgba(16, 44, 102, 0.8); }
+
+// ---- Footer: deep navy, quiet accents ----
+footer#bottom:has(.ka-footer) { background: $pro-navy-2 !important; }
+footer#bottom {
+    .ka-footer {
+        background:
+            radial-gradient(45% 55% at 85% 0%, rgba(242, 106, 27, 0.14), transparent 70%),
+            $pro-navy-2;
+        p { color: rgba(255, 255, 255, 0.62); }
+        .ka-foot-cta { border-bottom-color: rgba(255, 255, 255, 0.08); }
+        .ka-foot-kicker { color: $pro-indigo; }
+        .ka-foot-title em {
+            background: none;
+            -webkit-background-clip: border-box;
+            background-clip: border-box;
+            color: $pro-indigo;
+        }
+        .ka-btn-primary { background: #fff; color: $pro-navy !important; }
+        .ka-foot-mail { color: #fff !important; border-bottom-color: rgba(255, 255, 255, 0.25); }
+        .ka-emblem-glow { background: radial-gradient(circle, rgba(255, 154, 82, 0.28), rgba(242, 106, 27, 0.1) 50%, transparent 72%); animation: none; }
+        .ka-emblem-tile {
+            background: $pro-navy;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 60px -10px rgba(242, 106, 27, 0.35);
+            .ka-emblem-symbol { color: #fff; .ka-symbol-dot { fill: $pro-indigo; } }
+        }
+        .ka-orbit { border-color: rgba(255, 255, 255, 0.1); i { background: $pro-indigo; box-shadow: 0 0 10px 2px rgba(255, 154, 82, 0.5); } }
+        .ka-orbit-3 { border-color: rgba(255, 255, 255, 0.07); i { background: #fff; box-shadow: none; } }
+        h6 { color: rgba(255, 255, 255, 0.42); }
+        .ka-foot-col a, .ka-foot-social a { color: rgba(255, 255, 255, 0.72); }
+        .ka-foot-col a::after { background: $pro-indigo; }
+        .ka-foot-social a { border-color: rgba(255, 255, 255, 0.16); &:hover { background: #fff; border-color: #fff; color: $pro-navy; } }
+        .ka-foot-contact a, .ka-foot-contact span { color: rgba(255, 255, 255, 0.78); }
+        .ka-foot-contact i { color: $pro-indigo; }
+        .ka-foot-logo .ka-wordmark { color: #fff; .ka-wordmark-light { color: $pro-indigo; } }
+        .ka-foot-word span {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
+            background: linear-gradient(180deg, rgba(255, 154, 82, 0.1) 0%, transparent 85%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+    }
+    .ka-foot-bottom {
+        background: $pro-navy-3 !important;
+        border-top-color: rgba(255, 255, 255, 0.06);
+        &, span { color: rgba(255, 255, 255, 0.5); }
+        a { color: rgba(255, 255, 255, 0.65); }
+    }
+}
+
+// ---- Chat assistant: navy instead of violet ----
+.ka-bot-fab {
+    background: $pro-navy;
+    box-shadow: 0 16px 34px -14px rgba(16, 44, 102, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    &:hover { box-shadow: 0 22px 44px -16px rgba(16, 44, 102, 0.8); }
+}
+.ka-bot-fab-ring { border-color: rgba(16, 44, 102, 0.35); }
+.ka-bot-head { background: $pro-navy; }
+.ka-bot-msg-me { background: $pro-navy; }
+.ka-bot-form button { background: $pro-navy; }
+.ka-bot-chip { color: $pro-navy; border-color: rgba(15, 23, 42, 0.15); &:hover { background: #F1F3F9; border-color: $pro-navy; } }
+.ka-bot-link { color: $pro-navy !important; background: #EEF1F8; &:hover { background: #E3E8F3; } }
+// Hero cubes: frosted glass instead of bright violet
+.ka-cube-face {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.22), rgba(255, 154, 82, 0.12));
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(4px);
+}
+
+// ---- Home hero, night version: matches the navy header/footer and the inner-page heroes ----
+.ka-hero {
+    background:
+        radial-gradient(55% 60% at 78% 32%, rgba(242, 106, 27, 0.22), transparent 70%),
+        radial-gradient(40% 40% at 10% 10%, rgba(255, 154, 82, 0.08), transparent 70%),
+        linear-gradient(180deg, $pro-navy-3 0%, $pro-navy 55%, #1A4290 100%);
+    .ka-h1 {
+        text-shadow: none;
+        em { color: $pro-indigo; }
+        b { color: #fff; }
+    }
+    .ka-hero-sub { color: rgba(255, 255, 255, 0.72); opacity: 1; }
+    .ka-eyebrow { color: $pro-indigo; opacity: 1; }
+    .ka-btn-ghost { color: #fff !important; border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.04); &:hover { border-color: #fff; } }
+}
+.ka-aura-glow { background: radial-gradient(circle, rgba(255, 154, 82, 0.16), rgba(255, 154, 82, 0) 60%); }
+.ka-hero-foot { color: rgba(255, 255, 255, 0.75); .ka-hero-tagline { opacity: 0.7; } }
+
+// =====================================================================
+// Header on every other page (sign in, appointment, thank-you…): same white floating bar,
+// sitting on a soft band instead of over a hero.
+// =====================================================================
+#wrapwrap:not(:has(.ka-page)) > header#top:not(.o_header_sidebar) {
+    padding: 0.8rem 0;
+    background: #F4F6FB !important;
+    border-bottom: 1px solid $pro-line;
+    box-shadow: none !important;
+    .navbar { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0; }
+    .o_main_nav {
+        align-items: center;
+        padding: 0.45rem 0.5rem 0.45rem 0.55rem;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid $pro-line;
+        box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.35);
+    }
+    .o_header_mobile .o_main_nav { border-radius: 1.4rem; margin: 0 0.75rem; width: auto; }
+    .top_menu { margin: 0 auto !important; gap: 0.15rem; }
+    .top_menu .nav-link {
+        padding: 0.5rem 1rem !important;
+        border-radius: 999px;
+        color: $pro-slate !important;
+        font-weight: 500;
+        text-decoration: none !important;
+        &:hover { background: rgba(15, 23, 42, 0.05); color: $pro-navy !important; }
+        &.active { background: rgba(15, 23, 42, 0.07); color: $pro-navy !important; }
+    }
+    .o_navlink_background { background: rgba(15, 23, 42, 0.06) !important; }
+    .o_nav_link_btn { border-radius: 999px; border-color: rgba(15, 23, 42, 0.18) !important; }
+    .ka-wordmark { color: $pro-navy; .ka-wordmark-light { color: $pro-slate; } }
+    .btn_cta {
+        border-radius: 999px;
+        padding: 0.6rem 1.3rem;
+        background: $pro-navy !important;
+        border-color: $pro-navy !important;
+        color: #fff !important;
+        font-weight: 600;
+        &::after { content: "\2192"; margin-left: 0.6rem; display: inline-block; transition: transform 0.3s $ka-ease; }
+        &:hover::after { transform: translateX(3px); }
+    }
+    &.o_header_affixed { background: transparent !important; border-bottom: 0; padding-top: 0.55rem; }
+}
+
+// =====================================================================
+// Contact page
+// =====================================================================
+.ka-contact-hero {
+    padding-bottom: 9rem;
+    .ka-phero-title { max-width: 14ch; }
+    @media (max-width: 991.98px) { padding-bottom: 6rem; }
+}
+.ka-contact-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2.4rem;
+}
+.ka-contact-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1.3rem 0.85rem 0.85rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff !important;
+    text-decoration: none !important;
+    transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    small { display: block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+    b { font-weight: 600; }
+}
+a.ka-contact-card:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
+.ka-contact-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.8rem; background: rgba(255, 154, 82, 0.16); color: $pro-indigo; font-size: 1.2rem; }
+
+.ka-contact-body { padding-top: 0 !important; background: #F6F7FB; display: flow-root; overflow: visible !important; }
+.ka-contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    margin-top: -5.5rem;          // the form card overlaps the hero
+    position: relative;
+    z-index: 2;
+    @media (max-width: 991.98px) { grid-template-columns: 1fr; margin-top: -3rem; }
+}
+.ka-contact-formcard {
+    padding: clamp(1.5rem, 3vw, 2.6rem);
+    border-radius: 1.5rem;
+    background: #fff;
+    border: 1px solid $pro-line;
+    box-shadow: 0 40px 80px -40px rgba(15, 23, 42, 0.4);
+    .s_website_form > .container { padding: 0; }
+    .s_website_form_label { width: auto !important; margin-bottom: 0.4rem; font-size: 0.85rem; font-weight: 600; color: $pro-navy; }
+    .s_website_form_mark { color: $ka-violet; }
+    .form-control {
+        padding: 0.8rem 1rem;
+        border-radius: 0.8rem;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        background: #FBFCFE;
+        font-size: 0.95rem;
+        transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        &:focus { border-color: $pro-navy; background: #fff; box-shadow: 0 0 0 4px rgba(16, 44, 102, 0.08); }
+        &::placeholder { color: #9AA3B5; }
+    }
+    .s_website_form_submit { display: flex; align-items: center; justify-content: space-between; gap: 1rem; > .s_website_form_label { display: none; } }
+    .s_website_form_send {
+        margin-left: auto;
+        padding: 0.85rem 1.8rem;
+        border-radius: 999px;
+        border: 0;
+        background: $pro-navy !important;
+        color: #fff !important;
+        font-weight: 600;
+        box-shadow: 0 14px 30px -14px rgba(16, 44, 102, 0.7);
+        &::after { content: "\2192"; margin-left: 0.6rem; }
+        &:hover { background: #18234A !important; }
+    }
+}
+.ka-contact-formtitle { font-family: $ka-serif; font-weight: 400; font-size: 2.4rem; color: $pro-navy; margin: 0 0 0.3rem; }
+.ka-contact-formlead { margin-bottom: 1.6rem; font-size: 0.9rem; }
+
+.ka-contact-aside {
+    padding: 2.2rem 0.5rem 0;
+    @media (min-width: 992px) { padding-top: 7.5rem; }
+}
+.ka-contact-asidetitle { font-family: $ka-serif; font-weight: 400; font-size: 2rem; color: $pro-navy; margin-bottom: 1.4rem; }
+.ka-next-steps {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    gap: 1.3rem;
+    li { display: flex; gap: 1rem; }
+    li > span {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 50%;
+        background: $pro-navy;
+        color: #fff;
+        font-family: $ka-serif;
+        font-size: 1.15rem;
+    }
+    b { display: block; color: $pro-navy; margin-bottom: 0.2rem; }
+    p { margin: 0; font-size: 0.92rem; }
+}
+.ka-contact-chat {
+    display: flex;
+    gap: 0.9rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 1rem;
+    background: #fff;
+    border: 1px solid $pro-line;
+    i { font-size: 1.5rem; color: $pro-navy; }
+    b { color: $pro-navy; }
+    p { margin: 0.2rem 0 0; font-size: 0.9rem; }
+}
+
+// Thin reading-progress line under the header (all Konnect Aura pages)
+.ka-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1040;
+    height: 2px;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, $pro-indigo, #F26A1B);
+    pointer-events: none;
+}
+.editor_enable .ka-progress { display: none; }
+
+// =====================================================================
+// More 3D: floating objects in the home hero, card tilt with a light
+// glare, and sections that tip up into place as they scroll in.
+// =====================================================================
+
+// ---- Home hero floats (they follow the mouse at different depths) ----
+.ka-page .ka-hero > .ka-hero-floats {
+    position: absolute !important;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    @media (max-width: 991.98px) { display: none; }
+}
+.ka-fl {
+    position: absolute;
+    display: block;
+    perspective: 700px;
+    transform: translate3d(calc(var(--ka-mx, 0) * var(--ka-depth, 30) * -1px), calc(var(--ka-my, 0) * var(--ka-depth, 30) * -1px), 0);
+    transition: transform 1.1s $ka-ease;
+}
+@keyframes ka-bob3d { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+
+// ---- Card tilt with a moving glare (cards get .ka-tilt3d from the script) ----
+.ka-tilt3d { transform-style: preserve-3d; }
+.ka-tilt3d.is-tilting {
+    transform: perspective(1000px) rotateX(var(--ka-rx, 0deg)) rotateY(var(--ka-ry, 0deg)) translateY(-4px) !important;
+    transition: transform 0.12s linear, box-shadow 0.6s $ka-ease !important;
+    box-shadow: 0 34px 60px -24px rgba(18, 48, 110, 0.38), 0 12px 26px -14px rgba(242, 106, 27, 0.3) !important;
+}
+.ka-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s $ka-ease;
+    background: radial-gradient(380px circle at var(--ka-gx, 50%) var(--ka-gy, 50%), rgba(255, 255, 255, 0.22), rgba(255, 154, 82, 0.1) 38%, transparent 62%);
+}
+.is-tilting > .ka-glare { opacity: 1; }
+
+// ---- Scroll reveal: content tips up from below in depth ----
+.ka-js .ka-reveal {
+    transform: perspective(1200px) translate3d(0, 42px, -40px) rotateX(14deg);
+    transform-origin: 50% 0;
+}
+.ka-js .ka-reveal.is-in { transform: none; }
+.ka-reveal.is-in.ka-tilt { transform: perspective(900px) rotateX(var(--ka-rx)) rotateY(var(--ka-ry)); }
+
+@media (prefers-reduced-motion: reduce) {
+    .ka-code3d, .ka-cpu, .ka-srv, .ka-srv-l, .ka-dash3d, .ka-dash3d-bars i, .ka-circuit-pulse path, .ka-caret { animation: none !important; }
+    .ka-js .ka-reveal { transform: none; }
+}
+
+// ---- Home hero: technology objects in 3D ----
+.ka-fl-code { left: 51%; top: 15%; }
+.ka-fl-cpu  { right: 7%; top: 13%; }
+.ka-fl-srv  { right: 8%; top: 52%; }
+.ka-fl-dash { left: 54%; top: 56%; }
+
+// Circuit traces from each object into the symbol; pulses of light travel along them
+.ka-circuit {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    overflow: visible;
+    path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+}
+.ka-circuit-base path { stroke: rgba(255, 154, 82, 0.22); stroke-width: 1.5; stroke-dasharray: 1 1.4; }
+.ka-circuit-pulse path {
+    stroke: #FFB27A;
+    stroke-width: 2.5;
+    stroke-dasharray: 8 92;
+    filter: drop-shadow(0 0 4px rgba(255, 154, 82, 0.9));
+    animation: ka-pulse-run 3.2s linear infinite;
+}
+@keyframes ka-pulse-run { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+// Code editor window turned in space, a caret blinks at the end
+.ka-code3d {
+    display: block;
+    width: 230px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(9, 24, 64, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 30px 60px rgba(6, 18, 52, 0.5), 0 0 0 1px rgba(255, 154, 82, 0.08);
+    transform: rotateY(24deg) rotateX(8deg) rotateZ(-2deg);
+    animation: ka-bob3d 8s ease-in-out infinite;
+}
+.ka-code3d-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.5rem 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+    i:first-child { background: #FF7A3D; }
+    em { margin-left: 0.4rem; font-style: normal; font-size: 0.68rem; color: rgba(255, 255, 255, 0.55); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+}
+.ka-code3d-body {
+    display: block;
+    padding: 0.7rem 0.85rem 0.85rem;
+    font: 0.72rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: rgba(226, 234, 255, 0.85);
+    white-space: pre;
+    > span { display: block; }
+    b { font-weight: 600; color: #FF9A52; }
+    u { text-decoration: none; color: #9EC2FF; }
+    s { text-decoration: none; color: #FFD08A; }
+}
+.ka-caret {
+    display: inline-block;
+    width: 6px;
+    height: 0.85em;
+    margin-left: 2px;
+    vertical-align: -1px;
+    background: #FF9A52;
+    animation: ka-blink 1s steps(1) infinite;
+}
+@keyframes ka-blink { 50% { opacity: 0; } }
+
+// Processor chip lying in isometric view, pins on four sides, core glows
+.ka-cpu {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 14px;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 10px),
+        linear-gradient(145deg, #2456AE, #12347A);
+    border: 1px solid rgba(255, 154, 82, 0.6);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.04), 14px 22px 30px rgba(6, 18, 52, 0.55);
+    transform: rotateX(48deg) rotateZ(-32deg);
+    animation: ka-bob3d 7s ease-in-out infinite -2s;
+    &::before, &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+    }
+    // pins only at the edges (masked out where the chip body is)
+    &::before {
+        inset: -12px 16px;
+        background: repeating-linear-gradient(90deg, rgba(255, 154, 82, 0.9) 0 4px, transparent 4px 12px);
+        -webkit-mask: linear-gradient(180deg, #000 0 12px, transparent 12px calc(100% - 12px), #000 calc(100% - 12px));
+        mask: linear-gradient(180deg, #000 0 12px, transparent 12px calc(100% - 12px), #000 calc(100% - 12px));
+    }
+    &::after {
+        inset: 16px -12px;
+        background: repeating-linear-gradient(180deg, rgba(255, 154, 82, 0.9) 0 4px, transparent 4px 12px);
+        -webkit-mask: linear-gradient(90deg, #000 0 12px, transparent 12px calc(100% - 12px), #000 calc(100% - 12px));
+        mask: linear-gradient(90deg, #000 0 12px, transparent 12px calc(100% - 12px), #000 calc(100% - 12px));
+    }
+}
+.ka-cpu-core {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    font: 700 0.95rem/1 system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: linear-gradient(135deg, #FF9A52, #F26A1B);
+    animation: ka-core-glow 2.6s ease-in-out infinite;
+}
+@keyframes ka-core-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 154, 82, 0.5); }
+    50% { box-shadow: 0 0 28px 6px rgba(255, 154, 82, 0.85); }
+}
+
+// Server / cloud layers stacked in isometric view, they breathe apart
+.ka-srv {
+    position: relative;
+    display: block;
+    width: 104px;
+    height: 104px;
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-42deg);
+    animation: ka-bob3d 9s ease-in-out infinite -4s;
+}
+.ka-srv-l {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 18% 22%, #FFB27A 0 3px, transparent 4px),
+        radial-gradient(circle at 30% 22%, rgba(158, 194, 255, 0.9) 0 3px, transparent 4px),
+        linear-gradient(145deg, rgba(60, 110, 210, 0.55), rgba(20, 52, 120, 0.55));
+    border: 1px solid rgba(255, 154, 82, 0.55);
+    box-shadow: inset 0 0 20px rgba(255, 154, 82, 0.15);
+    animation: ka-layer 4.5s ease-in-out infinite;
+    &:nth-child(1) { --z: 0px; --z2: 0px; }
+    &:nth-child(2) { --z: 22px; --z2: 34px; }
+    &:nth-child(3) { --z: 44px; --z2: 68px; box-shadow: inset 0 0 20px rgba(255, 154, 82, 0.25), 0 0 30px rgba(255, 154, 82, 0.25); }
+}
+@keyframes ka-layer {
+    0%, 100% { transform: translateZ(var(--z)); }
+    50% { transform: translateZ(var(--z2)); }
+}
+
+// Small live dashboard: bars rise and fall
+.ka-dash3d {
+    display: block;
+    width: 180px;
+    padding: 0.8rem 0.9rem 0.9rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 26px 50px rgba(6, 18, 52, 0.45);
+    transform: rotateY(-22deg) rotateX(10deg);
+    animation: ka-bob3d 8.5s ease-in-out infinite -3s;
+}
+.ka-dash3d-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+    b { font: 600 0.78rem/1 system-ui, sans-serif; color: #fff; }
+    em { display: inline-flex; align-items: center; gap: 0.3rem; font-style: normal; font-size: 0.66rem; color: rgba(255, 255, 255, 0.65); }
+    em i { width: 6px; height: 6px; border-radius: 50%; background: #FF9A52; box-shadow: 0 0 8px #FF9A52; animation: ka-blink 1.6s steps(1) infinite; }
+}
+.ka-dash3d-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 54px;
+    i {
+        flex: 1;
+        height: var(--h);
+        border-radius: 4px 4px 2px 2px;
+        background: linear-gradient(180deg, #FFB27A, #F26A1B);
+        transform-origin: bottom;
+        animation: ka-bar 3s ease-in-out infinite;
+    }
+    i:nth-child(2n) { background: linear-gradient(180deg, #9EC2FF, #3F74D8); animation-delay: -1s; }
+    i:nth-child(3n) { animation-delay: -2s; }
+}
+@keyframes ka-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+
+// Shorter screens: keep the lower objects clear of the chat button
+@media (max-height: 820px) {
+    .ka-fl-srv { top: 48%; right: 9%; }
+    .ka-fl-dash { top: 52%; }
+}
+
+// ---- Calmer hero: white / soft-blue glass, orange only as a small accent ----
+.ka-hero {
+    background:
+        radial-gradient(55% 60% at 78% 32%, rgba(255, 154, 82, 0.08), transparent 70%),
+        linear-gradient(180deg, $pro-navy-3 0%, $pro-navy 55%, #1A4290 100%);
+}
+.ka-aura-glow { background: radial-gradient(circle, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 60%); }
+
+.ka-circuit-base path { stroke: rgba(255, 255, 255, 0.12); }
+.ka-circuit-pulse path { stroke: rgba(255, 255, 255, 0.85); stroke-width: 2; filter: drop-shadow(0 0 3px rgba(190, 215, 255, 0.8)); }
+
+.ka-code3d { background: rgba(10, 28, 70, 0.6); border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 30px 60px rgba(6, 18, 52, 0.45); }
+.ka-code3d-bar i, .ka-code3d-bar i:first-child { background: rgba(255, 255, 255, 0.22); }
+.ka-code3d-body {
+    color: rgba(255, 255, 255, 0.78);
+    b { color: #FFB27A; font-weight: 500; }
+    u { color: rgba(255, 255, 255, 0.95); }
+    s { color: rgba(190, 210, 245, 0.85); }
+}
+.ka-caret { background: rgba(255, 255, 255, 0.8); }
+
+.ka-cpu {
+    background: linear-gradient(145deg, rgba(60, 100, 190, 0.55), rgba(18, 48, 112, 0.65));
+    border-color: rgba(255, 255, 255, 0.22);
+    &::before { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 4px, transparent 4px 12px); }
+    &::after  { background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0 4px, transparent 4px 12px); }
+}
+.ka-cpu-core {
+    color: #FFB27A;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    animation: ka-core-glow-soft 3s ease-in-out infinite;
+}
+@keyframes ka-core-glow-soft {
+    0%, 100% { box-shadow: 0 0 6px rgba(255, 255, 255, 0.15); }
+    50% { box-shadow: 0 0 18px 2px rgba(255, 178, 122, 0.35); }
+}
+
+.ka-srv-l {
+    background:
+        radial-gradient(circle at 18% 22%, #FFB27A 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.6) 0 2.5px, transparent 3.5px),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(120, 160, 230, 0.12));
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.06);
+    &:nth-child(3) { box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08), 0 0 24px rgba(160, 195, 255, 0.18); }
+}
+
+.ka-dash3d-top em i { background: #FFB27A; box-shadow: none; }
+.ka-dash3d-bars i,
+.ka-dash3d-bars i:nth-child(2n) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(170, 195, 240, 0.35)); }
+.ka-dash3d-bars i:last-child { background: linear-gradient(180deg, #FFB27A, #F26A1B); }
+
+// Narrower desktops: smaller objects, server layers kept off the symbol and the chat button
+@media (max-width: 1599.98px) {
+    .ka-fl { scale: 0.82; }
+    .ka-fl-code { left: 49%; top: 14%; }
+    .ka-fl-cpu  { right: 3%; top: 12%; }
+    .ka-fl-srv  { right: 1.5%; top: 42%; }
+    .ka-fl-dash { left: 51%; top: 60%; }
+}
+
+// Circuit traces are drawn by the script in page pixels across the whole hero
+.ka-circuit { left: 0; width: 100%; opacity: 0; transition: opacity 0.8s $ka-ease; }
+.ka-circuit.is-wired { opacity: 1; }
+.ka-circuit-base path { stroke: rgba(255, 255, 255, 0.3); stroke-width: 1.2; stroke-dasharray: none; }
+.ka-circuit-nodes circle { fill: #0F2A62; stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.5; }
+.ka-circuit-nodes circle:nth-child(even) { fill: #FFB27A; stroke: rgba(255, 178, 122, 0.4); stroke-width: 4; }
