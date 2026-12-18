@@ -1,0 +1,154 @@
+/* Konnect Aura look for the Odoo 15 database manager / selector.
+   Plain CSS: this page is outside Odoo's asset bundles. */
+
+@font-face {
+    font-family: "Urbanist";
+    src: url("/konnect_aura_ui/static/src/fonts/Urbanist.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+body.ka-db {
+    min-height: 100vh;
+    margin: 0;
+    padding: 3rem 1rem;
+    font-family: "Urbanist", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #101B33;
+    background: radial-gradient(120% 90% at 20% 0%, #2B6AD8 0%, #1A4FB0 38%, #0E3488 100%) fixed;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* background spheres */
+.ka-db-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.ka-db-sphere {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 26%, #A9C6FF 0%, #5A90EE 18%, #2F6BD8 42%, #1D52BE 68%, #143F99 100%);
+    box-shadow: inset -18px -24px 46px rgba(8, 28, 90, 0.5), inset 12px 14px 30px rgba(255, 255, 255, 0.16), 24px 34px 60px -10px rgba(5, 20, 60, 0.5);
+    animation: ka-db-bob 8s ease-in-out infinite;
+}
+.ka-db-sphere::before, .ka-db-sphere::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+}
+.ka-db-sphere::before { transform: scaleX(0.42) rotate(-8deg); }
+.ka-db-sphere::after { transform: scaleY(0.3) rotate(-8deg); }
+.ka-db-sphere-a { width: 300px; height: 300px; left: -90px; bottom: -110px; }
+.ka-db-sphere-b { width: 180px; height: 180px; right: 7%; top: 9%; animation-delay: -3s; }
+.ka-db-sphere-c { width: 70px; height: 70px; right: 22%; bottom: 12%; animation-delay: -5s; }
+@keyframes ka-db-bob { 50% { transform: translateY(-14px); } }
+
+body.ka-db > .container { position: relative; z-index: 1; }
+
+/* the card */
+body.ka-db .o_database_list {
+    max-width: 620px;
+    margin: 0 auto;
+    flex: 0 0 100%;
+    padding: 2.6rem 2.6rem 2.2rem;
+    border-radius: 26px;
+    background: #F6F8FC;
+    box-shadow: 0 50px 100px -30px rgba(5, 20, 60, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+}
+@media (max-width: 991.98px) { body.ka-db .o_database_list { margin-left: auto !important; } }
+
+.ka-db-head { margin-bottom: 1.6rem; }
+.ka-db-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #1F5BC4; margin-bottom: 1.2rem; }
+.ka-db-brand-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #CFE0FF 0%, #5A90EE 45%, #1D52BE 100%);
+    box-shadow: 0 4px 10px rgba(16, 44, 102, 0.35);
+}
+.ka-db-head h1 { margin: 0 0 0.3rem; font: 700 2rem/1.1 "Urbanist", sans-serif; letter-spacing: -0.02em; }
+.ka-db-head p { margin: 0; color: #6B7590; }
+
+/* database rows */
+body.ka-db .list-group { gap: 0.6rem; }
+body.ka-db .list-group-item {
+    border: 1.5px solid #E3E8F2 !important;
+    border-radius: 14px !important;
+    background: #fff;
+    padding: 0.85rem 0.9rem 0.85rem 1.1rem;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+body.ka-db .list-group-item:hover { border-color: #1F5BC4 !important; box-shadow: 0 14px 28px -18px rgba(26, 79, 176, 0.6); transform: translateY(-1px); }
+body.ka-db .list-group-item > a {
+    font-weight: 700; font-size: 1.05rem; color: #101B33; text-decoration: none;
+    display: flex !important; align-items: center; gap: 0.7rem;
+}
+body.ka-db .list-group-item > a::before {
+    content: "\f1c0"; /* fa-database */
+    font-family: FontAwesome;
+    display: grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 10px;
+    background: #EAF0FB; color: #1F5BC4; font-size: 1rem; font-weight: 400;
+}
+body.ka-db .list-group-item > a:hover { color: #1F5BC4; }
+
+/* buttons */
+body.ka-db .btn {
+    border-radius: 10px;
+    font-weight: 700;
+    border: 0;
+    padding: 0.55rem 0.9rem;
+}
+body.ka-db .btn-group-sm > .btn { padding: 0.35rem 0.6rem; font-size: 0.8rem; margin-left: 0.3rem; border-radius: 8px !important; }
+body.ka-db .btn-primary { background: linear-gradient(180deg, #2A68D6, #1A4FB0); box-shadow: 0 10px 20px -12px rgba(26, 79, 176, 0.8); }
+body.ka-db .btn-primary:hover { background: #1A4FB0; }
+body.ka-db .btn-secondary { background: #EAF0FB; color: #1F5BC4; }
+body.ka-db .btn-secondary:hover { background: #DCE6F8; color: #1A4FB0; }
+body.ka-db .btn-danger { background: #FDECEC; color: #C0392B; }
+body.ka-db .btn-danger:hover { background: #F9D7D7; color: #A0262A; }
+body.ka-db .btn-link { color: #1F5BC4; font-weight: 700; }
+body.ka-db .d-flex.mt-2 { gap: 0.6rem; margin-top: 1.2rem !important; flex-wrap: wrap; }
+body.ka-db .d-flex.mt-2 .btn { margin-left: 0 !important; padding: 0.75rem 0.9rem; }
+body.ka-db .d-flex.mt-2 .btn + .btn { background: #fff; color: #1F5BC4; box-shadow: inset 0 0 0 1.5px #D6DDEA; }
+body.ka-db .d-flex.mt-2 .btn + .btn:hover { box-shadow: inset 0 0 0 1.5px #1F5BC4; }
+body.ka-db .text-center.mt-2 a { font-weight: 700; color: #1F5BC4; }
+
+/* alerts */
+body.ka-db .alert { border: 0; border-radius: 12px; }
+body.ka-db .alert-warning { background: #FFF6E0; color: #7A5200; }
+body.ka-db .alert-danger { background: #FDECEC; color: #A0262A; }
+body.ka-db .alert a { font-weight: 700; color: inherit; text-decoration: underline; }
+
+/* forms (create form on an empty server, and the dialogs) */
+body.ka-db .form-control, body.ka-db select.form-control {
+    height: 2.9rem;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    background: #EDF1F8;
+    font-family: inherit;
+    font-weight: 500;
+}
+body.ka-db .form-control:focus { background: #fff; border-color: rgba(31, 91, 196, 0.55); box-shadow: 0 0 0 4px rgba(31, 91, 196, 0.12); }
+body.ka-db .col-form-label, body.ka-db label { font-weight: 600; color: #3A4664; }
+body.ka-db .input-group-text { border: 0; border-radius: 0 12px 12px 0; background: #E2E8F4; color: #1F5BC4; }
+body.ka-db .input-group > .form-control:not(:last-child) { border-radius: 12px 0 0 12px; }
+
+/* dialogs */
+body.ka-db .modal-backdrop.show { opacity: 0.55; background: #0B2563; }
+body.ka-db .modal-content {
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -24px rgba(5, 20, 60, 0.6);
+    font-family: inherit;
+}
+body.ka-db .modal-header {
+    border: 0;
+    padding: 1.4rem 1.6rem 0.6rem;
+}
+body.ka-db .modal-title { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; }
+body.ka-db .modal-body { padding: 0.6rem 1.6rem 1rem; }
+body.ka-db .modal-footer { border: 0; padding: 0.6rem 1.6rem 1.4rem; }
+body.ka-db .close { opacity: 0.5; font-size: 1.6rem; }
+
+@media (max-width: 575.98px) {
+    body.ka-db { padding: 1rem 0.6rem; }
+    body.ka-db .o_database_list { padding: 1.6rem 1.2rem; border-radius: 20px; }
+    body.ka-db .list-group-item { flex-wrap: wrap; gap: 0.6rem; }
+    body.ka-db .btn-group-sm { width: 100%; }
+}

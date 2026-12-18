@@ -9,8 +9,8 @@
                 <div class="ka-bot" data-ka-bot="">
                     <button type="button" class="ka-bot-fab" aria-expanded="false" aria-controls="ka-bot-panel">
                         <span class="ka-bot-fab-ring" aria-hidden="true"/>
-                        <t t-call="konnect_aura_website.ka_symbol" ka_symbol_class="'ka-bot-fab-symbol'"/>
-                        <i class="oi ka-bot-fab-close" data-icon="close" aria-hidden="true"/>
+                        <t t-call="konnect_aura_website.ka_symbol"><t t-set="ka_symbol_class" t-value="'ka-bot-fab-symbol'"/></t>
+                        <i class="fa fa-times ka-bot-fab-close" aria-hidden="true"/>
                         <span class="ka-bot-fab-label">Ask us anything</span>
                     </button>
                     <section id="ka-bot-panel" class="ka-bot-panel" role="dialog" aria-label="Chat with us" aria-hidden="true">
@@ -20,7 +20,7 @@
                                 <strong><t t-out="ka_bot_company"/> Assistant</strong>
                                 <small><i/>Online · instant answers</small>
                             </div>
-                            <button type="button" class="ka-bot-x" aria-label="Close chat"><i class="oi" data-icon="close"/></button>
+                            <button type="button" class="ka-bot-x" aria-label="Close chat"><i class="fa fa-times"/></button>
                         </header>
                         <div class="ka-bot-log" aria-live="polite">
                             <div class="ka-bot-msg ka-bot-msg-bot">
@@ -34,7 +34,7 @@
                         </div>
                         <form class="ka-bot-form" autocomplete="off">
                             <input type="text" name="q" maxlength="300" placeholder="Type your question…" aria-label="Your question"/>
-                            <button type="submit" aria-label="Send"><i class="oi" data-icon="arrow_upward"/></button>
+                            <button type="submit" aria-label="Send"><i class="fa fa-arrow-up"/></button>
                         </form>
                         <a href="/contactus" class="ka-bot-human">Prefer a person? Contact the team</a>
                     </section>

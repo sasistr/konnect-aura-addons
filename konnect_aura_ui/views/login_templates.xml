@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Login / sign-up / reset layout: a card with the form on one side and a curved blue
+         panel with 3D spheres on the other. The panel sits left on login and reset, right on
+         sign-up, and sweeps across when the visitor switches page (see login.js).
+         Priority 99 so it also wins over the website module's login layout. -->
+    <template id="login_layout" inherit_id="web.login_layout" name="Konnect Aura Login Layout" priority="99">
+        <xpath expr="t" position="replace">
+            <t t-call="web.frontend_layout">
+                <t t-set="html_data" t-value="{'style': 'height: 100%;'}"/>
+                <t t-set="body_classname" t-value="'ka-auth-body'"/>
+                <t t-set="no_header" t-value="True"/>
+                <t t-set="no_footer" t-value="True"/>
+                <t t-set="ka_path" t-value="request.httprequest.path or ''"/>
+                <t t-set="ka_mode" t-value="'signup' if ka_path.startswith('/web/signup') else ('reset' if ka_path.startswith('/web/reset_password') else 'login')"/>
+                <t t-set="ka_company_name" t-value="res_company.name if res_company else ''"/>
+
+                <script>document.documentElement.classList.add('ka-auth-js');</script>
+                <div t-attf-class="ka-auth ka-auth-#{ka_mode}">
+                    <div class="ka-auth-bg" aria-hidden="true">
+                        <span class="ka-auth-orb ka-auth-orb-1"/>
+                        <span class="ka-auth-orb ka-auth-orb-2"/>
+                    </div>
+
+                    <main class="ka-auth-card">
+                        <!-- Form side -->
+                        <section class="ka-auth-form">
+                            <div class="ka-auth-form-inner">
+                                <header class="ka-auth-head">
+                                    <t t-if="ka_mode == 'signup'">
+                                        <h1>Create account</h1>
+                                        <p>It takes a minute. Fill in your details below.</p>
+                                    </t>
+                                    <t t-elif="ka_mode == 'reset'">
+                                        <h1>Reset password</h1>
+                                        <p>Enter your email and we will send you a link.</p>
+                                    </t>
+                                    <t t-else="">
+                                        <h1>Sign in</h1>
+                                        <p>Use your email to continue to <t t-esc="ka_company_name"/>.</p>
+                                    </t>
+                                </header>
+                                <t t-out="0"/>
+                            </div>
+                            <div class="ka-auth-foot" t-if="not disable_footer">
+                                <a t-if="not disable_database_manager" href="/web/database/manager">Manage databases</a>
+                                <a href="https://www.odoo.com?utm_source=db&amp;utm_medium=auth" target="_blank" rel="noopener">Powered by Odoo</a>
+                            </div>
+                        </section>
+
+                        <!-- Curved blue panel -->
+                        <aside class="ka-auth-panel" aria-hidden="true">
+                            <div class="ka-auth-shape"/>
+                            <div class="ka-auth-copy">
+                                <div class="ka-auth-brand"><span class="ka-auth-brand-dot"/><t t-esc="ka_company_name"/></div>
+                                <t t-if="ka_mode == 'signup'">
+                                    <h2>Hello, friend</h2>
+                                    <p class="ka-auth-kicker">Create your account</p>
+                                    <p class="ka-auth-lead">Set up your login in a minute, then work with your team in one place.</p>
+                                </t>
+                                <t t-elif="ka_mode == 'reset'">
+                                    <h2>Forgot it?</h2>
+                                    <p class="ka-auth-kicker">We will help you back in</p>
+                                    <p class="ka-auth-lead">Choose a new password from the link we send, then sign in as usual.</p>
+                                </t>
+                                <t t-else="">
+                                    <h2>Welcome back</h2>
+                                    <p class="ka-auth-kicker">Your workspace, in one place</p>
+                                    <p class="ka-auth-lead">Sales, projects, people and accounts stay where you left them. Sign in and pick up the next task.</p>
+                                </t>
+                            </div>
+                            <span class="ka-sphere ka-sphere-a"/>
+                            <span class="ka-sphere ka-sphere-b"/>
+                        </aside>
+                        <span class="ka-sphere ka-sphere-c" aria-hidden="true"/>
+                    </main>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Login form: icons inside the fields, show/hide password, "Forgot password?" and "Sign in" -->
+    <template id="login" inherit_id="web.login" name="Konnect Aura Login Form" priority="99">
+        <xpath expr="//input[@name='login']" position="attributes">
+            <attribute name="placeholder">Email</attribute>
+        </xpath>
+        <xpath expr="//input[@name='login']" position="after">
+            <i class="fa fa-envelope-o ka-field-ico" aria-hidden="true"/>
+        </xpath>
+        <xpath expr="//input[@name='password']" position="after">
+            <i class="fa fa-lock ka-field-ico" aria-hidden="true"/>
+            <button type="button" class="ka-show" data-ka-show="">Show</button>
+        </xpath>
+        <xpath expr="//div[hasclass('field-password')]" position="after">
+            <div class="ka-auth-row" t-if="reset_password_enabled">
+                <a class="ka-forgot" t-attf-href="/web/reset_password?{{ keep_query() }}" data-ka-swap="">Forgot password?</a>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('oe_login_buttons')]/button[@type='submit'][1]" position="replace">
+            <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        </xpath>
+    </template>
+
+    <!-- Login page links (from auth_signup): only the sign-up switch, the reset link is above -->
+    <template id="signup_links" inherit_id="auth_signup.login" name="Konnect Aura Login Links" priority="99">
+        <xpath expr="//div[hasclass('justify-content-between')]" position="replace">
+            <p class="ka-switch" t-if="signup_enabled">
+                Don't have an account? <a t-attf-href="/web/signup?{{ keep_query() }}" data-ka-swap="">Sign up</a>
+            </p>
+        </xpath>
+    </template>
+
+    <!-- Sign-up and new-password fields: placeholders, icons and show/hide -->
+    <template id="signup_fields" inherit_id="auth_signup.fields" name="Konnect Aura Sign-up Fields" priority="99">
+        <xpath expr="//input[@name='login']" position="attributes">
+            <attribute name="placeholder">Work email</attribute>
+        </xpath>
+        <xpath expr="//input[@name='login']" position="after">
+            <i class="fa fa-envelope-o ka-field-ico" aria-hidden="true"/>
+        </xpath>
+        <xpath expr="//input[@name='name']" position="attributes">
+            <attribute name="placeholder">Full name</attribute>
+        </xpath>
+        <xpath expr="//input[@name='name']" position="after">
+            <i class="fa fa-user-o ka-field-ico" aria-hidden="true"/>
+        </xpath>
+        <xpath expr="//input[@name='password']" position="attributes">
+            <attribute name="placeholder">Password</attribute>
+        </xpath>
+        <xpath expr="//input[@name='password']" position="after">
+            <i class="fa fa-lock ka-field-ico" aria-hidden="true"/>
+            <button type="button" class="ka-show" data-ka-show="">Show</button>
+        </xpath>
+        <xpath expr="//input[@name='confirm_password']" position="attributes">
+            <attribute name="placeholder">Confirm password</attribute>
+        </xpath>
+        <xpath expr="//input[@name='confirm_password']" position="after">
+            <i class="fa fa-lock ka-field-ico" aria-hidden="true"/>
+        </xpath>
+    </template>
+
+    <!-- Sign-up page: "Create account" button and a "Sign in" switch -->
+    <template id="signup" inherit_id="auth_signup.signup" name="Konnect Aura Sign-up Page" priority="99">
+        <xpath expr="//div[hasclass('oe_login_buttons')]/button[@type='submit']" position="replace">
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </xpath>
+        <xpath expr="//div[hasclass('oe_login_buttons')]/a[hasclass('btn-link')]" position="replace">
+            <p class="ka-switch">Already have an account? <a t-attf-href="/web/login?{{ keep_query() }}" data-ka-swap="">Sign in</a></p>
+        </xpath>
+    </template>
+
+    <!-- Reset page: email field icon and a "Back to sign in" switch -->
+    <template id="reset_password" inherit_id="auth_signup.reset_password" name="Konnect Aura Reset Page" priority="99">
+        <xpath expr="//form[hasclass('oe_reset_password_form')]//input[@name='login']" position="attributes">
+            <attribute name="placeholder">Email</attribute>
+        </xpath>
+        <xpath expr="//form[hasclass('oe_reset_password_form')]//input[@name='login']" position="after">
+            <i class="fa fa-envelope-o ka-field-ico" aria-hidden="true"/>
+        </xpath>
+        <xpath expr="//form[hasclass('oe_reset_password_form')]//button[@type='submit']" position="replace">
+            <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
+        </xpath>
+        <xpath expr="//form[hasclass('oe_reset_password_form')]//a[@t-if='not token']" position="replace">
+            <a t-if="not token" t-attf-href="/web/login?{{ keep_query() }}" data-ka-swap="">Back to sign in</a>
+        </xpath>
+    </template>
+</odoo>

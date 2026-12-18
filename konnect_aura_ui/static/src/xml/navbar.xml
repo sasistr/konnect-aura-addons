@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- App launcher: each app shows its real icon above its name (styled as a full-screen grid). -->
+    <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension" owl="1">
+        <xpath expr="//MenuItem" position="replace">
+            <MenuItem
+                t-foreach="apps"
+                t-as="app"
+                t-key="app.id"
+                class="o_app ka_app"
+                t-att-class="{ focus: menuService.getCurrentApp() === app }"
+                href="getMenuItemHref(app)"
+                payload="app"
+            >
+                <span class="ka_app_icon">
+                    <img t-if="app.webIconData" alt=""
+                         t-att-src="(app.webIconData.startsWith('PHN') || app.webIconData.startsWith('PD94') ? 'data:image/svg+xml;base64,' : 'data:image/png;base64,') + app.webIconData"/>
+                    <i t-else="" class="fa fa-cube"/>
+                </span>
+                <span class="ka_app_name" t-esc="app.name"/>
+            </MenuItem>
+        </xpath>
+    </t>
+</templates>

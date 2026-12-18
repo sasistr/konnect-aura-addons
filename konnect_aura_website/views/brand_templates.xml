@@ -34,8 +34,8 @@
 
     <!-- Header: symbol + company name instead of the uploaded logo image -->
     <template id="ka_header_brand" inherit_id="website.option_header_brand_logo" name="Konnect Aura Header Brand">
-        <xpath expr="//a[@data-name='Navbar Logo']" position="replace">
-            <a data-name="Navbar Logo" href="/" t-attf-class="navbar-brand logo ka-navbar-brand #{_link_class}">
+        <xpath expr="//a[hasclass('navbar-brand')]" position="replace">
+            <a href="/" t-attf-class="navbar-brand logo ka-navbar-brand #{_link_class}">
                 <t t-call="konnect_aura_website.ka_logo"/>
             </a>
         </xpath>

@@ -15,7 +15,7 @@
                             <h2 class="ka-foot-title">Have a project <em>in mind?</em></h2>
                             <p>Tell us what you want to build. <t t-out="ka_co.name"/> replies with a clear scope and next steps.</p>
                             <div class="ka-foot-actions">
-                                <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="oi" data-icon="east"/></a>
+                                <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="fa fa-long-arrow-right"/></a>
                                 <a t-if="ka_co.email" t-attf-href="mailto:#{ka_co.email}" class="ka-foot-mail"><t t-out="ka_co.email"/></a>
                             </div>
                         </div>
@@ -25,7 +25,7 @@
                             <span class="ka-orbit ka-orbit-3"><i/></span>
                             <span class="ka-emblem-glow"/>
                             <span class="ka-emblem-tile">
-                                <t t-call="konnect_aura_website.ka_symbol" ka_symbol_class="'ka-emblem-symbol'"/>
+                                <t t-call="konnect_aura_website.ka_symbol"><t t-set="ka_symbol_class" t-value="'ka-emblem-symbol'"/></t>
                             </span>
                         </div>
                     </div>
@@ -40,12 +40,12 @@
                         </a>
                         <p>Connecting ideas, building technology. ERP, websites, mobile apps and custom software, designed, built and supported by one team.</p>
                         <div class="ka-foot-social">
-                            <a t-if="ka_co.social_linkedin" t-att-href="ka_co.social_linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="oi" data-icon="oi_linkedin"/></a>
-                            <a t-if="ka_co.social_instagram" t-att-href="ka_co.social_instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="oi" data-icon="oi_instagram"/></a>
-                            <a t-if="ka_co.social_facebook" t-att-href="ka_co.social_facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="oi" data-icon="oi_facebook"/></a>
-                            <a t-if="ka_co.social_twitter" t-att-href="ka_co.social_twitter" target="_blank" rel="noopener" aria-label="X"><i class="oi" data-icon="oi_x"/></a>
-                            <a t-if="ka_co.social_youtube" t-att-href="ka_co.social_youtube" target="_blank" rel="noopener" aria-label="YouTube"><i class="oi" data-icon="oi_youtube-play"/></a>
-                            <a t-if="ka_co.social_github" t-att-href="ka_co.social_github" target="_blank" rel="noopener" aria-label="GitHub"><i class="oi" data-icon="oi_github"/></a>
+                            <a t-if="ka_co.social_linkedin" t-att-href="ka_co.social_linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"/></a>
+                            <a t-if="ka_co.social_instagram" t-att-href="ka_co.social_instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"/></a>
+                            <a t-if="ka_co.social_facebook" t-att-href="ka_co.social_facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook"/></a>
+                            <a t-if="ka_co.social_twitter" t-att-href="ka_co.social_twitter" target="_blank" rel="noopener" aria-label="X"><i class="fa fa-twitter"/></a>
+                            <a t-if="ka_co.social_youtube" t-att-href="ka_co.social_youtube" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa fa-youtube-play"/></a>
+                            <a t-if="ka_co.social_github" t-att-href="ka_co.social_github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"/></a>
                         </div>
                     </div>
                     <nav class="ka-foot-col" aria-label="Services">
@@ -66,10 +66,10 @@
                     </nav>
                     <div class="ka-foot-col ka-foot-contact">
                         <h6>Contact</h6>
-                        <a t-if="ka_co.email" t-attf-href="mailto:#{ka_co.email}"><i class="oi" data-icon="mail"/><t t-out="ka_co.email"/></a>
-                        <a t-if="ka_co.phone" t-attf-href="tel:#{ka_co.phone}"><i class="oi" data-icon="phone"/><span class="o_force_ltr" t-out="ka_co.phone"/></a>
+                        <a t-if="ka_co.email" t-attf-href="mailto:#{ka_co.email}"><i class="fa fa-envelope-o"/><t t-out="ka_co.email"/></a>
+                        <a t-if="ka_co.phone" t-attf-href="tel:#{ka_co.phone}"><i class="fa fa-phone"/><span class="o_force_ltr" t-out="ka_co.phone"/></a>
                         <span t-if="ka_co.city or ka_co.country_id">
-                            <i class="oi" data-icon="location_on"/>
+                            <i class="fa fa-map-marker"/>
                             <t t-out="', '.join(filter(None, [ka_co.city, ka_co.country_id.name]))"/>
                         </span>
                     </div>
@@ -85,7 +85,7 @@
             <div class="o_footer_copyright ka-foot-bottom" data-name="Copyright">
                 <div class="container ka-foot-bottom-row">
                     <span>© <t t-out="datetime.date.today().year"/> <t t-out="website.company_id.name"/>. All rights reserved.</span>
-                    <a href="#top" class="ka-foot-top">Back to top <i class="oi" data-icon="north"/></a>
+                    <a href="#top" class="ka-foot-top">Back to top <i class="fa fa-long-arrow-up"/></a>
                 </div>
             </div>
         </xpath>

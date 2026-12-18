@@ -41,15 +41,15 @@
             <div class="container ka-phero-inner">
                 <div class="ka-phero-copy">
                     <nav class="ka-phero-crumb ka-reveal">
-                        <a href="/">Home</a><i class="oi" data-icon="east"/><span t-out="ka_crumb"/>
+                        <a href="/">Home</a><i class="fa fa-long-arrow-right"/><span t-out="ka_crumb"/>
                     </nav>
                     <h1 class="ka-phero-title ka-reveal">
                         <t t-out="ka_title"/> <span class="ka-grad" t-out="ka_accent"/>
                     </h1>
                     <p class="ka-phero-sub ka-reveal" t-out="ka_sub"/>
                     <div class="ka-phero-actions ka-reveal">
-                        <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="oi" data-icon="east"/></a>
-                        <a href="#ka-next" class="ka-btn ka-btn-ghost">Read more <i class="oi" data-icon="south"/></a>
+                        <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="fa fa-long-arrow-right"/></a>
+                        <a href="#ka-next" class="ka-btn ka-btn-ghost">Read more <i class="fa fa-long-arrow-down"/></a>
                     </div>
                     <dl t-if="ka_stats" class="ka-phero-stats ka-reveal">
                         <div t-foreach="ka_stats" t-as="stat">
@@ -63,7 +63,7 @@
                     <div class="ka-phero-stack">
                         <t t-foreach="(ka_shots or 'website,crm_sales,project').split(',')" t-as="shot">
                             <div t-attf-class="ka-phero-layer ka-phero-layer-#{shot_index}">
-                                <t t-call="konnect_aura_website.ka_shot" ka_img="shot.strip()"/>
+                                <t t-call="konnect_aura_website.ka_shot"><t t-set="ka_img" t-value="shot.strip()"/></t>
                             </div>
                         </t>
                         <!-- Phone built in CSS, in front of the screens -->
@@ -77,8 +77,8 @@
                         <t t-foreach="(ka_cubes or 'calculate,group,shopping_cart').split(',')" t-as="cube_icon">
                             <div t-attf-class="ka-cube-wrap ka-cube-wrap-#{cube_icon_index}">
                                 <div class="ka-cube">
-                                    <span class="ka-cube-face ka-cube-front"><i class="oi" t-att-data-icon="cube_icon"/></span>
-                                    <span class="ka-cube-face ka-cube-back"><i class="oi" t-att-data-icon="cube_icon"/></span>
+                                    <span class="ka-cube-face ka-cube-front"><i t-attf-class="fa #{website.ka_fa_icon(cube_icon)}"/></span>
+                                    <span class="ka-cube-face ka-cube-back"><i t-attf-class="fa #{website.ka_fa_icon(cube_icon)}"/></span>
                                     <span class="ka-cube-face ka-cube-right"/>
                                     <span class="ka-cube-face ka-cube-left"/>
                                     <span class="ka-cube-face ka-cube-top"/>
@@ -87,7 +87,7 @@
                             </div>
                         </t>
                         <div class="ka-phero-badge">
-                            <t t-call="konnect_aura_website.ka_symbol" ka_symbol_class="'ka-phero-badge-symbol'"/>
+                            <t t-call="konnect_aura_website.ka_symbol"><t t-set="ka_symbol_class" t-value="'ka-phero-badge-symbol'"/></t>
                             <span>Built and supported by <b t-out="website.company_id.name"/></span>
                         </div>
                     </div>
@@ -114,12 +114,12 @@
             <t t-foreach="ka_services" t-as="svc">
                 <article t-attf-class="ka-tile ka-tile-#{svc[0].replace(' ', ' ka-tile-')} ka-reveal" t-attf-style="--ka-delay: #{svc_index * 60}ms">
                     <div class="ka-tile-text">
-                        <span class="ka-tile-icon"><i class="oi" t-att-data-icon="svc[1]"/></span>
+                        <span class="ka-tile-icon"><i t-attf-class="fa #{website.ka_fa_icon(svc[1])}"/></span>
                         <h3 class="ka-h3" t-out="svc[2]"/>
                         <p t-out="svc[3]"/>
                     </div>
                     <div t-if="svc[4]" class="ka-tile-shot">
-                        <t t-call="konnect_aura_website.ka_shot" ka_img="svc[4]" ka_label="svc[2]"/>
+                        <t t-call="konnect_aura_website.ka_shot"><t t-set="ka_img" t-value="svc[4]"/><t t-set="ka_label" t-value="svc[2]"/></t>
                     </div>
                     <div t-elif="'dark' in svc[0]" class="ka-tile-art ka-tile-art-links" aria-hidden="true"><i/><i/><i/><i/><i/></div>
                     <div t-else="" class="ka-tile-art ka-tile-art-phone" aria-hidden="true"><span/></div>
@@ -145,7 +145,7 @@
                 <t t-foreach="ka_apps" t-as="app">
                     <button type="button" role="tab" t-attf-class="ka-ptab #{'is-active' if app_index == 0 else ''}"
                             t-att-data-ka-tab="str(app_index)" t-att-aria-selected="'true' if app_index == 0 else 'false'">
-                        <i class="oi" t-att-data-icon="app[0]"/>
+                        <i t-attf-class="fa #{website.ka_fa_icon(app[0])}"/>
                         <span class="ka-ptab-text">
                             <strong t-out="app[1]"/>
                             <small t-out="app[2]"/>
@@ -212,11 +212,11 @@
         <section class="ka-cta" data-ka-section="Contact">
             <t t-call="konnect_aura_website.ka_aura_canvas"/>
             <div class="container ka-cta-inner ka-reveal">
-                <t t-call="konnect_aura_website.ka_symbol" ka_symbol_class="'ka-cta-symbol'"/>
+                <t t-call="konnect_aura_website.ka_symbol"><t t-set="ka_symbol_class" t-value="'ka-cta-symbol'"/></t>
                 <h2 class="ka-h2">Tell us what you want to build.</h2>
                 <p class="ka-lead">Share your idea, your current system or the problem you are facing.
                     <t t-out="website.company_id.name"/> will reply with a clear scope and next steps, with no obligation.</p>
-                <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="oi" data-icon="east"/></a>
+                <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="fa fa-long-arrow-right"/></a>
             </div>
         </section>
     </template>

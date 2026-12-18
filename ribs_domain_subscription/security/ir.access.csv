@@ -1,9 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-access_subscription_domain_manager,subscription.domain.manager,subscription.domain,sales_team.group_sale_manager,crud,
-access_subscription_domain_user,subscription.domain.user,subscription.domain,sales_team.group_sale_salesman,crud,
-access_subscription_domain_base_user,subscription.domain.base.user,subscription.domain,base.group_user,r,
-access_subscription_domain_provider_manager,subscription.domain.provider.manager,subscription.domain.provider,sales_team.group_sale_manager,crud,
-access_subscription_domain_provider_user,subscription.domain.provider.user,subscription.domain.provider,sales_team.group_sale_salesman,cru,
-access_subscription_domain_provider_base_user,subscription.domain.provider.base.user,subscription.domain.provider,base.group_user,r,
-access_subscription_domain_import_user,subscription.domain.import.user,subscription.domain.import,sales_team.group_sale_salesman,crud,
-subscription_domain_comp_rule,Domain multi-company,subscription.domain,,crud,"[('company_id', 'in', company_ids)]"

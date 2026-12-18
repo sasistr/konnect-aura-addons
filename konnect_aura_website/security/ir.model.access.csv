@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ka_bot_answer_designer,ka.bot.answer designer,model_ka_bot_answer,website.group_website_designer,1,1,1,1
+access_ka_bot_question_designer,ka.bot.question designer,model_ka_bot_question,website.group_website_designer,1,1,1,1

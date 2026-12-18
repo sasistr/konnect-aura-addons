@@ -63,22 +63,22 @@
                                     custom enterprise software, turning ideas into technology that works.
                                 </p>
                                 <div class="ka-hero-actions ka-reveal">
-                                    <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="oi" data-icon="east"/></a>
+                                    <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="fa fa-long-arrow-right"/></a>
                                     <a href="/services" class="ka-btn ka-btn-ghost">Explore our services</a>
                                 </div>
                             </div>
                             <!-- Mobile only: the path every project follows -->
                             <div class="ka-hero-timeline" aria-label="Discover, Build, Grow">
                                 <div class="ka-tl-step"><span class="ka-tl-name">Discover</span><span class="ka-tl-sub">Idea &amp; scope</span></div>
-                                <i class="oi ka-tl-arrow" data-icon="east"/>
+                                <i class="fa fa-long-arrow-right ka-tl-arrow"/>
                                 <div class="ka-tl-step"><span class="ka-tl-name">Build</span><span class="ka-tl-sub">Design &amp; develop</span></div>
-                                <i class="oi ka-tl-arrow" data-icon="east"/>
+                                <i class="fa fa-long-arrow-right ka-tl-arrow"/>
                                 <div class="ka-tl-step"><span class="ka-tl-name">Grow</span><span class="ka-tl-sub">Launch &amp; support</span></div>
                             </div>
                             <div class="ka-hero-foot">
                                 <div class="container ka-hero-foot-row">
                                     <t t-call="konnect_aura_website.ka_logo"/>
-                                    <span class="ka-scroll-cue"><i class="oi" data-icon="south"/> Scroll more</span>
+                                    <span class="ka-scroll-cue"><i class="fa fa-long-arrow-down"/> Scroll more</span>
                                     <span class="ka-hero-tagline">Connecting ideas · Building technology</span>
                                 </div>
                             </div>
@@ -87,8 +87,7 @@
                         <!-- 02 JOURNEY -->
                         <section class="ka-section ka-section-tint" data-ka-section="Start here">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="Start where you are"
-                                   ka_title.f="Where are you in your software journey?"/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Start where you are</t><t t-set="ka_title">Where are you in your software journey?</t></t>
                                 <div class="ka-journey">
                                     <t t-foreach="[
                                         ('my_location', 'I have a problem to solve', 'Manual work, disconnected spreadsheets, errors in billing or payroll. We find the cause and the fix.', '/services', 'See what we build'),
@@ -98,10 +97,10 @@
                                     ]" t-as="jr">
                                         <a t-att-href="jr[3]" class="ka-journey-card ka-tilt ka-reveal" t-attf-style="--ka-delay: #{jr_index * 80}ms">
                                             <span class="ka-journey-num" t-out="'%02d' % (jr_index + 1)"/>
-                                            <i class="oi" t-att-data-icon="jr[0]"/>
+                                            <i t-attf-class="fa #{website.ka_fa_icon(jr[0])}"/>
                                             <h3 class="ka-h3" t-out="jr[1]"/>
                                             <p t-out="jr[2]"/>
-                                            <span class="ka-link"><t t-out="jr[4]"/> <i class="oi" data-icon="east"/></span>
+                                            <span class="ka-link"><t t-out="jr[4]"/> <i class="fa fa-long-arrow-right"/></span>
                                         </a>
                                     </t>
                                 </div>
@@ -111,20 +110,33 @@
                         <!-- 03 SERVICES -->
                         <section class="ka-section" data-ka-section="Services">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="Services"
-                                   ka_title.f="Everything your business needs to build, connect and automate."
-                                   ka_lead.f="Eight service lines, one team."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Services</t><t t-set="ka_title">Everything your business needs to build, connect and automate.</t><t t-set="ka_lead">Eight service lines, one team.</t></t>
                                 <t t-call="konnect_aura_website.ka_services_grid"/>
                             </div>
                         </section>
 
 
+                        <!-- APPS RING: the apps we implement on a 3D ring; it turns slowly and can be dragged -->
+                        <section class="ka-section ka-section-dark ka-ringsec" data-ka-section="Apps">
+                            <div class="container">
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Apps we implement</t><t t-set="ka_title">Every app your business runs on.</t><t t-set="ka_lead">Drag the ring to look around.</t></t>
+                            </div>
+                            <div class="ka-ring">
+                                <div class="ka-ring-track">
+                                    <t t-foreach="[('crm_sales', 'CRM and Sales'), ('accounting', 'Accounting'), ('inventory', 'Inventory'), ('manufacturing', 'Manufacturing'), ('point_of_sale', 'Point of Sale'), ('ecommerce', 'eCommerce'), ('website', 'Website'), ('project', 'Project'), ('helpdesk', 'Helpdesk'), ('employees', 'Employees'), ('payroll', 'Payroll'), ('purchase', 'Purchase')]" t-as="app">
+                                        <figure class="ka-ring-card" t-attf-style="--i: #{app_index}">
+                                            <img t-attf-src="/konnect_aura_website/static/src/img/odoo/#{app[0]}.webp" t-att-alt="app[1]" loading="lazy" draggable="false"/>
+                                            <figcaption t-out="app[1]"/>
+                                        </figure>
+                                    </t>
+                                </div>
+                            </div>
+                        </section>
+
                         <!-- 04 PLATFORM -->
                         <section id="ka-platform" class="ka-section ka-section-sky" data-ka-section="Platform">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="The platform"
-                                   ka_title.f="One Odoo platform for the whole business."
-                                   ka_lead.f="Sales, finance, people, operations and your website on a single system, configured for the way you work."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">The platform</t><t t-set="ka_title">One Odoo platform for the whole business.</t><t t-set="ka_lead">Sales, finance, people, operations and your website on a single system, configured for the way you work.</t></t>
                                 <t t-call="konnect_aura_website.ka_platform"/>
                             </div>
                         </section>
@@ -133,8 +145,7 @@
                         <section class="ka-section ka-section-dark ka-partner" data-ka-section="Partner">
                             <div class="container ka-split ka-split-center">
                                 <div>
-                                    <t t-call="konnect_aura_website.ka_section_head" ka_label.f="Who we are"
-                                       ka_title.f="A complete technology partner, not a collection of vendors."/>
+                                    <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Who we are</t><t t-set="ka_title">A complete technology partner, not a collection of vendors.</t></t>
                                     <div class="ka-reveal">
                                         <p class="ka-lead"><t t-out="website.company_id.name"/> is a software development and IT solutions
                                             company for startups, entrepreneurs and enterprises. One team plans, builds and supports
@@ -144,15 +155,15 @@
                                             <li>Odoo ERP and custom software</li>
                                             <li>Mobile apps and integrations</li>
                                         </ul>
-                                        <a href="/about-us" class="ka-link">About <t t-out="website.company_id.name"/> <i class="oi" data-icon="east"/></a>
+                                        <a href="/about-us" class="ka-link">About <t t-out="website.company_id.name"/> <i class="fa fa-long-arrow-right"/></a>
                                     </div>
                                 </div>
                                 <div class="ka-collage" aria-hidden="true">
-                                    <div class="ka-collage-item ka-collage-a" data-ka-depth="0.10"><t t-call="konnect_aura_website.ka_shot" ka_img.f="accounting" ka_label.f="Accounting"/></div>
-                                    <div class="ka-collage-item ka-collage-b" data-ka-depth="-0.12"><t t-call="konnect_aura_website.ka_shot" ka_img.f="timesheets" ka_label.f="Timesheets"/></div>
-                                    <div class="ka-collage-item ka-collage-c" data-ka-depth="0.22"><t t-call="konnect_aura_website.ka_shot" ka_img.f="employees" ka_label.f="Employees"/></div>
+                                    <div class="ka-collage-item ka-collage-a" data-ka-depth="0.10"><t t-call="konnect_aura_website.ka_shot"><t t-set="ka_img">accounting</t><t t-set="ka_label">Accounting</t></t></div>
+                                    <div class="ka-collage-item ka-collage-b" data-ka-depth="-0.12"><t t-call="konnect_aura_website.ka_shot"><t t-set="ka_img">timesheets</t><t t-set="ka_label">Timesheets</t></t></div>
+                                    <div class="ka-collage-item ka-collage-c" data-ka-depth="0.22"><t t-call="konnect_aura_website.ka_shot"><t t-set="ka_img">employees</t><t t-set="ka_label">Employees</t></t></div>
                                     <div class="ka-collage-item ka-collage-chip" data-ka-depth="0.32">
-                                        <span class="ka-chip"><i class="oi" data-icon="check_circle"/> Finance, HR and projects in one database</span>
+                                        <span class="ka-chip"><i class="fa fa-check-circle"/> Finance, HR and projects in one database</span>
                                     </div>
                                 </div>
                             </div>
@@ -162,14 +173,13 @@
                         <section class="ka-section ka-section-tint" data-ka-section="Why us">
                             <div class="container ka-why2">
                                 <div class="ka-why2-visual" aria-hidden="true">
-                                    <div class="ka-why2-main ka-reveal"><t t-call="konnect_aura_website.ka_shot" ka_img.f="helpdesk" ka_label.f="Helpdesk"/></div>
-                                    <div class="ka-why2-side ka-reveal" style="--ka-delay: 150ms"><t t-call="konnect_aura_website.ka_shot" ka_img.f="attendance" ka_label.f="Attendance"/></div>
-                                    <span class="ka-float-label ka-float-1"><i class="oi" data-icon="support"/> Support after launch</span>
-                                    <span class="ka-float-label ka-float-2"><i class="oi" data-icon="visibility"/> Reviewed in stages</span>
+                                    <div class="ka-why2-main ka-reveal"><t t-call="konnect_aura_website.ka_shot"><t t-set="ka_img">helpdesk</t><t t-set="ka_label">Helpdesk</t></t></div>
+                                    <div class="ka-why2-side ka-reveal" style="--ka-delay: 150ms"><t t-call="konnect_aura_website.ka_shot"><t t-set="ka_img">attendance</t><t t-set="ka_label">Attendance</t></t></div>
+                                    <span class="ka-float-label ka-float-1"><i class="fa fa-life-ring"/> Support after launch</span>
+                                    <span class="ka-float-label ka-float-2"><i class="fa fa-eye"/> Reviewed in stages</span>
                                 </div>
                                 <div>
-                                    <t t-call="konnect_aura_website.ka_section_head" ka_label.f="Why us"
-                                       ka_title.f="Why businesses choose {{ website.company_id.name }}"/>
+                                    <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Why us</t><t t-set="ka_title">Why businesses choose {{ website.company_id.name }}</t></t>
                                     <ul class="ka-why2-list">
                                         <t t-foreach="[
                                             ('account_tree', 'One partner for the whole stack', 'Web, mobile, ERP and integrations from one accountable team.'),
@@ -180,7 +190,7 @@
                                             ('support', 'Support after launch', 'We stay on to maintain and improve it.'),
                                         ]" t-as="why">
                                             <li class="ka-reveal" t-attf-style="--ka-delay: #{why_index * 60}ms">
-                                                <i class="oi" t-att-data-icon="why[0]"/>
+                                                <i t-attf-class="fa #{website.ka_fa_icon(why[0])}"/>
                                                 <div><strong t-out="why[1]"/><span t-out="why[2]"/></div>
                                             </li>
                                         </t>
@@ -192,8 +202,7 @@
                         <!-- BY ROLE: segmented switcher, one product view per role -->
                         <section class="ka-section" data-ka-section="By role">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_center="True" ka_label.f="By role"
-                                   ka_title.f="Built around the people who run your business."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_center" t-value="True"/><t t-set="ka_label">By role</t><t t-set="ka_title">Built around the people who run your business.</t></t>
                                 <div class="ka-roles2">
                                     <t t-set="ka_roles" t-value="[
                                         ('person', 'CEO / Owner', 'One clear view of the business, and growth without adding headcount.', ['Live KPIs across every department', 'Forecasts built on real data', 'One system instead of five'], 'analytics'),
@@ -207,7 +216,7 @@
                                         <t t-foreach="ka_roles" t-as="role">
                                             <button type="button" role="tab" t-attf-class="ka-seg-btn #{'is-active' if role_index == 0 else ''}"
                                                     t-att-data-ka-role="str(role_index)" t-att-aria-selected="'true' if role_index == 0 else 'false'">
-                                                <i class="oi" t-att-data-icon="role[0]"/> <t t-out="role[1]"/>
+                                                <i t-attf-class="fa #{website.ka_fa_icon(role[0])}"/> <t t-out="role[1]"/>
                                             </button>
                                         </t>
                                     </div>
@@ -215,7 +224,7 @@
                                         <t t-foreach="ka_roles" t-as="role">
                                             <div t-attf-class="ka-role-panel #{'is-active' if role_index == 0 else ''}" t-att-data-ka-panel="str(role_index)" role="tabpanel">
                                                 <div class="ka-role-copy">
-                                                    <span class="ka-role-icon"><i class="oi" t-att-data-icon="role[0]"/></span>
+                                                    <span class="ka-role-icon"><i t-attf-class="fa #{website.ka_fa_icon(role[0])}"/></span>
                                                     <h3 class="ka-role-title" t-out="role[1]"/>
                                                     <p class="ka-lead" t-out="role[2]"/>
                                                     <ul class="ka-checks">
@@ -223,7 +232,7 @@
                                                     </ul>
                                                 </div>
                                                 <div class="ka-role-shot">
-                                                    <t t-call="konnect_aura_website.ka_shot" ka_img="role[4]" ka_label="role[1]"/>
+                                                    <t t-call="konnect_aura_website.ka_shot"><t t-set="ka_img" t-value="role[4]"/><t t-set="ka_label" t-value="role[1]"/></t>
                                                 </div>
                                             </div>
                                         </t>
@@ -235,8 +244,7 @@
                         <!-- INDUSTRIES: large type list, a product preview follows the cursor -->
                         <section class="ka-section ka-section-dark ka-industries2" data-ka-section="Industries">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="Industries"
-                                   ka_title.f="Software for the way your industry works."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Industries</t><t t-set="ka_title">Software for the way your industry works.</t></t>
                                 <ul class="ka-ind-list">
                                     <t t-foreach="[
                                         ('Retail &amp; eCommerce', 'Stores, stock and online sales in one flow.', 'ecommerce'),
@@ -252,7 +260,7 @@
                                             <span class="ka-ind-name" t-out="ind[0]"/>
                                             <span class="ka-ind-desc" t-out="ind[1]"/>
                                             <img class="ka-ind-thumb" t-attf-src="/konnect_aura_website/static/src/img/odoo/#{ind[2]}.webp" alt="" loading="lazy"/>
-                                            <i class="oi ka-ind-arrow" data-icon="north_east"/>
+                                            <i class="fa fa-external-link ka-ind-arrow"/>
                                         </li>
                                     </t>
                                 </ul>
@@ -261,10 +269,10 @@
                         </section>
 
                         <!-- 06 PROJECTS -->
-                        <section class="ka-section" data-ka-section="Projects">
+                        <section class="ka-section ka-trail-sec" data-ka-section="Projects">
+                            <div class="ka-trail" aria-hidden="true" data-ka-trail="crm_sales,website,inventory,accounting,ecommerce,project,manufacturing,point_of_sale,helpdesk,analytics"/>
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="Featured work"
-                                   ka_title.f="Selected projects."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Featured work</t><t t-set="ka_title">Selected projects.</t></t>
                                 <div class="ka-projects">
                                     <t t-foreach="[
                                         ('eCommerce', 'Multi-Vendor Marketplace Platform', ['PHP', 'MySQL', 'JavaScript', 'REST API'], 'website'),
@@ -285,11 +293,31 @@
                             </div>
                         </section>
 
+                        <!-- TUNNEL: a corridor of live Odoo screens flying towards the visitor -->
+                        <section class="ka-tunnel" data-ka-section="Inside">
+                            <t t-set="ka_shots" t-value="['crm_sales', 'accounting', 'inventory', 'website', 'manufacturing', 'project', 'helpdesk', 'analytics', 'point_of_sale', 'employees', 'ecommerce', 'purchase', 'payroll', 'fleet', 'events', 'timesheets', 'expenses', 'attendance', 'email_marketing']"/>
+                            <div class="ka-tunnel-view" aria-hidden="true">
+                                <div class="ka-tunnel-world">
+                                    <t t-foreach="range(7)" t-as="ring">
+                                        <div class="ka-tunnel-ring" t-attf-style="--k: #{ring}">
+                                            <t t-foreach="range(8)" t-as="side">
+                                                <span class="ka-tunnel-panel" t-attf-style="--s: #{side}"><img t-attf-src="/konnect_aura_website/static/src/img/odoo/#{ka_shots[(ring * 8 + side * 3) % 19]}.webp" alt="" loading="lazy" draggable="false"/></span>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="container ka-tunnel-copy ka-reveal">
+                                <span class="ka-pill ka-pill-light"><i/>Inside the platform</span>
+                                <h2 class="ka-h2">Step inside your <em>new system.</em></h2>
+                                <p class="ka-lead">Sales, stock, finance, people and your website, connected in one place.</p>
+                            </div>
+                        </section>
+
                         <!-- 07 PROCESS -->
                         <section id="ka-process" class="ka-section ka-section-sky" data-ka-section="Process">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="How we work"
-                                   ka_title.f="Six steps from idea to support."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">How we work</t><t t-set="ka_title">Six steps from idea to support.</t></t>
                                 <t t-call="konnect_aura_website.ka_process"/>
                             </div>
                         </section>
@@ -301,12 +329,18 @@
                             </div></div>
                         </section>
 
+                        <!-- TEXT PRESSURE: the letters grow heavier and turn orange near the pointer -->
+                        <section class="ka-pressure-sec" data-ka-section="Ideas">
+                            <div class="container">
+                                <p class="ka-pressure" aria-label="Connecting ideas. Building technology."><span class="ka-pl">Connecting ideas</span><span class="ka-pl">Building technology</span></p>
+                            </div>
+                        </section>
+
                         <!-- 09 FAQ -->
                         <section class="ka-section" data-ka-section="FAQ">
                             <div class="container ka-split">
                                 <div>
-                                    <t t-call="konnect_aura_website.ka_section_head" ka_label.f="FAQ"
-                                       ka_title.f="Questions we hear often."/>
+                                    <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">FAQ</t><t t-set="ka_title">Questions we hear often.</t></t>
                                 </div>
                                 <div class="ka-faq">
                                     <details class="ka-reveal"><summary>What does <t t-out="website.company_id.name"/> do?</summary>
@@ -321,6 +355,20 @@
                                         <p>Yes. We offer maintenance and improvement plans.</p></details>
                                     <details class="ka-reveal"><summary>How do I get a quote?</summary>
                                         <p>Use the <a href="/contactus">contact form</a> and tell us about your project.</p></details>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- LAVA: closing call to action over glossy orange and blue blobs that melt into each other -->
+                        <section class="ka-lava" data-ka-section="Start">
+                            <canvas class="ka-lava-canvas" aria-hidden="true"/>
+                            <div class="container ka-lava-inner ka-reveal">
+                                <span class="ka-pill ka-pill-light"><i/>Start a project</span>
+                                <h2 class="ka-h2">Let's build something <em>brilliant.</em></h2>
+                                <p class="ka-lead">Tell us about your idea and we will reply with a clear scope and next steps.</p>
+                                <div class="ka-lava-actions">
+                                    <a href="/contactus" class="ka-btn ka-btn-primary">Start a project <i class="fa fa-long-arrow-right"/></a>
+                                    <a href="/services" class="ka-btn ka-btn-ghost">Our services</a>
                                 </div>
                             </div>
                         </section>
@@ -344,30 +392,22 @@
             <t t-name="konnect_aura_website.page_services">
                 <t t-call="website.layout">
                     <div id="wrap" class="ka-page">
-                        <t t-call="konnect_aura_website.ka_page_hero" ka_crumb.f="Services"
-                           ka_title.f="Software that runs"
-                           ka_accent.f="your whole business."
-                           ka_sub.f="From a first website to a full ERP, we design, build and support the software your business depends on."
-                           ka_shots.f="website,crm_sales,project"
-                           ka_stats="[('8', 'Service lines'), ('6', 'Delivery steps'), ('1', 'Team, end to end')]"/>
+                        <t t-call="konnect_aura_website.ka_page_hero"><t t-set="ka_crumb">Services</t><t t-set="ka_title">Software that runs</t><t t-set="ka_accent">your whole business.</t><t t-set="ka_sub">From a first website to a full ERP, we design, build and support the software your business depends on.</t><t t-set="ka_shots">website,crm_sales,project</t><t t-set="ka_stats" t-value="[('8', 'Service lines'), ('6', 'Delivery steps'), ('1', 'Team, end to end')]"/></t>
                         <section class="ka-section" data-ka-section="Services">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="What we do"
-                                   ka_title.f="Eight service lines, one team."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">What we do</t><t t-set="ka_title">Eight service lines, one team.</t></t>
                                 <t t-call="konnect_aura_website.ka_services_grid"/>
                             </div>
                         </section>
                         <section class="ka-section ka-section-sky" data-ka-section="Platform">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="The platform"
-                                   ka_title.f="One Odoo platform for the whole business."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">The platform</t><t t-set="ka_title">One Odoo platform for the whole business.</t></t>
                                 <t t-call="konnect_aura_website.ka_platform"/>
                             </div>
                         </section>
                         <section class="ka-section ka-section-dark" data-ka-section="Process">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="How we work"
-                                   ka_title.f="Six steps from idea to support."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">How we work</t><t t-set="ka_title">Six steps from idea to support.</t></t>
                                 <t t-call="konnect_aura_website.ka_process"/>
                             </div>
                         </section>
@@ -390,20 +430,12 @@
             <t t-name="konnect_aura_website.page_about">
                 <t t-call="website.layout">
                     <div id="wrap" class="ka-page">
-                        <t t-call="konnect_aura_website.ka_page_hero" ka_crumb.f="About us"
-                           ka_title.f="A technology partner for businesses"
-                           ka_accent.f="that want to grow."
-                           ka_sub.f="{{ website.company_id.name }} is a full-service software and IT solutions company that stays involved long after launch."
-                           ka_shots.f="employees,accounting,timesheets"
-                           ka_phone.f="attendance"
-                           ka_cubes.f="badge,account_tree,verified"
-                           ka_stats="[('Web', 'Sites and web apps'), ('ERP', 'Odoo and custom'), ('Apps', 'Android and iOS')]"/>
+                        <t t-call="konnect_aura_website.ka_page_hero"><t t-set="ka_crumb">About us</t><t t-set="ka_title">A technology partner for businesses</t><t t-set="ka_accent">that want to grow.</t><t t-set="ka_sub">{{ website.company_id.name }} is a full-service software and IT solutions company that stays involved long after launch.</t><t t-set="ka_shots">employees,accounting,timesheets</t><t t-set="ka_phone">attendance</t><t t-set="ka_cubes">badge,account_tree,verified</t><t t-set="ka_stats" t-value="[('Web', 'Sites and web apps'), ('ERP', 'Odoo and custom'), ('Apps', 'Android and iOS')]"/></t>
 
                         <section class="ka-section" data-ka-section="Story">
                             <div class="container ka-split">
                                 <div>
-                                    <t t-call="konnect_aura_website.ka_section_head" ka_label.f="Our story"
-                                       ka_title.f="One partner instead of many vendors."/>
+                                    <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Our story</t><t t-set="ka_title">One partner instead of many vendors.</t></t>
                                 </div>
                                 <div class="ka-reveal">
                                     <p class="ka-lead">Businesses of every size were juggling separate vendors for their website,
@@ -431,8 +463,7 @@
 
                         <section class="ka-section" data-ka-section="Values">
                             <div class="container">
-                                <t t-call="konnect_aura_website.ka_section_head" ka_label.f="Values"
-                                   ka_title.f="What we stand for."/>
+                                <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Values</t><t t-set="ka_title">What we stand for.</t></t>
                                 <div class="ka-why ka-values">
                                     <t t-foreach="[
                                         ('lightbulb', 'Clarity', 'Plain language, clear scope and no surprises.'),
@@ -442,7 +473,7 @@
                                         ('handshake', 'Partnership', 'We stay on after launch and grow with you.'),
                                     ]" t-as="val">
                                         <div class="ka-why-item ka-reveal" t-attf-style="--ka-delay: #{val_index * 60}ms">
-                                            <i class="oi" t-att-data-icon="val[0]"/>
+                                            <i t-attf-class="fa #{website.ka_fa_icon(val[0])}"/>
                                             <h3 class="ka-h3" t-out="val[1]"/>
                                             <p t-out="val[2]"/>
                                         </div>
@@ -454,9 +485,7 @@
                         <section class="ka-section ka-section-tint" data-ka-section="Approach">
                             <div class="container ka-split">
                                 <div>
-                                    <t t-call="konnect_aura_website.ka_section_head" ka_label.f="How we work"
-                                       ka_title.f="Start from the problem, build in stages."
-                                       ka_lead.f="We agree the scope first, build in stages, test before every release and choose mainstream technology that is easy to host."/>
+                                    <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">How we work</t><t t-set="ka_title">Start from the problem, build in stages.</t><t t-set="ka_lead">We agree the scope first, build in stages, test before every release and choose mainstream technology that is easy to host.</t></t>
                                 </div>
                                 <ul class="ka-checks ka-checks-lg ka-reveal">
                                     <li>One team for the whole stack</li>

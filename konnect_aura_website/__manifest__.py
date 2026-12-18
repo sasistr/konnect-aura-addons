@@ -9,11 +9,11 @@
     """,
     'author': 'Konnect Aura',
     'category': 'Website/Theme',
-    'version': '20.0.1.1.0',
+    'version': '15.0.1.0.0',
     'license': 'LGPL-3',
     'depends': ['website'],
     'data': [
-        'security/ir.access.csv',
+        'security/ir.model.access.csv',
         'data/ka_bot_data.xml',
         'views/ka_bot_views.xml',
         'views/brand_templates.xml',

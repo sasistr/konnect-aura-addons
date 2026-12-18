@@ -1,4 +1,3 @@
-/** @odoo-module ignore **/
 /* Konnect Aura website: 3D sky scene (glossy particle waves + KA symbol with its aura ring),
  * blur-in headline, reveal on scroll, card tilt, section rail.
  * Plain script with no dependencies; it only runs on pages that contain .ka-page. */
@@ -547,6 +546,615 @@
         update();
     }
 
+    // ------------------------------------------------------------------ fluid ink (home hero)
+    // A small stable-fluids simulation on the GPU: the mouse stirs blue and orange ink into the
+    // sky, and slow ambient strokes keep it moving when nobody touches it. The ink is drawn with a
+    // light from the top left so the swirls read as soft 3D folds. Without WebGL the hero is unchanged.
+    function initFluid(hero) {
+        const host = hero.querySelector(".ka-aura");
+        if (!host || reduceMotion) return;
+        const canvas = document.createElement("canvas");
+        canvas.className = "ka-fluid";
+        host.insertBefore(canvas, host.firstChild);
+        const opts = { alpha: true, depth: false, stencil: false, antialias: false, premultipliedAlpha: true };
+        let gl = canvas.getContext("webgl2", opts);
+        const gl2 = !!gl;
+        if (!gl) gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
+        const bail = () => { canvas.remove(); };
+        if (!gl) return bail();
+        let halfFloat, internal;
+        if (gl2) {
+            gl.getExtension("EXT_color_buffer_float");
+            halfFloat = gl.HALF_FLOAT;
+            internal = gl.RGBA16F;
+        } else {
+            const ext = gl.getExtension("OES_texture_half_float");
+            if (!ext || !gl.getExtension("OES_texture_half_float_linear")) return bail();
+            halfFloat = ext.HALF_FLOAT_OES;
+            internal = gl.RGBA;
+        }
+
+        const small = window.innerWidth < 768;
+        const CFG = {
+            sim: small ? 96 : 128,
+            dye: small ? 384 : 640,
+            pressureIters: 20,
+            curl: 6,
+            velDissipation: 0.5,
+            dyeDissipation: 0.6,
+            radius: 0.009,
+            force: 4200,
+        };
+        // Ink palette, as weights of the three dye channels: r = blue ink, g = orange, b = white light
+        const PALETTE = [[1, 0, 0.06], [0.8, 0, 0.3], [1, 0, 0.08], [0.6, 0.4, 0.04]];
+
+        const VS = `precision highp float;
+attribute vec2 aPos; uniform vec2 texel; varying vec2 vUv, vL, vR, vT, vB;
+void main () { vUv = aPos * .5 + .5; vL = vUv - vec2(texel.x, 0.); vR = vUv + vec2(texel.x, 0.);
+vT = vUv + vec2(0., texel.y); vB = vUv - vec2(0., texel.y); gl_Position = vec4(aPos, 0., 1.); }`;
+        const H = "precision highp float; precision highp sampler2D; varying vec2 vUv, vL, vR, vT, vB;\n";
+        const FS = {
+            splat: H + `uniform sampler2D uTarget; uniform float aspect, radius; uniform vec3 color; uniform vec2 point;
+void main () { vec2 p = vUv - point; p.x *= aspect; vec3 s = exp(-dot(p, p) / radius) * color;
+gl_FragColor = vec4(texture2D(uTarget, vUv).xyz + s, 1.); }`,
+            advect: H + `uniform sampler2D uVelocity, uSource; uniform vec2 texel; uniform float dt, dissipation;
+void main () { vec2 c = vUv - dt * texture2D(uVelocity, vUv).xy * texel;
+gl_FragColor = texture2D(uSource, c) / (1. + dissipation * dt); }`,
+            divergence: H + `uniform sampler2D uVelocity;
+void main () { float L = texture2D(uVelocity, vL).x, R = texture2D(uVelocity, vR).x;
+float T = texture2D(uVelocity, vT).y, B = texture2D(uVelocity, vB).y; vec2 C = texture2D(uVelocity, vUv).xy;
+if (vL.x < 0.) L = -C.x; if (vR.x > 1.) R = -C.x; if (vT.y > 1.) T = -C.y; if (vB.y < 0.) B = -C.y;
+gl_FragColor = vec4(.5 * (R - L + T - B), 0., 0., 1.); }`,
+            curl: H + `uniform sampler2D uVelocity;
+void main () { float L = texture2D(uVelocity, vL).y, R = texture2D(uVelocity, vR).y;
+float T = texture2D(uVelocity, vT).x, B = texture2D(uVelocity, vB).x;
+gl_FragColor = vec4(.5 * (R - L - T + B), 0., 0., 1.); }`,
+            vorticity: H + `uniform sampler2D uVelocity, uCurl; uniform float curl, dt;
+void main () { float L = texture2D(uCurl, vL).x, R = texture2D(uCurl, vR).x, T = texture2D(uCurl, vT).x;
+float B = texture2D(uCurl, vB).x, C = texture2D(uCurl, vUv).x;
+vec2 f = .5 * vec2(abs(T) - abs(B), abs(R) - abs(L)); f /= length(f) + .0001; f *= curl * C; f.y *= -1.;
+vec2 v = texture2D(uVelocity, vUv).xy + f * dt; gl_FragColor = vec4(clamp(v, -1000., 1000.), 0., 1.); }`,
+            pressure: H + `uniform sampler2D uPressure, uDivergence;
+void main () { float L = texture2D(uPressure, vL).x, R = texture2D(uPressure, vR).x;
+float T = texture2D(uPressure, vT).x, B = texture2D(uPressure, vB).x;
+gl_FragColor = vec4((L + R + B + T - texture2D(uDivergence, vUv).x) * .25, 0., 0., 1.); }`,
+            gradient: H + `uniform sampler2D uPressure, uVelocity;
+void main () { float L = texture2D(uPressure, vL).x, R = texture2D(uPressure, vR).x;
+float T = texture2D(uPressure, vT).x, B = texture2D(uPressure, vB).x;
+gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B), 0., 1.); }`,
+            clear: H + `uniform sampler2D uTexture; uniform float value;
+void main () { gl_FragColor = value * texture2D(uTexture, vUv); }`,
+            display: H + `uniform sampler2D uTexture;
+const vec3 INK_THIN = vec3(.2, .38, .86), INK_THICK = vec3(.6, .78, 1.);
+const vec3 ORANGE = vec3(1., .58, .2), LIGHT = vec3(.92, .96, 1.);
+float dens (vec2 uv) { vec3 d = texture2D(uTexture, uv).rgb; return d.r + d.g + d.b; }
+void main () {
+  vec3 d = max(texture2D(uTexture, vUv).rgb, 0.); float s = d.r + d.g + d.b;
+  vec3 ink = mix(INK_THIN, INK_THICK, smoothstep(.1, 1.3, d.r));
+  vec3 col = (ink * d.r + ORANGE * d.g + LIGHT * d.b) / (s + .0001);
+  vec3 n = normalize(vec3(dens(vR) - dens(vL), dens(vT) - dens(vB), .045));
+  float lit = dot(n, normalize(vec3(-.45, .55, .7)));
+  col *= clamp(.78 + .3 * lit, .6, 1.08);
+  col += pow(max(lit, 0.), 14.) * .35;
+  float a = .74 * (1. - exp(-s * 2.));
+  col += ORANGE * d.g / (s + .0001) * .2 * a;
+  gl_FragColor = vec4(col * a, a); }`,
+        };
+
+        function shader(type, src) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+        }
+        const vs = shader(gl.VERTEX_SHADER, VS);
+        const progs = {};
+        for (const name in FS) {
+            const fs = shader(gl.FRAGMENT_SHADER, FS[name]);
+            if (!vs || !fs) return bail();
+            const p = gl.createProgram();
+            gl.attachShader(p, vs);
+            gl.attachShader(p, fs);
+            gl.bindAttribLocation(p, 0, "aPos");
+            gl.linkProgram(p);
+            if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return bail();
+            const u = {};
+            const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+            for (let i = 0; i < n; i++) {
+                const info = gl.getActiveUniform(p, i);
+                u[info.name] = gl.getUniformLocation(p, info.name);
+            }
+            progs[name] = { p, u };
+        }
+        let current = null;
+        const use = (name) => { current = progs[name]; gl.useProgram(current.p); return current.u; };
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, 1, 1, -1]), gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(0);
+
+        function target(w, h) {
+            const tex = gl.createTexture();
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, gl.RGBA, halfFloat, null);
+            const fbo = gl.createFramebuffer();
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+            gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+            gl.viewport(0, 0, w, h);
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            return {
+                fbo, w, h, texel: [1 / w, 1 / h],
+                ok: gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE,
+                attach(unit) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); return unit; },
+            };
+        }
+        function pair(w, h) {
+            let a = target(w, h), b = target(w, h);
+            return { get read() { return a; }, get write() { return b; }, swap() { const t = a; a = b; b = t; }, ok: a.ok && b.ok };
+        }
+        function blit(t) {
+            if (t) { gl.bindFramebuffer(gl.FRAMEBUFFER, t.fbo); gl.viewport(0, 0, t.w, t.h); }
+            else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); }
+            gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+        }
+        function grid(res) {
+            const aspect = canvas.width / canvas.height || 1;
+            const lo = Math.round(res), hi = Math.round(res * (aspect < 1 ? 1 / aspect : aspect));
+            return aspect > 1 ? [hi, lo] : [lo, hi];
+        }
+
+        let velocity, dye, pressure, divergence, curlT;
+        function buildTargets() {
+            const [sw, sh] = grid(CFG.sim), [dw, dh] = grid(CFG.dye);
+            velocity = pair(sw, sh);
+            dye = pair(dw, dh);
+            pressure = pair(sw, sh);
+            divergence = target(sw, sh);
+            curlT = target(sw, sh);
+            return velocity.ok && dye.ok && pressure.ok && divergence.ok && curlT.ok;
+        }
+        function size() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+            if (w === canvas.width && h === canvas.height) return false;
+            canvas.width = w;
+            canvas.height = h;
+            return true;
+        }
+        size();
+        if (!buildTargets()) return bail();
+
+        function splat(x, y, dx, dy, color) {
+            const aspect = canvas.width / canvas.height;
+            let u = use("splat");
+            gl.uniform2f(u.texel, ...velocity.read.texel);
+            gl.uniform1i(u.uTarget, velocity.read.attach(0));
+            gl.uniform1f(u.aspect, aspect);
+            gl.uniform2f(u.point, x, y);
+            gl.uniform3f(u.color, dx, dy, 0);
+            gl.uniform1f(u.radius, CFG.radius * (aspect > 1 ? aspect : 1));
+            blit(velocity.write);
+            velocity.swap();
+            gl.uniform1i(u.uTarget, dye.read.attach(0));
+            gl.uniform3f(u.color, ...color);
+            blit(dye.write);
+            dye.swap();
+        }
+
+        function step(dt) {
+            const st = velocity.read.texel;
+            let u = use("curl");
+            gl.uniform2f(u.texel, ...st);
+            gl.uniform1i(u.uVelocity, velocity.read.attach(0));
+            blit(curlT);
+            u = use("vorticity");
+            gl.uniform2f(u.texel, ...st);
+            gl.uniform1i(u.uVelocity, velocity.read.attach(0));
+            gl.uniform1i(u.uCurl, curlT.attach(1));
+            gl.uniform1f(u.curl, CFG.curl);
+            gl.uniform1f(u.dt, dt);
+            blit(velocity.write);
+            velocity.swap();
+            u = use("divergence");
+            gl.uniform2f(u.texel, ...st);
+            gl.uniform1i(u.uVelocity, velocity.read.attach(0));
+            blit(divergence);
+            u = use("clear");
+            gl.uniform1i(u.uTexture, pressure.read.attach(0));
+            gl.uniform1f(u.value, 0.8);
+            blit(pressure.write);
+            pressure.swap();
+            u = use("pressure");
+            gl.uniform2f(u.texel, ...st);
+            gl.uniform1i(u.uDivergence, divergence.attach(0));
+            for (let i = 0; i < CFG.pressureIters; i++) {
+                gl.uniform1i(u.uPressure, pressure.read.attach(1));
+                blit(pressure.write);
+                pressure.swap();
+            }
+            u = use("gradient");
+            gl.uniform2f(u.texel, ...st);
+            gl.uniform1i(u.uPressure, pressure.read.attach(0));
+            gl.uniform1i(u.uVelocity, velocity.read.attach(1));
+            blit(velocity.write);
+            velocity.swap();
+            u = use("advect");
+            gl.uniform2f(u.texel, ...st);
+            gl.uniform1i(u.uVelocity, velocity.read.attach(0));
+            gl.uniform1i(u.uSource, velocity.read.attach(0));
+            gl.uniform1f(u.dt, dt);
+            gl.uniform1f(u.dissipation, CFG.velDissipation);
+            blit(velocity.write);
+            velocity.swap();
+            gl.uniform1i(u.uVelocity, velocity.read.attach(0));
+            gl.uniform1i(u.uSource, dye.read.attach(1));
+            gl.uniform1f(u.dissipation, CFG.dyeDissipation);
+            blit(dye.write);
+            dye.swap();
+        }
+
+        function render() {
+            const u = use("display");
+            gl.uniform2f(u.texel, ...dye.read.texel);
+            gl.uniform1i(u.uTexture, dye.read.attach(0));
+            blit(null);
+        }
+
+        // ---- input: the mouse stirs the ink; colour changes slowly from stroke to stroke
+        const pointer = { x: 0.5, y: 0.5, dx: 0, dy: 0, moved: false, seen: false, last: 0 };
+        let swatch = 0, swatchAt = 0;
+        const swatchColor = (k) => PALETTE[swatch].map((c) => c * k);
+        hero.addEventListener("pointermove", (ev) => {
+            const r = canvas.getBoundingClientRect();
+            const x = (ev.clientX - r.left) / r.width, y = 1 - (ev.clientY - r.top) / r.height;
+            if (pointer.seen) {
+                const aspect = r.width / r.height;
+                pointer.dx += (x - pointer.x) * (aspect < 1 ? aspect : 1);
+                pointer.dy += (y - pointer.y) / (aspect > 1 ? aspect : 1);
+                pointer.moved = true;
+            }
+            pointer.x = x;
+            pointer.y = y;
+            pointer.seen = true;
+            pointer.last = performance.now();
+        }, { passive: true });
+        hero.addEventListener("pointerleave", () => { pointer.seen = false; });
+
+        const rand = (a, b) => a + Math.random() * (b - a);
+        function ambient(k) {
+            const ang = rand(0, Math.PI * 2), sp = rand(250, 600);
+            splat(rand(0.08, 0.92), rand(0.12, 0.9), Math.cos(ang) * sp, Math.sin(ang) * sp,
+                PALETTE[Math.floor(rand(0, PALETTE.length))].map((c) => c * k));
+        }
+        for (let i = 0; i < 4; i++) ambient(rand(0.35, 0.55));
+
+        let running = false, raf = 0, last = performance.now(), nextAmbient = last + 1200, resizeTimer = 0;
+        function frame(now) {
+            raf = 0;
+            if (!running) return;
+            const dt = Math.min((now - last) / 1000, 1 / 40);
+            last = now;
+            if (pointer.moved) {
+                if (now - swatchAt > 1800) { swatch = (swatch + 1) % PALETTE.length; swatchAt = now; }
+                splat(pointer.x, pointer.y, pointer.dx * CFG.force, pointer.dy * CFG.force, swatchColor(0.13));
+                pointer.dx = pointer.dy = 0;
+                pointer.moved = false;
+            }
+            if (now > nextAmbient && now - pointer.last > 2500) {
+                ambient(rand(0.3, 0.5));
+                nextAmbient = now + rand(1600, 2800);
+            }
+            step(dt);
+            render();
+            raf = requestAnimationFrame(frame);
+        }
+        function setRunning(on) {
+            running = on && !document.hidden;
+            if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+        }
+        let visible = true;
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; setRunning(visible); }).observe(hero);
+        }
+        document.addEventListener("visibilitychange", () => setRunning(visible));
+        window.addEventListener("resize", () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (size() && buildTargets()) for (let i = 0; i < 4; i++) ambient(rand(0.5, 0.8));
+            }, 200);
+        });
+        canvas.classList.add("is-on");
+        setRunning(true);
+    }
+
+    // ------------------------------------------------------------------ motion sections
+    // Each runs only while its section is on screen.
+    function onVisible(el, cb) {
+        if (!("IntersectionObserver" in window)) { cb(true); return; }
+        new IntersectionObserver((entries) => cb(entries[0].isIntersecting), { rootMargin: "120px" }).observe(el);
+    }
+    function loop(el, tick) {
+        let on = false, raf = 0, last = 0;
+        const frame = (now) => {
+            raf = 0;
+            if (!on) return;
+            const dt = Math.min((now - last) / 1000, 0.05);
+            last = now;
+            tick(dt, now / 1000);
+            raf = requestAnimationFrame(frame);
+        };
+        const set = (v) => {
+            on = v && !document.hidden;
+            if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+        };
+        let visible = false;
+        onVisible(el, (v) => { visible = v; set(v); });
+        document.addEventListener("visibilitychange", () => set(visible));
+    }
+
+    // Apps ring: turns slowly on its own, the visitor can drag it and it keeps some momentum.
+    function initRing(ring) {
+        const track = ring.querySelector(".ka-ring-track");
+        if (!track) return;
+        const AUTO = reduceMotion ? 0 : -6; // degrees per second
+        let rot = 0, vel = AUTO, drag = null;
+        const apply = () => track.style.setProperty("--ka-rot", rot.toFixed(2) + "deg");
+        ring.addEventListener("pointerdown", (ev) => {
+            drag = { x: ev.clientX, t: performance.now(), id: ev.pointerId };
+            ring.setPointerCapture(ev.pointerId);
+            ring.classList.add("is-dragging");
+        });
+        ring.addEventListener("pointermove", (ev) => {
+            if (!drag || ev.pointerId !== drag.id) return;
+            const now = performance.now();
+            const d = (ev.clientX - drag.x) * 0.22;
+            rot += d;
+            vel = d / Math.max((now - drag.t) / 1000, 0.008);
+            drag.x = ev.clientX;
+            drag.t = now;
+            apply();
+        });
+        const end = () => { drag = null; ring.classList.remove("is-dragging"); };
+        ring.addEventListener("pointerup", end);
+        ring.addEventListener("pointercancel", end);
+        apply();
+        loop(ring, (dt) => {
+            if (drag) return;
+            vel += (AUTO - vel) * Math.min(1, dt * 1.6);
+            rot += vel * dt;
+            apply();
+        });
+    }
+
+    // Screen tunnel: rings of screens fly towards the visitor; a ring that passes is sent to the back.
+    function initTunnel(sec) {
+        const view = sec.querySelector(".ka-tunnel-view");
+        const rings = [...sec.querySelectorAll(".ka-tunnel-ring")];
+        if (!view || !rings.length) return;
+        const GAP = 360, N = rings.length, SPAN = N * GAP, LO = -(N - 0.8) * GAP;
+        let offset = 0;
+        const place = () => {
+            rings.forEach((r, k) => {
+                const z = ((((offset - k * GAP - LO) % SPAN) + SPAN) % SPAN) + LO;
+                const far = clamp((z - LO) / (SPAN * 0.4), 0, 1);
+                const near = 1 - clamp((z - 60) / (0.8 * GAP - 60), 0, 1);
+                r.style.transform = `translateZ(${z.toFixed(1)}px)`;
+                r.style.opacity = (far * far * near).toFixed(3);
+            });
+        };
+        place();
+        if (finePointer && !reduceMotion) {
+            sec.addEventListener("pointermove", (ev) => {
+                const r = sec.getBoundingClientRect();
+                view.style.setProperty("--ka-mx", ((ev.clientX - r.left) / r.width - 0.5).toFixed(3));
+                view.style.setProperty("--ka-my", ((ev.clientY - r.top) / r.height - 0.5).toFixed(3));
+            });
+        }
+        if (reduceMotion) return;
+        loop(sec, (dt) => { offset += 150 * dt; place(); });
+    }
+
+    // Image trail: screenshots drop along the pointer path over the projects section.
+    function initTrail(sec) {
+        const box = sec.querySelector(".ka-trail");
+        if (!box || reduceMotion || !finePointer) return;
+        const srcs = (box.dataset.kaTrail || "").split(",").filter(Boolean)
+            .map((n) => `/konnect_aura_website/static/src/img/odoo/${n.trim()}.webp`);
+        if (!srcs.length) return;
+        let last = null, idx = 0, live = 0, loaded = false;
+        sec.addEventListener("pointerenter", () => {
+            if (loaded) return;
+            loaded = true;
+            srcs.forEach((s) => { new Image().src = s; });
+        });
+        sec.addEventListener("pointermove", (ev) => {
+            const r = sec.getBoundingClientRect();
+            const x = ev.clientX - r.left, y = ev.clientY - r.top;
+            if (!last) { last = { x, y }; return; }
+            if (Math.hypot(x - last.x, y - last.y) < 95 || live > 8) return;
+            last = { x, y };
+            const img = document.createElement("img");
+            img.className = "ka-trail-img";
+            img.alt = "";
+            img.src = srcs[idx++ % srcs.length];
+            img.style.setProperty("--x", `${x.toFixed(0)}px`);
+            img.style.setProperty("--y", `${y.toFixed(0)}px`);
+            img.style.setProperty("--r", `${(Math.random() * 14 - 7).toFixed(1)}deg`);
+            box.appendChild(img);
+            live++;
+            img.addEventListener("animationend", () => { img.remove(); live--; });
+        });
+        sec.addEventListener("pointerleave", () => { last = null; });
+    }
+
+    // Text pressure: each letter gets heavier and turns orange as the pointer comes close.
+    // Without a pointer, a slow wave runs through the words.
+    function initPressure(el) {
+        const chars = [];
+        el.querySelectorAll(".ka-pl").forEach((line) => {
+            const text = line.textContent.trim();
+            line.textContent = "";
+            line.setAttribute("aria-hidden", "true");
+            for (const ch of text) {
+                const s = document.createElement("span");
+                s.className = "ka-pc";
+                s.textContent = ch === " " ? "\u00a0" : ch;
+                line.appendChild(s);
+                chars.push({ el: s, w: 200, x: 0, y: 0, shown: 0 });
+            }
+        });
+        if (reduceMotion) return;
+        const NAVY = [22, 57, 127], ORANGE = [242, 106, 27];
+        const measure = () => {
+            chars.forEach((c) => { c.el.style.setProperty("--w", "200"); });
+            chars.forEach((c) => {
+                const r = c.el.getBoundingClientRect();
+                c.x = r.left + r.width / 2 + window.scrollX;
+                c.y = r.top + r.height / 2 + window.scrollY;
+            });
+            chars.forEach((c) => { c.el.style.setProperty("--w", Math.round(c.w)); });
+        };
+        let pointer = null, measured = false;
+        el.addEventListener("pointermove", (ev) => { pointer = { x: ev.clientX + window.scrollX, y: ev.clientY + window.scrollY }; });
+        el.addEventListener("pointerleave", () => { pointer = null; });
+        window.addEventListener("resize", () => { measured = false; });
+        loop(el, (dt, t) => {
+            if (!measured) { measure(); measured = true; }
+            const box = el.getBoundingClientRect();
+            const radius = Math.max(170, box.width * 0.2);
+            const target = pointer || {
+                x: box.left + window.scrollX + (0.5 + 0.48 * Math.sin(t * 0.55)) * box.width,
+                y: box.top + window.scrollY + box.height * (0.5 + 0.35 * Math.sin(t * 1.3)),
+            };
+            const k = Math.min(1, dt * 9);
+            for (const c of chars) {
+                let f = Math.max(0, 1 - Math.hypot(c.x - target.x, (c.y - target.y) * 1.4) / radius);
+                f = f * f * (3 - 2 * f);
+                c.w += (200 + 700 * f - c.w) * k;
+                if (Math.abs(c.w - c.shown) < 1.5) continue;
+                c.shown = c.w;
+                c.el.style.setProperty("--w", Math.round(c.w));
+                const m = clamp((c.w - 330) / 330, 0, 1);
+                c.el.style.setProperty("--c", m > 0
+                    ? `rgb(${NAVY.map((v, i) => Math.round(v + (ORANGE[i] - v) * m)).join(",")})`
+                    : "inherit");
+            }
+        });
+    }
+
+    // Lava: glossy blobs that melt into each other (metaballs drawn by a small shader).
+    // One blob follows the pointer. Without WebGL the section keeps its plain blue background.
+    function initLava(sec) {
+        const canvas = sec.querySelector(".ka-lava-canvas");
+        if (!canvas) return;
+        const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+        if (!gl) return;
+        const N = 8;
+        const FS = `precision highp float;
+uniform vec2 res; uniform vec3 balls[${N}]; uniform vec3 cols[${N}];
+void main () {
+  vec2 p = gl_FragCoord.xy / res.y;
+  float f = 0.; vec2 g = vec2(0.); vec3 c = vec3(0.);
+  for (int i = 0; i < ${N}; i++) {
+    vec2 d = p - balls[i].xy; float r2 = balls[i].z * balls[i].z; float dd = dot(d, d) + 1e-5;
+    float w = r2 / dd; f += w; g -= 2. * r2 * d / (dd * dd); c += cols[i] * w;
+  }
+  float a = smoothstep(.96, 1.04, f);
+  if (a <= 0.) { gl_FragColor = vec4(0.); return; }
+  c /= f;
+  float q = max(1. - 1. / f, .0004);
+  vec2 dh = .14 * g / (f * f) / (2. * sqrt(q));
+  vec3 n = normalize(vec3(-dh, 1.));
+  vec3 L = normalize(vec3(-.5, .62, .6));
+  float diff = max(dot(n, L), 0.);
+  float spec = pow(max(dot(reflect(-L, n), vec3(0., 0., 1.)), 0.), 48.);
+  float rim = pow(1. - n.z, 2.5);
+  vec3 col = c * (.32 + .85 * diff) + spec * .95 + rim * vec3(1., .78, .55) * .22;
+  col = mix(col, c * .45, rim * .35);
+  gl_FragColor = vec4(col * a, a);
+}`;
+        const VS = "attribute vec2 aPos; void main () { gl_Position = vec4(aPos, 0., 1.); }";
+        const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+        const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+        if (!vs || !fs) return;
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.bindAttribLocation(prog, 0, "aPos");
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(0);
+        const uRes = gl.getUniformLocation(prog, "res");
+        const uBalls = gl.getUniformLocation(prog, "balls");
+        const uCols = gl.getUniformLocation(prog, "cols");
+
+        const O1 = [1, 0.44, 0.1], O2 = [1, 0.62, 0.24], B1 = [0.3, 0.55, 1];
+        // x and y in fractions of the section, r in fractions of its height
+        const BLOBS = [
+            { x: 0.07, y: 0.32, ax: 0.05, ay: 0.12, r: 0.17, fx: 0.21, fy: 0.27, c: O1 },
+            { x: 0.17, y: 0.82, ax: 0.06, ay: 0.08, r: 0.11, fx: 0.33, fy: 0.19, c: O2 },
+            { x: 0.92, y: 0.24, ax: 0.04, ay: 0.12, r: 0.15, fx: 0.18, fy: 0.29, c: O1 },
+            { x: 0.83, y: 0.78, ax: 0.06, ay: 0.08, r: 0.13, fx: 0.27, fy: 0.23, c: B1 },
+            { x: 0.97, y: 0.6, ax: 0.03, ay: 0.12, r: 0.1, fx: 0.31, fy: 0.17, c: O2 },
+            { x: 0.36, y: 1.02, ax: 0.08, ay: 0.05, r: 0.12, fx: 0.15, fy: 0.25, c: O1 },
+            { x: 0.66, y: -0.02, ax: 0.08, ay: 0.05, r: 0.11, fx: 0.2, fy: 0.3, c: B1 },
+        ];
+        gl.uniform3fv(uCols, new Float32Array([...BLOBS.flatMap((b) => b.c), ...O2]));
+        const mouse = { x: 0.5, y: 0.5, r: 0, tr: 0, tx: 0.5, ty: 0.5 };
+        sec.addEventListener("pointermove", (ev) => {
+            const r = canvas.getBoundingClientRect();
+            mouse.tx = (ev.clientX - r.left) / r.height;
+            mouse.ty = 1 - (ev.clientY - r.top) / r.height;
+            mouse.tr = 0.075;
+        });
+        sec.addEventListener("pointerleave", () => { mouse.tr = 0; });
+
+        const size = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+            const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+            if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+            gl.viewport(0, 0, w, h);
+            gl.uniform2f(uRes, w, h);
+        };
+        const data = new Float32Array(N * 3);
+        const draw = (dt, t) => {
+            size();
+            const A = canvas.width / canvas.height, s = Math.min(1, A * 0.75);
+            BLOBS.forEach((b, i) => {
+                data[i * 3] = (b.x + b.ax * Math.sin(t * b.fx * 2 + i)) * A;
+                data[i * 3 + 1] = b.y + b.ay * Math.sin(t * b.fy * 2 + i * 1.7);
+                data[i * 3 + 2] = b.r * s * (1 + 0.08 * Math.sin(t * 0.9 + i));
+            });
+            const k = Math.min(1, dt * 6);
+            mouse.x += (mouse.tx - mouse.x) * k;
+            mouse.y += (mouse.ty - mouse.y) * k;
+            mouse.r += (mouse.tr - mouse.r) * Math.min(1, dt * 3);
+            data[(N - 1) * 3] = mouse.x;
+            data[(N - 1) * 3 + 1] = mouse.y;
+            data[(N - 1) * 3 + 2] = mouse.r * s;
+            gl.uniform3fv(uBalls, data);
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+        window.addEventListener("resize", () => draw(0, performance.now() / 1000));
+        if (reduceMotion) { draw(0, 0); return; }
+        loop(sec, draw);
+    }
+
     function init() {
         const page = document.querySelector(".ka-page");
         if (!page) return;
@@ -623,7 +1231,13 @@
         }, { passive: true });
         updateBar();
         page.querySelectorAll(".ka-hero").forEach(initCircuit);
+        page.querySelectorAll(".ka-hero").forEach((h) => { if (h.querySelector(".ka-hero-floats")) initFluid(h); });
         initRail(page);
+        page.querySelectorAll(".ka-ring").forEach(initRing);
+        page.querySelectorAll(".ka-tunnel").forEach(initTunnel);
+        page.querySelectorAll(".ka-trail-sec").forEach(initTrail);
+        page.querySelectorAll(".ka-pressure").forEach(initPressure);
+        page.querySelectorAll(".ka-lava").forEach(initLava);
     }
 
     // ------------------------------------------------------------------ website assistant (chat bot)

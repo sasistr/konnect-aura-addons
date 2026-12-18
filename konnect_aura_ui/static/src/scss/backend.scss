@@ -1,0 +1,390 @@
+// Konnect Aura backend theme for Odoo 15 (community).
+// Colours come from primary_variables.scss and the font from backend_variables.scss;
+// this file gives every main screen the same look as the login page: deep blue chrome,
+// white rounded cards, soft shadows and glossy accents.
+
+$ka-blue: #1F5BC4;
+$ka-blue-2: #1A4FB0;
+$ka-blue-deep: #0E3488;
+$ka-ink: #101B33;
+$ka-muted: #6B7590;
+$ka-line: #E3E8F2;
+$ka-bg: #F2F5FB;
+$ka-field: #F3F6FC;
+$ka-radius: 14px;
+$ka-shadow: 0 12px 32px -20px rgba(16, 44, 102, 0.45);
+$ka-navbar-h: 46px;
+
+// ------------------------------------------------------------------ base
+.o_web_client {
+    -webkit-font-smoothing: antialiased;
+    background-color: $ka-bg;
+    color: $ka-ink;
+    > .o_action_manager { background-color: $ka-bg; }
+}
+.o_web_client ::-webkit-scrollbar { width: 10px; height: 10px; }
+.o_web_client ::-webkit-scrollbar-thumb { background: #C9D3E6; border-radius: 10px; border: 2px solid $ka-bg; }
+.o_web_client ::-webkit-scrollbar-track { background: transparent; }
+.o_web_client a { color: $ka-blue; }
+
+// ------------------------------------------------------------------ top bar
+.o_main_navbar {
+    background:
+        radial-gradient(40% 200% at 8% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+        linear-gradient(90deg, $ka-blue-deep 0%, $ka-blue-2 45%, $ka-blue 100%) !important;
+    border-bottom: 0 !important;
+    box-shadow: 0 4px 18px -6px rgba(10, 34, 100, 0.55);
+
+    .o_menu_brand {
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        font-size: 1.15rem;
+    }
+    .o_menu_sections .o_nav_entry,
+    .o_menu_sections .dropdown-toggle,
+    .o_menu_systray .dropdown-toggle,
+    .o_menu_systray > div > a,
+    .o_navbar_apps_menu > .dropdown-toggle {
+        border-radius: 10px;
+        margin: 5px 1px;
+        height: $ka-navbar-h - 10px;
+        line-height: $ka-navbar-h - 10px;
+        padding-top: 0;
+        padding-bottom: 0;
+        transition: background-color 0.15s;
+        &:hover, &:focus { background-color: rgba(255, 255, 255, 0.14) !important; }
+    }
+    .show > .dropdown-toggle { background-color: rgba(255, 255, 255, 0.2) !important; }
+    .o_menu_sections { font-weight: 600; }
+    .badge { border-radius: 10px; background: #FF8A3D; color: #fff; box-shadow: 0 0 0 2px $ka-blue-2; }
+    .o_switch_company_menu .dropdown-toggle, .o_user_menu .dropdown-toggle { font-weight: 600; }
+    .o_user_menu img.o_user_avatar { border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6); }
+}
+
+// ------------------------------------------------------------------ app launcher (full screen grid)
+.o_navbar_apps_menu > .dropdown-toggle .fa-th-large { font-size: 1.2rem; }
+.o_navbar_apps_menu > .dropdown-menu.show {
+    position: fixed !important;
+    top: $ka-navbar-h !important;
+    left: 0 !important;
+    right: 0;
+    bottom: 0;
+    transform: none !important;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    padding: 3.5rem 2rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 128px);
+    justify-content: center;
+    align-content: start;
+    gap: 1.6rem 1.2rem;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    background:
+        radial-gradient(40% 50% at 85% 15%, rgba(255, 255, 255, 0.12), transparent 70%),
+        radial-gradient(120% 90% at 20% 0%, #2B6AD8 0%, $ka-blue-2 40%, $ka-blue-deep 100%);
+    box-shadow: none;
+    z-index: 1050;
+    animation: ka-launcher-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ka-launcher-in { from { opacity: 0; } }
+.o_navbar_apps_menu .dropdown-item.o_app.ka_app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 0.4rem;
+    border-radius: 18px;
+    background: transparent !important;
+    color: #fff !important;
+    text-align: center;
+    white-space: normal;
+    transition: transform 0.2s, background-color 0.2s;
+    &:hover, &:focus, &.focus { background: rgba(255, 255, 255, 0.12) !important; transform: translateY(-3px); }
+    &.focus .ka_app_icon { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 18px 30px -14px rgba(5, 20, 60, 0.8); }
+}
+.ka_app_icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 18px 30px -14px rgba(5, 20, 60, 0.8), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+    img { width: 100%; height: 100%; object-fit: cover; }
+    .fa { font-size: 2rem; color: $ka-blue; }
+}
+.ka_app_name { font-weight: 600; font-size: 0.92rem; line-height: 1.25; text-shadow: 0 1px 8px rgba(5, 20, 60, 0.4); }
+
+// ------------------------------------------------------------------ dropdowns, popovers, tooltips
+.o_web_client .dropdown-menu {
+    border: 1px solid $ka-line;
+    border-radius: 12px;
+    padding: 0.4rem;
+    box-shadow: 0 20px 40px -18px rgba(16, 44, 102, 0.45);
+    .dropdown-item { border-radius: 8px; padding: 0.4rem 0.8rem; }
+    .dropdown-item:hover, .dropdown-item:focus, .dropdown-item.focus { background-color: #EEF3FC; color: $ka-blue-2; }
+    .dropdown-header { font-weight: 700; color: $ka-muted; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; }
+}
+.o_main_navbar .o_menu_sections .dropdown-menu { margin-top: 2px; }
+.popover { border: 0; border-radius: 12px; box-shadow: 0 20px 40px -18px rgba(16, 44, 102, 0.45); }
+.tooltip-inner { border-radius: 8px; background: $ka-ink; }
+
+// ------------------------------------------------------------------ buttons
+.o_web_client, .modal {
+    .btn { border-radius: 9px; font-weight: 600; }
+    .btn-primary {
+        background: linear-gradient(180deg, #2A68D6, $ka-blue-2);
+        border-color: $ka-blue-2;
+        box-shadow: 0 8px 16px -10px rgba(26, 79, 176, 0.9), 0 1px 0 rgba(255, 255, 255, 0.2) inset;
+        &:hover, &:focus { background: $ka-blue-2; border-color: $ka-blue-2; }
+    }
+    .btn-secondary {
+        background: #fff;
+        border: 1px solid $ka-line;
+        color: $ka-ink;
+        &:hover { background: #F4F7FD; border-color: #CBD5E8; color: $ka-blue-2; }
+    }
+    .btn-link { font-weight: 600; }
+}
+
+// ------------------------------------------------------------------ control panel and search
+.o_control_panel {
+    margin: 12px 16px 0;
+    padding: 12px 16px 10px;
+    border: 1px solid $ka-line;
+    border-radius: $ka-radius;
+    background: #fff;
+    box-shadow: $ka-shadow;
+    .breadcrumb {
+        background: transparent;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        .breadcrumb-item a { color: $ka-muted; font-weight: 600; }
+        .breadcrumb-item.active { color: $ka-ink; }
+    }
+    .o_cp_switch_buttons .btn { border-radius: 8px !important; margin-left: 2px; }
+    .o_cp_switch_buttons .btn.active { background: #EEF3FC; color: $ka-blue; border-color: #CFDBF3; box-shadow: none; }
+    .o_pager_value { font-weight: 600; }
+}
+.o_searchview {
+    border: 1.5px solid $ka-line !important;
+    border-radius: 10px !important;
+    background: $ka-field;
+    padding: 4px 10px 4px 34px !important;
+    transition: border-color 0.2s, background 0.2s;
+    &:focus-within { border-color: rgba($ka-blue, 0.55) !important; background: #fff; }
+    .o_searchview_icon { left: 11px !important; color: $ka-muted; }
+    .o_searchview_input { background: transparent; }
+}
+.o_searchview_facet {
+    border: 0 !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    background: #E6EDFA !important;
+    .o_searchview_facet_label { background: $ka-blue !important; color: #fff; }
+}
+.o_search_options .dropdown-toggle { border-radius: 8px; }
+
+// ------------------------------------------------------------------ content area spacing
+.o_action_manager > .o_action > .o_content,
+.o_action > .o_content { background-color: $ka-bg; }
+
+// ------------------------------------------------------------------ list view
+.o_list_view {
+    .o_list_renderer, &.o_list_renderer { padding: 12px 16px 16px; }
+    .table-responsive {
+        border: 1px solid $ka-line;
+        border-radius: $ka-radius;
+        background: #fff;
+        box-shadow: $ka-shadow;
+    }
+    .o_list_table {
+        margin-bottom: 0;
+        thead {
+            background-color: #F7F9FD;
+            th { border-bottom: 1px solid $ka-line !important; font-weight: 700; color: #3A4664; }
+        }
+        tbody > tr.o_data_row {
+            transition: background-color 0.12s;
+            &:hover { background-color: #F4F7FD; }
+            &.o_data_row_selected, &.table-info { background-color: #E8EFFC !important; }
+            > td { border-top: 1px solid #EEF1F7; }
+        }
+        tfoot { background: #F7F9FD; }
+        .o_group_header { background: #F7F9FD; font-weight: 700; }
+    }
+}
+
+// ------------------------------------------------------------------ kanban
+.o_kanban_view {
+    background-color: $ka-bg;
+    .o_kanban_record {
+        border: 1px solid $ka-line;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px -14px rgba(16, 44, 102, 0.45);
+        transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+        &:hover { border-color: #CFDBF3; box-shadow: 0 16px 30px -18px rgba(16, 44, 102, 0.55); transform: translateY(-2px); }
+    }
+    &.o_kanban_ungrouped { padding: 12px 10px; }
+    .o_kanban_group {
+        background-color: #E9EEF7 !important;
+        border-radius: $ka-radius;
+        margin: 0 6px;
+        padding: 0 8px;
+        .o_kanban_header_title { font-weight: 700; }
+    }
+    .o_kanban_counter_progress { border-radius: 6px; }
+    .oe_kanban_avatar, .o_m2o_avatar img { border-radius: 50%; }
+}
+
+// ------------------------------------------------------------------ form view
+.o_form_view {
+    .o_form_sheet_bg { background-color: $ka-bg; }
+    .o_form_sheet {
+        border: 1px solid $ka-line !important;
+        border-radius: 18px;
+        box-shadow: 0 16px 40px -26px rgba(16, 44, 102, 0.5);
+        margin-top: 14px !important;
+    }
+    .oe_title h1, .oe_title .o_field_char { font-weight: 800; letter-spacing: -0.01em; }
+    .o_form_label { font-weight: 600; color: #3A4664; }
+    .o_horizontal_separator, .o_group .o_horizontal_separator {
+        font-weight: 800;
+        color: $ka-blue-2;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 0.8rem;
+        border-bottom: 1px solid $ka-line;
+    }
+    .oe_button_box .oe_stat_button {
+        border-radius: 10px;
+        margin: 2px;
+        border: 1px solid $ka-line !important;
+        background: #fff;
+        &:hover { background: #F4F7FD; border-color: #CFDBF3 !important; }
+        .fa, .o_button_icon { color: $ka-blue; }
+    }
+    .oe_avatar img { border-radius: 14px; box-shadow: $ka-shadow; }
+
+    // notebook tabs: pill underline
+    .o_notebook .nav-tabs {
+        border-bottom: 1px solid $ka-line;
+        .nav-link {
+            border: 0;
+            border-bottom: 2.5px solid transparent;
+            border-radius: 0;
+            color: $ka-muted;
+            font-weight: 600;
+            &:hover { color: $ka-ink; border-bottom-color: #CBD5E8; }
+            &.active { color: $ka-blue; background: transparent; border-bottom-color: $ka-blue; }
+        }
+    }
+}
+
+// status bar: rounded chips instead of arrows
+.o_form_statusbar {
+    border-bottom: 1px solid $ka-line;
+    background: #fff;
+    .o_statusbar_buttons .btn { margin-right: 4px; }
+    .o_statusbar_status {
+        .o_arrow_button {
+            border-radius: 20px !important;
+            margin: 6px 3px;
+            padding: 4px 14px !important;
+            border: 1px solid $ka-line !important;
+            background: #fff !important;
+            color: $ka-muted !important;
+            font-weight: 600;
+            &::before, &::after { display: none !important; }
+            &.btn-primary {
+                background: linear-gradient(180deg, #2A68D6, $ka-blue-2) !important;
+                border-color: $ka-blue-2 !important;
+                color: #fff !important;
+            }
+        }
+    }
+}
+
+// inputs
+.o_web_client {
+    .o_input, .o_field_widget input, .o_field_widget textarea, .o_field_widget select {
+        transition: border-color 0.15s;
+    }
+    .o_input:focus, .o_field_widget input:focus, .o_field_widget textarea:focus { border-color: $ka-blue !important; }
+    .o_required_modifier.o_input, .o_required_modifier .o_input { background-color: #F7FAFF; }
+    .o_field_many2manytags .badge, .o_tag {
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-weight: 600;
+    }
+    .custom-control-input:checked ~ .custom-control-label::before { background-color: $ka-blue; border-color: $ka-blue; }
+}
+
+// ------------------------------------------------------------------ chatter
+.o_FormRenderer_chatterContainer, .o_Chatter {
+    background-color: $ka-bg;
+}
+.o_ChatterTopbar .btn { border-radius: 9px; }
+.o_Message {
+    border-radius: 12px;
+    margin: 4px 8px;
+    transition: background-color 0.15s;
+    &:hover { background-color: #fff; box-shadow: 0 8px 20px -16px rgba(16, 44, 102, 0.5); }
+}
+.o_Message_authorAvatar, .o_Message_sidebar img { border-radius: 50%; }
+.o_Composer { border-radius: 12px; }
+.o_Composer_coreMain textarea { border-radius: 10px; }
+
+// ------------------------------------------------------------------ settings
+.o_settings_container .o_setting_box { border-radius: 10px; }
+.o_base_settings .o_setting_container .settings_tab {
+    background: linear-gradient(180deg, $ka-blue-deep, $ka-blue-2);
+    .tab.selected { background: rgba(255, 255, 255, 0.16); }
+}
+.o_base_settings .o_setting_container .settings > .app_settings_block > h2 {
+    background: #EEF3FC;
+    color: $ka-blue-2;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+// ------------------------------------------------------------------ dialogs and notifications
+.modal-content {
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -24px rgba(5, 20, 60, 0.6);
+    .modal-header {
+        border-bottom: 1px solid $ka-line;
+        background: linear-gradient(180deg, #fff, #F7F9FD);
+        .modal-title { font-weight: 800; letter-spacing: -0.01em; }
+    }
+    .modal-footer { border-top: 1px solid $ka-line; background: #FAFBFE; }
+}
+.modal-backdrop.show { opacity: 0.45; background-color: #0B2563; }
+
+.o_notification_manager .o_notification {
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -18px rgba(5, 20, 60, 0.55);
+}
+
+// ------------------------------------------------------------------ misc
+.o_web_client .badge { border-radius: 8px; }
+.o_web_client .progress { border-radius: 10px; }
+.o_web_client .o_calendar_view .fc-event { border-radius: 6px; }
+.o_web_client .o_nocontent_help .o_view_nocontent_smiling_face::before { filter: hue-rotate(185deg) saturate(1.3); }
+.o_web_client .o_pivot table, .o_web_client .o_graph_renderer { border-radius: $ka-radius; }
+
+// small screens: keep the control panel flush
+@media (max-width: 767.98px) {
+    .o_control_panel { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
+    .o_navbar_apps_menu > .dropdown-menu.show { grid-template-columns: repeat(auto-fill, 96px); padding: 2rem 1rem; }
+    .ka_app_icon { width: 60px; height: 60px; border-radius: 16px; }
+}
