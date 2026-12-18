@@ -1,0 +1,28 @@
+// The shell of Theme Pro (Odoo 15): the sidebar on the left, the top bar and the page on the right.
+//
+// The sidebar is a main component of the web client, fixed to the left edge; the body makes room
+// for it with a padding, so Odoo's own layout (navbar, action manager, dialogs, popovers) is left
+// as it is. Phones and small tablets keep Odoo's own layout and menu.
+
+body.o_web_client.o_pro {
+    --pro-sidebar-width: var(--pro-rail-width);
+    padding-left: var(--pro-sidebar-width);
+
+    &.o_pro_with_panel {
+        --pro-sidebar-width: calc(var(--pro-rail-width) + var(--pro-panel-width));
+    }
+}
+
+body.o_pro .o_pro_sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    width: var(--pro-sidebar-width);
+    z-index: 1020; // above the page, below dropdowns of the top bar and dialogs
+}
+
+body.o_pro_resizing .o_action_manager {
+    pointer-events: none;
+}
