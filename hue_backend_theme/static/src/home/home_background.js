@@ -1,207 +1,22 @@
 /*
- * Konnect Aura: the animated background of the home screen (the full-screen app menu).
+ * Konnect Aura: the home screen (the full-screen app menu) of the Hue theme.
  *
- * The same picture as the Konnect Aura website hero:
- *  - a navy sky with blue and orange ink that the mouse stirs (a small fluid simulation, WebGL);
- *  - glossy dunes, a 3D wave of particles and a glossy sphere with an orbiting ring (canvas 2D),
- *    which follow the mouse a little;
- *  - the app tiles tilt in 3D under the mouse.
+ *  - Optional animated background (Settings > Hue Backend Theme > Animated home background):
+ *    a light, calm sky with soft blue and orange smoke that the mouse stirs (a small fluid
+ *    simulation, WebGL). Unticked, the app menu keeps the normal Hue background.
+ *  - App icons in the Odoo 20 style, with or without the background.
  *
  * A plain script, on purpose: it changes no OWL template. It waits for the menu
- * (.fullscreen-menu) to open, adds its layer to it, and stops everything when the menu
- * closes. Visitors who prefer less motion get a still picture. If anything fails, the menu
- * keeps its plain gradient and works as before.
+ * (.fullscreen-menu) to open and stops everything when the menu closes. Visitors who prefer
+ * less motion get no animation. If anything fails, the menu works as before.
  */
 (function () {
     "use strict";
 
     const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const sessionInfo = (window.odoo && window.odoo.__session_info__) || {};
+    const animated = sessionInfo.hue_animated_home !== false;
     const finePointer = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-
-    // ------------------------------------------------------------------ dunes, particles, sphere
-    function startScene(host, canvas) {
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return () => {};
-        let w = 0, h = 0, dpr = 1, mobile = false, raf = 0, running = false;
-        const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-        let grid = [];
-        const ring = Array.from({ length: 200 }, (_, i) => ({ a: (i / 200) * Math.PI * 2, j: Math.random() }));
-
-        function buildGrid() {
-            const cols = mobile ? 60 : 110, rows = mobile ? 24 : 34;
-            grid = [];
-            for (let r = 0; r < rows; r++) {
-                for (let c = 0; c < cols; c++) {
-                    grid.push({ u: (c / (cols - 1)) * 2 - 1, v: r / (rows - 1), tw: Math.random() * 6.28 });
-                }
-            }
-        }
-        function resize() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            w = canvas.clientWidth || window.innerWidth;
-            h = canvas.clientHeight || window.innerHeight;
-            canvas.width = Math.max(1, Math.round(w * dpr));
-            canvas.height = Math.max(1, Math.round(h * dpr));
-            const wasMobile = mobile;
-            mobile = w < 768;
-            if (!grid.length || wasMobile !== mobile) buildGrid();
-        }
-        function duneY(x, base, amp, k, t) {
-            return base
-                + amp * Math.sin(x * (0.004 + k * 0.0012) + t * (0.35 + k * 0.1) + k * 1.7)
-                + amp * 0.55 * Math.sin(x * (0.009 - k * 0.001) - t * (0.25 + k * 0.05) + k * 0.6);
-        }
-        function drawDunes(t, horizon) {
-            const layers = [
-                { base: horizon + h * 0.02, amp: h * 0.028, top: "rgba(255,154,82,0.22)", mid: "rgba(36,82,168,0.55)", bot: "rgba(26,64,140,0.78)" },
-                { base: horizon + h * 0.1, amp: h * 0.036, top: "rgba(255,154,82,0.18)", mid: "rgba(28,66,142,0.88)", bot: "rgba(20,52,118,0.96)" },
-                { base: horizon + h * 0.2, amp: h * 0.044, top: "rgba(255,154,82,0.14)", mid: "rgba(22,54,120,0.96)", bot: "rgba(16,44,100,1)" },
-            ];
-            const step = 10;
-            layers.forEach((L, k) => {
-                ctx.beginPath();
-                ctx.moveTo(0, h);
-                for (let x = 0; x <= w + step; x += step) ctx.lineTo(x, duneY(x, L.base, L.amp, k, t));
-                ctx.lineTo(w, h);
-                ctx.closePath();
-                const g = ctx.createLinearGradient(0, L.base - L.amp * 1.6, 0, h);
-                g.addColorStop(0, L.top);
-                g.addColorStop(0.25, L.mid);
-                g.addColorStop(1, L.bot);
-                ctx.fillStyle = g;
-                ctx.fill();
-                // a thin orange light on each crest
-                ctx.beginPath();
-                for (let x = 0; x <= w + step; x += step) {
-                    const y = duneY(x, L.base, L.amp, k, t) + 1.5;
-                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-                }
-                ctx.strokeStyle = `rgba(255,154,82,${0.42 - k * 0.1})`;
-                ctx.lineWidth = 1.4;
-                ctx.stroke();
-            });
-        }
-        function drawParticles(t, horizon) {
-            const camH = 1.25;
-            const spread = w * (mobile ? 0.9 : 0.55);
-            ctx.globalCompositeOperation = "lighter";
-            for (const p of grid) {
-                const z = 1 + p.v * 7;
-                const x = p.u * 7;
-                const y = 0.28 * Math.sin(p.u * 4 + t * 0.7) + 0.2 * Math.cos(p.v * 6 - t * 0.55);
-                const sx = w / 2 + (x / z) * spread + mouse.x * 30 * (1 - p.v);
-                const sy = horizon + ((camH - y) / z) * h * 0.42;
-                if (sx < -5 || sx > w + 5 || sy > h + 5) continue;
-                const near = 1 - p.v;
-                const a = (0.12 + near * 0.55) * (0.6 + 0.4 * Math.sin(t * 2.2 + p.tw));
-                const s = 0.8 + near * 2.2;
-                ctx.fillStyle = `rgba(200,210,255,${a.toFixed(3)})`;
-                ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
-            }
-            ctx.globalCompositeOperation = "source-over";
-        }
-        function drawRingHalf(cx, cy, rx, ry, tilt, phase, front) {
-            const ct = Math.cos(tilt), st = Math.sin(tilt);
-            ctx.globalCompositeOperation = "lighter";
-            for (const p of ring) {
-                const a = p.a + phase;
-                const depth = Math.sin(a);
-                if ((depth > 0) !== front) continue;
-                const ex = Math.cos(a) * rx * (1 + p.j * 0.04);
-                const ey = depth * ry * (1 + p.j * 0.06);
-                const x = cx + ex * ct - ey * st;
-                const y = cy + ex * st + ey * ct;
-                const k = front ? 1 : 0.45;
-                const s = (1.2 + p.j * 1.8) * (front ? 1.25 : 0.8);
-                ctx.fillStyle = `rgba(255,255,255,${(0.55 * k).toFixed(3)})`;
-                ctx.fillRect(x - s / 2, y - s / 2, s, s);
-                ctx.fillStyle = `rgba(255,154,82,${(0.16 * k).toFixed(3)})`;
-                ctx.fillRect(x - s * 1.6, y - s * 1.6, s * 3.2, s * 3.2);
-            }
-            ctx.beginPath();
-            ctx.ellipse(cx, cy, rx, ry, tilt, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
-            ctx.strokeStyle = `rgba(255,255,255,${front ? 0.45 : 0.2})`;
-            ctx.lineWidth = front ? 2 : 1.2;
-            ctx.stroke();
-            ctx.globalCompositeOperation = "source-over";
-        }
-        // a glossy sphere: white highlight top left, blue body, warm orange light from below right
-        function drawSphere(cx, cy, r) {
-            const halo = ctx.createRadialGradient(cx, cy, r * 0.6, cx, cy, r * 2.4);
-            halo.addColorStop(0, "rgba(140,180,255,0.28)");
-            halo.addColorStop(1, "rgba(140,180,255,0)");
-            ctx.fillStyle = halo;
-            ctx.fillRect(cx - r * 2.5, cy - r * 2.5, r * 5, r * 5);
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.clip();
-            const body = ctx.createRadialGradient(cx - r * 0.38, cy - r * 0.42, r * 0.05, cx, cy, r * 1.05);
-            body.addColorStop(0, "#ffffff");
-            body.addColorStop(0.16, "#d6e4ff");
-            body.addColorStop(0.5, "#4a82ea");
-            body.addColorStop(1, "#0f2d6b");
-            ctx.fillStyle = body;
-            ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-            const warm = ctx.createRadialGradient(cx + r * 0.55, cy + r * 0.62, 0, cx + r * 0.55, cy + r * 0.62, r * 0.95);
-            warm.addColorStop(0, "rgba(255,154,82,0.75)");
-            warm.addColorStop(1, "rgba(255,154,82,0)");
-            ctx.fillStyle = warm;
-            ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-            ctx.restore();
-            ctx.beginPath();
-            ctx.ellipse(cx - r * 0.34, cy - r * 0.42, r * 0.22, r * 0.12, -0.6, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(255,255,255,0.7)";
-            ctx.fill();
-        }
-        function draw(now) {
-            const t = now / 1000;
-            mouse.x += (mouse.tx - mouse.x) * 0.05;
-            mouse.y += (mouse.ty - mouse.y) * 0.05;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, w, h);
-            const horizon = h * (mobile ? 0.76 : 0.72);
-            // top right corner, clear of the search box and the app tiles
-            const r = mobile ? Math.min(w * 0.08, 32) : Math.min(Math.min(w, h) * 0.06, 60);
-            const cx = w - r * 2.6 - (mobile ? 8 : 24) + mouse.x * 18;
-            const cy = (mobile ? r * 1.6 : Math.max(r * 2, h * 0.12)) + Math.sin(t * 1.1) * r * 0.12 + mouse.y * 10;
-            const tilt = -0.22 + mouse.y * 0.25 + Math.sin(t * 0.4) * 0.04;
-            drawRingHalf(cx, cy, r * 2.5, r * 0.62, tilt, t * 0.9, false);
-            drawSphere(cx, cy, r);
-            drawRingHalf(cx, cy, r * 2.5, r * 0.62, tilt, t * 0.9, true);
-            drawDunes(t, horizon);
-            drawParticles(t, horizon);
-        }
-        function frame(now) {
-            raf = 0;
-            if (!running) return;
-            draw(now);
-            raf = requestAnimationFrame(frame);
-        }
-        function setRunning() {
-            running = !document.hidden && !reduceMotion;
-            if (running && !raf) raf = requestAnimationFrame(frame);
-        }
-        const onMove = (ev) => {
-            mouse.tx = ev.clientX / window.innerWidth - 0.5;
-            mouse.ty = ev.clientY / window.innerHeight - 0.5;
-        };
-        const onResize = () => { resize(); if (!running) draw(performance.now()); };
-        host.addEventListener("pointermove", onMove, { passive: true });
-        window.addEventListener("resize", onResize);
-        document.addEventListener("visibilitychange", setRunning);
-        resize();
-        draw(performance.now());
-        setRunning();
-        return () => {
-            running = false;
-            if (raf) cancelAnimationFrame(raf);
-            raf = 0;
-            host.removeEventListener("pointermove", onMove);
-            window.removeEventListener("resize", onResize);
-            document.removeEventListener("visibilitychange", setRunning);
-        };
-    }
 
     // ------------------------------------------------------------------ app tiles: 3D tilt
     function startTilt(host) {
@@ -215,8 +30,8 @@
             if (!el) return;
             const r = el.getBoundingClientRect();
             const px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height;
-            el.style.setProperty("--hue-rx", `${((0.5 - py) * 18).toFixed(2)}deg`);
-            el.style.setProperty("--hue-ry", `${((px - 0.5) * 18).toFixed(2)}deg`);
+            el.style.setProperty("--hue-rx", `${((0.5 - py) * 8).toFixed(2)}deg`);
+            el.style.setProperty("--hue-ry", `${((px - 0.5) * 8).toFixed(2)}deg`);
             el.style.setProperty("--hue-gx", `${(px * 100).toFixed(1)}%`);
             el.style.setProperty("--hue-gy", `${(py * 100).toFixed(1)}%`);
         };
@@ -302,8 +117,8 @@ gl_FragColor = vec4(texture2D(uVelocity, vUv).xy - vec2(R - L, T - B), 0., 1.); 
             clear: H + `uniform sampler2D uTexture; uniform float value;
 void main () { gl_FragColor = value * texture2D(uTexture, vUv); }`,
             display: H + `uniform sampler2D uTexture;
-const vec3 INK_THIN = vec3(.2, .38, .86), INK_THICK = vec3(.6, .78, 1.);
-const vec3 ORANGE = vec3(1., .58, .2), LIGHT = vec3(.92, .96, 1.);
+const vec3 INK_THIN = vec3(.55, .68, .96), INK_THICK = vec3(.32, .5, .93);
+const vec3 ORANGE = vec3(1., .68, .42), LIGHT = vec3(.86, .91, 1.);
 float dens (vec2 uv) { vec3 d = texture2D(uTexture, uv).rgb; return d.r + d.g + d.b; }
 void main () {
   vec3 d = max(texture2D(uTexture, vUv).rgb, 0.); float s = d.r + d.g + d.b;
@@ -313,8 +128,7 @@ void main () {
   float lit = dot(n, normalize(vec3(-.45, .55, .7)));
   col *= clamp(.78 + .3 * lit, .6, 1.08);
   col += pow(max(lit, 0.), 14.) * .35;
-  float a = .74 * (1. - exp(-s * 2.));
-  col += ORANGE * d.g / (s + .0001) * .2 * a;
+  float a = .42 * (1. - exp(-s * 2.));
   gl_FragColor = vec4(col * a, a); }`,
         };
 
@@ -635,7 +449,7 @@ void main () {
         const layer = document.createElement("div");
         layer.className = "hue_home_bg";
         layer.setAttribute("aria-hidden", "true");
-        layer.innerHTML = '<canvas class="hue_home_fluid"></canvas><canvas class="hue_home_scene"></canvas><span class="hue_home_glow"></span>';
+        layer.innerHTML = '<canvas class="hue_home_fluid"></canvas>';
         menu.appendChild(layer);
         menu.querySelectorAll(".app-menu .o_app").forEach((el, i) => el.style.setProperty("--hue-i", Math.min(i, 24)));
         const stops = [];
@@ -648,7 +462,6 @@ void main () {
                 console.warn("Konnect Aura: home background unavailable", e);
             }
         };
-        safe(() => startScene(menu, layer.querySelector(".hue_home_scene")));
         if (!reduceMotion) safe(() => startFluid(menu, layer.querySelector(".hue_home_fluid")));
         safe(() => startTilt(menu));
         current = { menu, layer, stops };
@@ -664,7 +477,7 @@ void main () {
     function sync() {
         const menu = document.querySelector(".fullscreen-menu.show");
         if (current && (current.menu !== menu || !current.layer.isConnected)) close();
-        if (menu && !current) open(menu);
+        if (menu && !current && animated) open(menu);
         if (menu) modernizeIcons(menu);
     }
 
@@ -676,6 +489,7 @@ void main () {
     }
 
     function boot() {
+        if (animated) document.documentElement.classList.add("hue_animated_home");
         if (document.body.classList.contains("o_web_client")) loadMenus();
         new MutationObserver(schedule).observe(document.body, {
             subtree: true, childList: true, attributes: true, attributeFilter: ["class"],

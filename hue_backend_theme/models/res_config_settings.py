@@ -41,6 +41,23 @@ class ResConfigSettings(models.TransientModel):
                                    config_parameter='hue_backend_theme.secoundary_hover',
                                    default='#06070f')
 
+    # Konnect Aura: animated background on the home screen (the app menu). Unticked, the app
+    # menu looks like the normal Hue theme. Stored as '1'/'0': a boolean config_parameter is
+    # deleted when unticked and would then fall back to its default (ticked).
+    hue_animated_home = fields.Boolean(string="Animated home background", default=True)
+
+    @api.model
+    def get_values(self):
+        res = super(ResConfigSettings, self).get_values()
+        res['hue_animated_home'] = self.env['ir.config_parameter'].sudo().get_param(
+            'hue_backend_theme.animated_home', '1') != '0'
+        return res
+
+    def set_values(self):
+        super(ResConfigSettings, self).set_values()
+        self.env['ir.config_parameter'].sudo().set_param(
+            'hue_backend_theme.animated_home', '1' if self.hue_animated_home else '0')
+
     @api.model
     def create(self, values):
         if 'theme_background' in values:
