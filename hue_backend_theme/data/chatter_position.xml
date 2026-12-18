@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the chatter always below the form, for all users (see models/res_users.py) -->
+    <function model="res.users" name="_hue_chatter_below"/>
+</odoo>

@@ -34,6 +34,8 @@
     "data": [
         'views/style.xml',
         'views/res_config_settings.xml',
+        'views/res_users.xml',
+        'data/chatter_position.xml',
     ],
     'assets': {
         'web.assets_backend': [
