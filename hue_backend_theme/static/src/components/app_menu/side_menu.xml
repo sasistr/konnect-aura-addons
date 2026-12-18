@@ -40,7 +40,7 @@
                                        t-att-data-menu-xmlid="app.xmlID"
                                        t-att-data-action-id="app.actionID">
                                         <img t-att-title="app.name"
-                                             style="width: 70px !important;height: 70px !important;border-radius: 0px !important;margin: 5px 5px 5px 5px;"
+                                             class="hue_app_icon"
                                              t-attf-src="data:image/png;base64,{{app.webIconData}}"/>
                                         <b class="a_app_menu_title"><t t-esc="app.name"/></b>
                                     </a>
@@ -64,39 +64,5 @@
             </div>
         </t>
     </t>
-
-    <t t-inherit="web.NavBar" t-inherit-mode="extension" owl="1">
-<!--        <xpath expr="//div[hasclass('o_menu_systray')]" position="replace"/>-->
-
-        <xpath expr="//nav[hasclass('o_main_navbar')]" position="after">
-
-    <div class="sidebar_panel" id="sidebar_panel">
-        <div class="sidebar">
-            <ul class="sidebar_menu">
-                <div class="o_menu_systray" role="menu">
-                  <t t-foreach="systrayItems" t-as="item" t-key="item_index">
-                    <NotUpdatable>
-                        <ErrorHandler onError="error => handleItemError(error, item)">
-                            <t t-component="item.Component" t-props="item.props" />
-                        </ErrorHandler>
-                    </NotUpdatable>
-                  </t>
-                </div>
-	            <t t-foreach="menuService.getApps()" t-as="app">
-		            <li>
-		            	<a role="menuitem"
-                           t-attf-href="#menu_id={{app.id}}"
-                           class="nav-link">
-		                	<img class="sidebar_img"
-                                 t-attf-src="data:image/png;base64,{{app.webIconData}}"/>
-                            <b class="a_app_menu_title"><t t-esc="app.name"/></b>
-		            	 </a>
-		            </li>
-		    	</t>
-	        </ul>
-	    </div>
-    </div>
-    </xpath>
-  </t>
 
 </templates>

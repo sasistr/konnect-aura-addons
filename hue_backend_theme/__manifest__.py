@@ -41,8 +41,9 @@
                 'hue_backend_theme/static/src/layout/style/layout_colors.scss',
                 'hue_backend_theme/static/src/components/app_menu/menu_order.css',
                 'hue_backend_theme/static/src/layout/style/layout_style.scss',
-                'hue_backend_theme/static/src/layout/style/sidebar.scss',
                 'hue_backend_theme/static/src/components/app_menu/search_apps.js',
+                'hue_backend_theme/static/src/home/home_background.scss',
+                'hue_backend_theme/static/src/home/home_background.js',
         ],
         'web.assets_qweb': [
                 'hue_backend_theme/static/src/components/app_menu/side_menu.xml',

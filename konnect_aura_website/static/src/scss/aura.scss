@@ -3006,3 +3006,52 @@ a.ka-contact-card:hover { background: rgba(255, 255, 255, 0.1); border-color: rg
 @media (prefers-reduced-motion: reduce) {
     .ka-trail { display: none; }
 }
+
+// =====================================================================
+// Phones and tablets: header on one row, opened menu as a clean list,
+// nothing wider than the screen.
+// =====================================================================
+@media (max-width: 991.98px) {
+    header#top #top_menu_container {
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        width: auto;
+        max-width: none;
+        margin: 0 0.75rem;
+        padding: 0.4rem 0.45rem 0.4rem 0.5rem !important;
+        border-radius: 1.4rem !important;
+        > .navbar-brand { order: 0; margin-right: auto !important; min-width: 0; }
+        > .oe_structure_solo {
+            order: 1;
+            margin: 0 !important;
+            > section, .container { padding: 0 !important; margin: 0 !important; width: auto; max-width: none; }
+            .btn_cta { padding: 0.5rem 0.95rem; font-size: 0.85rem; white-space: nowrap; &::after { margin-left: 0.35rem; } }
+        }
+        > .navbar-toggler { order: 2; margin: 0 !important; padding: 0.3rem 0.4rem; border: 0; box-shadow: none; }
+        > #top_menu_collapse { order: 3; flex-basis: 100%; }
+        #top_menu {
+            padding: 0.4rem 0 0.3rem;
+            gap: 0.1rem;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            margin-top: 0.35rem;
+            .nav-item { margin: 0 !important; }
+            .nav-link { display: block; padding: 0.7rem 1rem !important; border-radius: 0.9rem; font-size: 1rem; }
+        }
+    }
+}
+@media (max-width: 420px) {
+    header#top #top_menu_container {
+        .ka-brand-tile { width: 2.3rem; height: 2.3rem; border-radius: 0.75rem; }
+        .ka-wordmark { font-size: 1.3rem; }
+        .btn_cta { padding: 0.45rem 0.8rem; font-size: 0.8rem; }
+    }
+}
+@media (max-width: 359.98px) {
+    // very narrow phones: the call to action moves into the opened menu's space
+    header#top #top_menu_container > .oe_structure_solo { display: none; }
+}
+// screenshots and 3D objects may stick out of their section; never let the page scroll sideways
+.ka-page,
+.ka-page > section,
+#wrapwrap:has(.ka-page) > footer { overflow-x: clip; }

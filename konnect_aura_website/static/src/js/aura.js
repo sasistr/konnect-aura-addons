@@ -25,6 +25,9 @@
         const ctx = canvas.getContext("2d");
         let w = 0, h = 0, dpr = 1, mobile = false, visible = true, raf = 0;
         const start = performance.now();
+        // on phones the symbol goes under the text and buttons, never over them
+        const inner = host.querySelector(".ka-hero-inner");
+        let innerPad = 0;
 
         // particle surface: a grid laid on a plane, seen in perspective
         let grid = [];
@@ -51,6 +54,7 @@
             const wasMobile = mobile;
             mobile = w < 768;
             if (!grid.length || wasMobile !== mobile) buildGrid();
+            innerPad = inner ? parseFloat(getComputedStyle(inner).paddingBottom) || 0 : 0;
         }
 
         // height of the glossy dune layer `k` at screen x
@@ -190,7 +194,12 @@
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, w, h);
 
-            const horizon = mode === "cta" ? h * 0.66 : mobile ? h * 0.7 : h * (mode === "small" ? 0.66 : 0.64);
+            let horizon = mode === "cta" ? h * 0.66 : mobile ? h * 0.7 : h * (mode === "small" ? 0.66 : 0.64);
+            if (mobile && mode !== "cta" && inner) {
+                const textBottom = inner.getBoundingClientRect().bottom - rect.top - innerPad;
+                const sz = Math.min(w * 0.34, 140);
+                horizon = Math.min(h - 40, Math.max(horizon, textBottom + sz * 1.45));
+            }
             const sink = p * h * 0.25;
             const fade = 1 - p * 0.8;
 

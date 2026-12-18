@@ -55,13 +55,6 @@
 }
 //End of fonts
 
-html .o_web_client > .o_action_manager{
-    margin-left: 80px !important;
-
-    @media (max-width: 768px) {
-        margin-left: 0px !important;
-    }
-}
 body{
     font-family: 'DM Sans', sans-serif !important;
 }
@@ -137,11 +130,6 @@ a:hover {
 .o_main_navbar{
     background-color:var(--primary-accent) !important;
     border-bottom: 1px solid var(--primary-hover) !important;
-    margin-left: 80px;
-
-    @media (max-width: 768px) {
-        margin-left: 0px;
-    }
 }
 .dropdown-toggle:hover {
     &:hover{

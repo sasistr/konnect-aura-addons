@@ -179,7 +179,7 @@
                                     <span class="ka-float-label ka-float-2"><i class="fa fa-eye"/> Reviewed in stages</span>
                                 </div>
                                 <div>
-                                    <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Why us</t><t t-set="ka_title">Why businesses choose {{ website.company_id.name }}</t></t>
+                                    <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Why us</t><t t-set="ka_title" t-value="'Why businesses choose %s' % (website.company_id.name or '')"/></t>
                                     <ul class="ka-why2-list">
                                         <t t-foreach="[
                                             ('account_tree', 'One partner for the whole stack', 'Web, mobile, ERP and integrations from one accountable team.'),
@@ -430,7 +430,7 @@
             <t t-name="konnect_aura_website.page_about">
                 <t t-call="website.layout">
                     <div id="wrap" class="ka-page">
-                        <t t-call="konnect_aura_website.ka_page_hero"><t t-set="ka_crumb">About us</t><t t-set="ka_title">A technology partner for businesses</t><t t-set="ka_accent">that want to grow.</t><t t-set="ka_sub">{{ website.company_id.name }} is a full-service software and IT solutions company that stays involved long after launch.</t><t t-set="ka_shots">employees,accounting,timesheets</t><t t-set="ka_phone">attendance</t><t t-set="ka_cubes">badge,account_tree,verified</t><t t-set="ka_stats" t-value="[('Web', 'Sites and web apps'), ('ERP', 'Odoo and custom'), ('Apps', 'Android and iOS')]"/></t>
+                        <t t-call="konnect_aura_website.ka_page_hero"><t t-set="ka_crumb">About us</t><t t-set="ka_title">A technology partner for businesses</t><t t-set="ka_accent">that want to grow.</t><t t-set="ka_sub" t-value="'%s is a full-service software and IT solutions company that stays involved long after launch.' % (website.company_id.name or '')"/><t t-set="ka_shots">employees,accounting,timesheets</t><t t-set="ka_phone">attendance</t><t t-set="ka_cubes">badge,account_tree,verified</t><t t-set="ka_stats" t-value="[('Web', 'Sites and web apps'), ('ERP', 'Odoo and custom'), ('Apps', 'Android and iOS')]"/></t>
 
                         <section class="ka-section" data-ka-section="Story">
                             <div class="container ka-split">
