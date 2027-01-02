@@ -35,7 +35,7 @@ def _ka_header(manage):
            else 'Select the database you want to sign in to.')
     return (
         '<div class="ka-db-head">'
-        '<div class="ka-db-brand"><span class="ka-db-brand-dot"></span>Konnect Aura</div>'
+        '<div class="ka-db-brand"><img class="ka-db-brand-mark" src="/konnect_aura_ui/static/src/img/konnect-aura-symbol-color.svg" alt=""/>Konnect Aura</div>'
         f'<h1>{title}</h1><p>{sub}</p>'
         '</div>'
     )

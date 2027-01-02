@@ -52,7 +52,7 @@
                         <aside class="ka-auth-panel" aria-hidden="true">
                             <div class="ka-auth-shape"/>
                             <div class="ka-auth-copy">
-                                <div class="ka-auth-brand"><span class="ka-auth-brand-dot"/><t t-esc="ka_company_name"/></div>
+                                <div class="ka-auth-brand"><img class="ka-auth-brand-mark" src="/konnect_aura_ui/static/src/img/konnect-aura-symbol-on-dark.svg" alt=""/><t t-esc="ka_company_name"/></div>
                                 <t t-if="ka_mode == 'signup'">
                                     <h2>Hello, friend</h2>
                                     <p class="ka-auth-kicker">Create your account</p>

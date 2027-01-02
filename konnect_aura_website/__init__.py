@@ -15,7 +15,7 @@ def post_init_hook(cr, registry):
     About Us menus, and use the KA symbol as favicon."""
     env = api.Environment(cr, SUPERUSER_ID, {})
     home = env.ref('konnect_aura_website.page_home', raise_if_not_found=False)
-    with file_open('konnect_aura_website/static/src/img/ka_symbol.png', 'rb') as f:
+    with file_open('konnect_aura_website/static/src/img/konnect-aura-icon.png', 'rb') as f:
         favicon = base64.b64encode(f.read())
     for website in env['website'].search([]):
         values = {'favicon': favicon}

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo section (/odoo). The text is in controllers/odoo_content.py -->
+    <template id="odoo_cards_apps">
+        <div class="ka-journey">
+            <t t-foreach="list(apps.items())" t-as="a">
+                <a t-attf-href="/odoo/apps/#{a[0]}" class="ka-journey-card ka-tilt ka-reveal" t-attf-style="--ka-delay: #{(a_index % 4) * 80}ms">
+                    <i t-attf-class="fa fa-#{a[1][1]}"/>
+                    <h3 class="ka-h3" t-out="a[1][0]"/>
+                    <p t-out="a[1][4]"/>
+                    <span class="ka-link">View apps <i class="fa fa-long-arrow-right"/></span>
+                </a>
+            </t>
+        </div>
+    </template>
+
+    <template id="odoo_cards_services">
+        <div class="ka-journey">
+            <t t-foreach="list(services.items())" t-as="s">
+                <a t-attf-href="/odoo/services/#{s[0]}" class="ka-journey-card ka-tilt ka-reveal" t-attf-style="--ka-delay: #{(s_index % 4) * 80}ms">
+                    <i t-attf-class="fa fa-#{s[1][1]}"/>
+                    <h3 class="ka-h3" t-out="s[1][0]"/>
+                    <p t-out="s[1][3]"/>
+                    <span class="ka-link">Read more <i class="fa fa-long-arrow-right"/></span>
+                </a>
+            </t>
+        </div>
+    </template>
+
+    <template id="odoo_eight_steps">
+        <div class="ka-journey">
+            <t t-foreach="[('Initiation', 'Scope, owners and timeline.'), ('Planning and analysis', 'Workflows reviewed, fit and gaps listed.'), ('Configuration', 'Standard features first, extensions where justified.'), ('Training and testing', 'Key users test their own scenarios.'), ('Data migration', 'Data loaded and checked.'), ('Go-live', 'Launch with priority support.'), ('Closure', 'Handover and sign-off.'), ('Improvement', 'Next priorities planned together.')]" t-as="step">
+                <div class="ka-journey-card ka-reveal" t-attf-style="--ka-delay: #{(step_index % 4) * 80}ms">
+                    <span class="ka-journey-num" t-out="'%02d' % (step_index + 1)"/>
+                    <h3 class="ka-h3" t-out="step[0]"/>
+                    <p t-out="step[1]"/>
+                </div>
+            </t>
+        </div>
+    </template>
+
+    <template id="odoo_overview">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Odoo ERP Solutions and Services</t>
+            <div id="wrap" class="ka-page">
+                <t t-call="konnect_aura_website.ka_page_hero"><t t-set="ka_crumb">Odoo</t><t t-set="ka_title">One platform for</t><t t-set="ka_accent">your whole business.</t><t t-set="ka_sub">Odoo is a modular business platform you can adopt in stages. We plan it, set it up, connect it and stay to support it.</t><t t-set="ka_shots">crm_sales,accounting,inventory</t><t t-set="ka_stats" t-value="[('9', 'App families'), ('7', 'Services'), ('8', 'Delivery phases')]"/></t>
+                <section id="ka-next" class="ka-section" data-ka-section="Applications">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Applications</t><t t-set="ka_title">Start where it hurts, then extend.</t><t t-set="ka_lead">Every app shares one database, so information is entered once.</t></t>
+                        <t t-call="konnect_aura_website.odoo_cards_apps"/>
+                    </div>
+                </section>
+                <section class="ka-section ka-section-tint" data-ka-section="Editions">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Before you choose</t><t t-set="ka_title">Three decisions shape the project.</t></t>
+                        <div class="ka-why ka-values">
+                            <t t-foreach="[('balance-scale', 'Community or Enterprise', 'Community has no licence fee. Enterprise is licensed per user and adds apps and services.'), ('server', 'Hosting', 'Odoo Online, Odoo.sh or your own server. Custom modules limit the choice.'), ('code-fork', 'Standard or custom', 'Standard features are cheaper to keep. Custom work must earn its place.')]" t-as="d">
+                                <div class="ka-why-item ka-reveal"><i t-attf-class="fa fa-#{d[0]}"/><h3 class="ka-h3" t-out="d[1]"/><p t-out="d[2]"/></div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+                <section class="ka-section" data-ka-section="Services">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Services</t><t t-set="ka_title">From first advice to daily support.</t></t>
+                        <t t-call="konnect_aura_website.odoo_cards_services"/>
+                        <p class="text-center mt-5"><a href="/odoo/industries" class="ka-link">See Odoo by industry <i class="fa fa-long-arrow-right"/></a></p>
+                    </div>
+                </section>
+                <t t-call="konnect_aura_website.ka_cta"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="odoo_app">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="'Odoo %s Apps' % page['name']"/>
+            <div id="wrap" class="ka-page">
+                <t t-call="konnect_aura_website.ka_page_hero"><t t-set="ka_crumb" t-value="'Odoo %s' % page['name']"/><t t-set="ka_title" t-value="page['title']"/><t t-set="ka_accent" t-value="page['accent']"/><t t-set="ka_sub" t-value="page['summary']"/><t t-set="ka_shots" t-value="'%s,%s,%s' % (page['shot'], 'analytics', 'crm_sales' if page['shot'] != 'crm_sales' else 'accounting')"/><t t-set="ka_stats" t-value="False"/></t>
+                <section id="ka-next" class="ka-section" data-ka-section="Apps">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Applications</t><t t-set="ka_title" t-value="'Odoo %s apps we implement.' % page['name']"/><t t-set="ka_lead" t-value="page['about']"/></t>
+                        <div class="ka-journey">
+                            <t t-foreach="page['items']" t-as="item">
+                                <div class="ka-journey-card ka-reveal" t-attf-style="--ka-delay: #{(item_index % 4) * 80}ms">
+                                    <i t-attf-class="fa fa-#{item[0]}"/>
+                                    <h3 class="ka-h3" t-out="item[1].rstrip('*')"/>
+                                    <p t-out="item[2]"/>
+                                    <small t-if="item[1].endswith('*')" class="text-muted">Needs Odoo Enterprise</small>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+                <section class="ka-section ka-section-tint" data-ka-section="Decisions">
+                    <div class="container ka-split">
+                        <div><t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Plan first</t><t t-set="ka_title">What to decide before setup.</t></t></div>
+                        <ul class="ka-checks ka-checks-lg ka-reveal"><li t-foreach="page['decide']" t-as="d" t-out="d"/></ul>
+                    </div>
+                </section>
+                <section class="ka-section" data-ka-section="Questions">
+                    <div class="container ka-split">
+                        <div><t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">India</t><t t-set="ka_title">What businesses ask first.</t></t></div>
+                        <div class="ka-faq"><details t-foreach="page['questions']" t-as="q" class="ka-reveal"><summary t-out="q[0]"/><p t-out="q[1]"/></details></div>
+                    </div>
+                </section>
+                <section class="ka-section ka-section-tint" data-ka-section="Services">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Services</t><t t-set="ka_title" t-value="'How we help with %s.' % page['name']"/></t>
+                        <t t-call="konnect_aura_website.odoo_cards_services"/>
+                    </div>
+                </section>
+                <t t-call="konnect_aura_website.ka_cta"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="odoo_service">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="'Odoo %s' % page['name']"/>
+            <div id="wrap" class="ka-page">
+                <t t-call="konnect_aura_website.ka_page_hero"><t t-set="ka_crumb" t-value="'Odoo %s' % page['name']"/><t t-set="ka_title" t-value="'Odoo %s' % page['name'].lower()"/><t t-set="ka_accent" t-value="page['accent']"/><t t-set="ka_sub" t-value="page['summary']"/><t t-set="ka_shots">project,crm_sales,website</t><t t-set="ka_stats" t-value="False"/></t>
+                <section id="ka-next" class="ka-section" data-ka-section="About">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">How it works</t><t t-set="ka_title">What you get at each step.</t><t t-set="ka_lead" t-value="page['about']"/></t>
+                        <div class="ka-journey">
+                            <t t-foreach="page['steps']" t-as="step">
+                                <div class="ka-journey-card ka-reveal" t-attf-style="--ka-delay: #{(step_index % 4) * 80}ms">
+                                    <span class="ka-journey-num" t-out="'%02d' % (step_index + 1)"/>
+                                    <h3 class="ka-h3" t-out="step[0]"/>
+                                    <p t-out="step[1]"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+                <section class="ka-section ka-section-tint" data-ka-section="Effort">
+                    <div class="container ka-split">
+                        <div><t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Estimate</t><t t-set="ka_title">What changes time and cost.</t></t></div>
+                        <ul class="ka-checks ka-checks-lg ka-reveal"><li t-foreach="page['effort']" t-as="e" t-out="e"/></ul>
+                    </div>
+                </section>
+                <section class="ka-section" data-ka-section="Why">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Why us</t><t t-set="ka_title" t-value="'Why choose %s.' % website.company_id.name"/></t>
+                        <div class="ka-why ka-values">
+                            <t t-foreach="page['why']" t-as="w"><div class="ka-why-item ka-reveal"><i class="fa fa-check-circle"/><h3 class="ka-h3" t-out="w[0]"/><p t-out="w[1]"/></div></t>
+                        </div>
+                    </div>
+                </section>
+                <section class="ka-section ka-section-tint" data-ka-section="Applications">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Applications</t><t t-set="ka_title">Across every app family.</t></t>
+                        <t t-call="konnect_aura_website.odoo_cards_apps"/>
+                    </div>
+                </section>
+                <t t-call="konnect_aura_website.ka_cta"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="odoo_industries">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Odoo by Industry</t>
+            <div id="wrap" class="ka-page">
+                <t t-call="konnect_aura_website.ka_page_hero"><t t-set="ka_crumb">Odoo industries</t><t t-set="ka_title">Odoo set up for</t><t t-set="ka_accent">how your sector works.</t><t t-set="ka_sub">The same platform, configured around the documents, approvals and reports of your industry.</t><t t-set="ka_shots">manufacturing,point_of_sale,helpdesk</t><t t-set="ka_stats" t-value="False"/></t>
+                <section id="ka-next" class="ka-section" data-ka-section="Industries">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Sectors</t><t t-set="ka_title">Where each one usually starts.</t></t>
+                        <div class="ka-journey">
+                            <t t-foreach="industries" t-as="ind">
+                                <div class="ka-journey-card ka-reveal" t-attf-style="--ka-delay: #{(ind_index % 4) * 80}ms">
+                                    <i t-attf-class="fa fa-#{ind[0]}"/>
+                                    <h3 class="ka-h3" t-out="ind[1]"/>
+                                    <p t-out="ind[3]"/>
+                                    <small class="text-muted" t-out="ind[2]"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+                <section class="ka-section ka-section-tint" data-ka-section="Method">
+                    <div class="container">
+                        <t t-call="konnect_aura_website.ka_section_head"><t t-set="ka_label">Method</t><t t-set="ka_title">Eight phases, every project.</t></t>
+                        <t t-call="konnect_aura_website.odoo_eight_steps"/>
+                    </div>
+                </section>
+                <t t-call="konnect_aura_website.ka_cta"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- Top menu: Odoo -->
+    <record id="menu_odoo" model="website.menu">
+        <field name="name">Odoo</field>
+        <field name="url">/odoo</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">25</field>
+    </record>
+</odoo>

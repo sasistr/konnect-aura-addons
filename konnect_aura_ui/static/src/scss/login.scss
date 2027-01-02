@@ -1,14 +1,14 @@
 // Konnect Aura login, sign-up and reset pages (Odoo 15).
 // Everything is scoped under .ka-auth-body so website pages are not affected.
 
-$ka-blue: #1F5BC4;
-$ka-blue-2: #1A4FB0;
-$ka-blue-deep: #0E3488;
-$ka-ink: #101B33;
-$ka-muted: #6B7590;
-$ka-field: #EDF1F8;
+$ka-blue: #4B2A60;
+$ka-blue-2: #3A2149;
+$ka-blue-deep: #24122F;
+$ka-ink: #24122F;
+$ka-muted: #5D4D68;
+$ka-field: #F3F1F4;
 $ka-ease: cubic-bezier(0.7, 0, 0.2, 1);
-$ka-font: "Urbanist", "Segoe UI", Helvetica, Arial, sans-serif;
+$ka-font: "Times New Roman", "Liberation Serif", Times, serif;
 
 // Where the curved edge of the panel sits (an ellipse anchored on the panel's side)
 $ka-clip-left: ellipse(50% 88% at 0% 20%);
@@ -20,7 +20,7 @@ body.ka-auth-body {
     min-height: 100%;
     margin: 0;
     font-family: $ka-font;
-    background: radial-gradient(120% 90% at 20% 0%, #2B6AD8 0%, $ka-blue-2 38%, $ka-blue-deep 100%) fixed;
+    background: radial-gradient(120% 90% at 20% 0%, #8A5EA5 0%, $ka-blue-2 38%, $ka-blue-deep 100%) fixed;
     -webkit-font-smoothing: antialiased;
 
     #wrapwrap { background: transparent; min-height: 100vh; }
@@ -56,8 +56,8 @@ body.ka-auth-body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     border-radius: 26px;
-    background: #F6F8FC;
-    box-shadow: 0 50px 100px -30px rgba(5, 20, 60, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+    background: #F9F8FA;
+    box-shadow: 0 50px 100px -30px rgba(36, 18, 47, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
     overflow: hidden;
     isolation: isolate;
 }
@@ -79,7 +79,7 @@ body.ka-auth-body {
 .ka-auth-head {
     margin-bottom: 1.6rem;
     h1 { margin: 0 0 0.35rem; font: 700 2rem/1.1 $ka-font; letter-spacing: -0.02em; color: $ka-ink; }
-    p { margin: 0; font-size: 0.95rem; color: $ka-muted; }
+    p { margin: 0; font-size: 0.85rem; color: $ka-muted; }
 }
 
 .ka-auth {
@@ -99,9 +99,9 @@ body.ka-auth-body {
         background: $ka-field;
         color: $ka-ink;
         font: 500 0.98rem $ka-font;
-        box-shadow: inset 0 1px 2px rgba(16, 27, 51, 0.05);
+        box-shadow: inset 0 1px 2px rgba(37, 19, 48, 0.05);
         transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-        &::placeholder { color: #8A93AB; }
+        &::placeholder { color: #9E8AAB; }
         &:focus {
             background: #fff;
             border-color: rgba($ka-blue, 0.55);
@@ -120,7 +120,7 @@ body.ka-auth-body {
         left: 1.05rem;
         top: 1.55rem;
         transform: translateY(-50%);
-        color: #7D88A6;
+        color: #967DA6;
         font-size: 1rem;
         pointer-events: none;
     }
@@ -149,13 +149,13 @@ body.ka-auth-body {
         height: 3.1rem;
         border: 0;
         border-radius: 12px;
-        background: linear-gradient(180deg, #2A68D6, $ka-blue-2);
+        background: linear-gradient(180deg, #885CA4, $ka-blue-2);
         color: #fff;
         font: 700 1rem $ka-font;
         letter-spacing: 0.01em;
-        box-shadow: 0 14px 28px -12px rgba(26, 79, 176, 0.75), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+        box-shadow: 0 14px 28px -12px rgba(80, 41, 105, 0.75), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
         transition: transform 0.2s, box-shadow 0.2s;
-        &:hover { transform: translateY(-1px); box-shadow: 0 18px 32px -12px rgba(26, 79, 176, 0.85); }
+        &:hover { transform: translateY(-1px); box-shadow: 0 18px 32px -12px rgba(80, 41, 105, 0.85); }
         &:active { transform: none; }
     }
     .btn-link { color: $ka-blue; }
@@ -163,7 +163,7 @@ body.ka-auth-body {
     // Other sign-in providers (OAuth) as outlined buttons
     .o_login_auth .list-group { margin-top: 1rem; gap: 0.5rem; }
     .o_login_auth .list-group-item {
-        border: 1.5px solid #D6DDEA !important;
+        border: 1.5px solid #E1DDE3 !important;
         border-radius: 12px !important;
         background: #fff;
         color: $ka-ink;
@@ -186,7 +186,7 @@ body.ka-auth-body {
     gap: 1.25rem;
     margin-top: 2rem;
     font-size: 0.78rem;
-    a { color: #98A1B8; &:hover { color: $ka-blue; } }
+    a { color: #AC98B8; &:hover { color: $ka-blue; } }
 }
 
 // ---------------------------------------------------------------- curved blue panel
@@ -201,7 +201,7 @@ body.ka-auth-body {
     inset: 0;
     background:
         radial-gradient(60% 50% at 20% 10%, rgba(255, 255, 255, 0.14), transparent 70%),
-        linear-gradient(160deg, #2C6BD9 0%, $ka-blue 45%, $ka-blue-2 100%);
+        linear-gradient(160deg, #8B60A5 0%, $ka-blue 45%, $ka-blue-2 100%);
     clip-path: $ka-clip-left;
     transition: clip-path 0.95s $ka-ease;
 }
@@ -239,23 +239,17 @@ body.ka-auth-body {
     font: 700 1.05rem $ka-font;
     color: #fff;
 }
-.ka-auth-brand-dot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 32% 30%, #fff 0%, #CFE0FF 35%, #8DB3F5 70%, #6A97E6 100%);
-    box-shadow: 0 4px 10px rgba(5, 20, 60, 0.35);
-}
+.ka-auth-brand-mark { width: 30px; height: 30px; }
 
 // ---------------------------------------------------------------- 3D spheres
 .ka-sphere {
     position: absolute;
     border-radius: 50%;
-    background: radial-gradient(circle at 32% 26%, #A9C6FF 0%, #5A90EE 18%, #2F6BD8 42%, #1D52BE 68%, #143F99 100%);
+    background: radial-gradient(circle at 32% 26%, #D7C8E0 0%, #AA8BBD 18%, #8C61A6 42%, #572C72 68%, #45235A 100%);
     box-shadow:
-        inset -18px -24px 46px rgba(8, 28, 90, 0.5),
+        inset -18px -24px 46px rgba(39, 20, 51, 0.5),
         inset 12px 14px 30px rgba(255, 255, 255, 0.16),
-        24px 34px 60px -10px rgba(10, 34, 100, 0.45);
+        24px 34px 60px -10px rgba(44, 22, 57, 0.45);
     transform: translate3d(calc(var(--ka-mx, 0) * var(--ka-d, 20) * 1px), calc(var(--ka-my, 0) * var(--ka-d, 20) * 1px), 0);
     transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
     animation: ka-sphere-bob 7s ease-in-out infinite;

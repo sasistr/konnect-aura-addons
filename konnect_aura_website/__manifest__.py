@@ -22,11 +22,14 @@
         'views/bot_templates.xml',
         'views/footer_templates.xml',
         'views/contact_templates.xml',
+        'views/odoo_templates.xml',
     ],
     'assets': {
         'web.assets_frontend': [
             'konnect_aura_website/static/src/scss/aura.scss',
             'konnect_aura_website/static/src/js/aura.js',
+            'konnect_aura_website/static/src/scss/polish.scss',
+            'konnect_aura_website/static/src/js/polish.js',
         ],
     },
     'post_init_hook': 'post_init_hook',

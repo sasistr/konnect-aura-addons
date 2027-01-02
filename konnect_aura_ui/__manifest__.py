@@ -5,7 +5,7 @@
     'description': """
         * Login, sign-up and reset-password pages redesigned: a curved blue panel with
           3D spheres beside the form, which sweeps across when switching between pages.
-        * Urbanist font for the login pages and the whole backend.
+        * Sora font (the logo typeface) for the login pages and the whole backend.
         * Full backend theme: blue top bar, full-screen app launcher with app icons, rounded
           control panel, lists, kanban, forms, status bar, chatter, settings and dialogs.
         * Database manager and selector pages in the same design.
@@ -36,6 +36,9 @@
             'konnect_aura_ui/static/src/scss/backend.scss',
             # app icons in the launcher and the tab title, added at run time (no template changes)
             'konnect_aura_ui/static/src/js/backend.js',
+        ],
+        'web.report_assets_common': [
+            'konnect_aura_ui/static/src/scss/report.scss',
         ],
         'web.assets_frontend': [
             'konnect_aura_ui/static/src/scss/fonts.scss',
