@@ -1,0 +1,144 @@
+// Polish layer: extra colour, hover effects and small animations on top of aura.scss.
+// Remove this file and js/polish.js from the manifest to undo it.
+
+// Logo orange and plum, extended with coral pink, violet and amber
+$kap-orange: #F26A1B;
+$kap-amber: #F7A823;
+$kap-pink: #E8467C;
+$kap-violet: #8B4FD8;
+$kap-flow: linear-gradient(90deg, $kap-amber, $kap-orange, $kap-pink, $kap-violet, $kap-pink, $kap-orange, $kap-amber);
+
+@keyframes kap-flow { to { background-position: 300% 50%; } }
+@keyframes kap-draw { from { width: 0; } }
+@keyframes kap-shine { from { left: -60%; } to { left: 130%; } }
+
+// ---------- Headings ----------
+.ka-page .ka-h1 em,
+.ka-page .ka-h1 em .ka-w,
+.ka-page .ka-grad,
+.ka-page .ka-grad .ka-w,
+.ka-footer .ka-foot-title em {
+    background-image: linear-gradient(90deg, #FFC45C, #FF8A3D, #FF6FA0, #C08BFF, #FF6FA0, #FF8A3D, #FFC45C);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: kap-flow 9s linear infinite;
+}
+.ka-page .ka-h2::after {
+    content: "";
+    display: block;
+    width: 5rem;
+    height: 4px;
+    margin-top: 1rem;
+    border-radius: 4px;
+    background: $kap-flow;
+    background-size: 300% 100%;
+    animation: kap-flow 7s linear infinite;
+}
+.ka-page .is-in .ka-h2::after, .ka-page .ka-h2.is-in::after { animation: kap-draw 1.1s 0.25s cubic-bezier(0.22, 1, 0.36, 1) backwards, kap-flow 7s linear infinite; }
+.ka-page .ka-head-center .ka-h2 {
+    max-width: 28ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-wrap: balance;
+    &::after { margin-left: auto; margin-right: auto; }
+}
+
+// ---------- Buttons ----------
+.ka-page .ka-btn { position: relative; overflow: hidden; }
+.ka-page .ka-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    pointer-events: none;
+}
+.ka-page .ka-btn:hover::after { animation: kap-shine 0.8s ease; }
+.ka-page .ka-btn-primary {
+    background: linear-gradient(100deg, #E85A0C, $kap-orange, #D93A6E, $kap-orange, #E85A0C);
+    background-size: 250% 100%;
+    animation: kap-flow 8s linear infinite;
+    &:hover { background: linear-gradient(100deg, #E85A0C, $kap-orange, #D93A6E, $kap-orange, #E85A0C); background-size: 250% 100%; }
+}
+.ka-progress { height: 3px; background: linear-gradient(90deg, $kap-amber, $kap-orange, $kap-pink, $kap-violet); }
+
+// ---------- Section colour ----------
+.ka-page .ka-section:not(.ka-section-dark) {
+    background-image:
+        radial-gradient(42rem 30rem at 0% 0%, rgba($kap-violet, 0.09), transparent 70%),
+        radial-gradient(38rem 28rem at 100% 35%, rgba($kap-pink, 0.08), transparent 70%),
+        radial-gradient(36rem 26rem at 15% 100%, rgba($kap-amber, 0.09), transparent 70%);
+}
+.ka-page .ka-section-dark, .ka-page .ka-tech {
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, $kap-amber, $kap-orange, $kap-pink, $kap-violet) 1;
+}
+.ka-page .ka-pill {
+    background: linear-gradient(100deg, rgba($kap-orange, 0.13), rgba($kap-pink, 0.11), rgba($kap-violet, 0.11));
+    color: #B8420A;
+    i { background: linear-gradient(135deg, $kap-orange, $kap-pink); }
+}
+.ka-page .ka-section-dark .ka-pill, .ka-page .ka-pill-light { color: #fff; }
+
+// ---------- Cards: each takes its own accent ----------
+$kap-cards: '.ka-journey-card', '.ka-tile', '.ka-why-item', '.ka-project', '.ka-mv-item', '.ka-contact-card';
+@each $card in $kap-cards {
+    .ka-page #{$card} {
+        --kap: #{$kap-orange};
+        transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s, border-color 0.45s, opacity 0.8s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        &:hover {
+            translate: 0 -8px;
+            border-color: var(--kap);
+            box-shadow: inset 0 4px 0 var(--kap), 0 28px 50px -26px var(--kap) !important;
+        }
+    }
+}
+@each $card in $kap-cards {
+    .ka-page #{$card}:nth-child(4n+2) { --kap: #{$kap-pink}; }
+    .ka-page #{$card}:nth-child(4n+3) { --kap: #{$kap-violet}; }
+    .ka-page #{$card}:nth-child(4n) { --kap: #{$kap-amber}; }
+}
+.ka-page .ka-journey-card > i, .ka-page .ka-why-item i, .ka-page .ka-journey-card .ka-link { color: var(--kap) !important; }
+.ka-page .ka-journey-card > i, .ka-page .ka-why-item > i { transition: scale 0.4s, rotate 0.4s; }
+.ka-page .ka-journey-card:hover > i, .ka-page .ka-why-item:hover > i { scale: 1.25; rotate: -8deg; }
+.ka-page .ka-tile:not(.ka-tile-dark) .ka-tile-icon {
+    background: linear-gradient(135deg, var(--kap), $kap-orange);
+    color: #fff;
+    transition: rotate 0.4s, scale 0.4s;
+}
+.ka-page .ka-tile:hover .ka-tile-icon { rotate: -10deg; scale: 1.12; }
+
+// ---------- Lists ----------
+.ka-page .ka-ind {
+    background-image: linear-gradient(90deg, rgba($kap-orange, 0.22), rgba($kap-pink, 0.14), rgba($kap-violet, 0.06));
+    background-repeat: no-repeat;
+    background-size: 0 100%;
+    transition: background-size 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s, transform 0.8s;
+    &:hover { background-size: 100% 100%; }
+}
+.ka-page .ka-tstep-dot { background-color: $kap-orange; box-shadow: 0 0 0 5px rgba($kap-pink, 0.22); }
+
+// ---------- Footer ----------
+.ka-footer { border-top: 3px solid transparent; border-image: linear-gradient(90deg, $kap-amber, $kap-orange, $kap-pink, $kap-violet) 1; }
+.ka-footer .ka-foot-col a { transition: translate 0.3s, color 0.3s; }
+.ka-footer .ka-foot-col a:hover { translate: 5px 0; color: #FF9A52; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ka-page *, .ka-page *::after, .ka-footer * { animation: none !important; }
+}
+
+// Centred apps-ring heading: balanced lines, accent bar in the middle
+.ka-page .ka-ringsec .ka-h2 {
+    max-width: 28ch;
+    margin-left: auto;
+    margin-right: auto;
+    text-wrap: balance;
+    &::after { margin-left: auto; margin-right: auto; }
+}
+// Amber is too pale for small text on white
+.ka-page .ka-journey-card:nth-child(4n) .ka-link { color: #A86600 !important; }

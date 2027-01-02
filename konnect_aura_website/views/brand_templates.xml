@@ -1,33 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- KA monogram: the K's upper arm is also the A's left stroke; the dot is the A's crossbar -->
+    <!-- Konnect Aura symbol (from the logo pack): three shards forming a K, the upper one orange -->
     <template id="ka_symbol" name="Konnect Aura Symbol">
-        <svg t-attf-class="ka-symbol #{ka_symbol_class or ''}" viewBox="0 0 120 100" role="img"
+        <svg t-attf-class="ka-symbol #{ka_symbol_class or ''}" viewBox="0 0 100 100" role="img"
              t-att-aria-label="website.company_id.name">
-            <g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 12 L18 88"/>
-                <path d="M18 60 L60 12 L102 88"/>
-                <path d="M36 40 L60 88"/>
-            </g>
-            <circle class="ka-symbol-dot" cx="70" cy="66" r="8"/>
+            <path fill="currentColor" d="M0 0 27.55 37.45 0 100ZM16.4 62.9 52.45 52.45 100 100Z"/>
+            <path class="ka-symbol-dot" d="M27.55 37.45 100 0 52.45 52.45Z"/>
         </svg>
     </template>
 
-    <!-- Company name from res.company; the last word is shown in the accent colour (Konnect *Aura*) -->
+    <!-- Company name from res.company, in the logo typeface -->
     <template id="ka_wordmark" name="Konnect Aura Wordmark">
-        <t t-set="ka_name_parts" t-value="(website.company_id.name or '').rsplit(' ', 1)"/>
-        <span class="ka-wordmark">
-            <span class="ka-wordmark-strong" t-out="ka_name_parts[0]"/>
-            <t t-if="len(ka_name_parts) &gt; 1">
-                <span class="ka-wordmark-light" t-out="ka_name_parts[1]"/>
-            </t>
-        </span>
+        <span class="ka-wordmark" t-out="website.company_id.name"/>
     </template>
 
+    <!-- Horizontal logo: symbol + name -->
     <template id="ka_logo" name="Konnect Aura Logo">
-        <!-- The symbol sits in a glowing tile with an orbiting aura: the brand mark always stands out. -->
         <span class="ka-logo">
-            <span class="ka-brand-tile"><t t-call="konnect_aura_website.ka_symbol"/></span>
+            <t t-call="konnect_aura_website.ka_symbol"/>
             <t t-call="konnect_aura_website.ka_wordmark"/>
         </span>
     </template>

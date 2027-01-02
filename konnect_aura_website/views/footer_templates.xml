@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Konnect Aura footer: brand-symbol CTA, link columns, giant serif wordmark.
+    <!-- Konnect Aura footer: brand-symbol CTA, link columns, giant wordmark.
          Company details (name, email, phone, address, social links) come from res.company. -->
     <template id="ka_footer" inherit_id="website.layout" name="Konnect Aura Footer" priority="90">
         <xpath expr="//div[@id='footer']" position="replace">
@@ -35,7 +35,7 @@
                 <section class="container ka-foot-main">
                     <div class="ka-foot-brand">
                         <a href="/" class="ka-foot-logo">
-                            <span class="ka-brand-tile"><t t-call="konnect_aura_website.ka_symbol"/></span>
+                            <t t-call="konnect_aura_website.ka_symbol"/>
                             <t t-call="konnect_aura_website.ka_wordmark"/>
                         </a>
                         <p>Connecting ideas, building technology. ERP, websites, mobile apps and custom software, designed, built and supported by one team.</p>
@@ -75,7 +75,7 @@
                     </div>
                 </section>
 
-                <!-- 3. Giant serif wordmark -->
+                <!-- 3. Giant wordmark -->
                 <div class="ka-foot-word" aria-hidden="true">
                     <div class="container"><span t-out="ka_co.name"/></div>
                 </div>

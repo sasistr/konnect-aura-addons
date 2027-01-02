@@ -3,9 +3,9 @@
 //  2. Light animated background: only with Settings > Hue Backend Theme > Animated home
 //     background (home_background.js then puts .hue_animated_home on <html>).
 
-$hue-ink: #1F2A44;
-$hue-muted: #5B6680;
-$hue-blue: #2F5BD3;
+$hue-ink: #271631;
+$hue-muted: #52425C;
+$hue-blue: #895EA4;
 $hue-orange: #F2994A;
 
 // ---------------------------------------------------------------- 1. app tiles (always)
@@ -28,7 +28,7 @@ $hue-orange: #F2994A;
             margin: 0 !important;
             border-radius: 16px !important;
             object-fit: cover;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+            box-shadow: 0 6px 16px rgba(31, 16, 41, 0.18);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         // the bundled Odoo 20 icons are drawn without a background: give them a white tile
@@ -39,7 +39,7 @@ $hue-orange: #F2994A;
         }
         &:hover img {
             transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
+            box-shadow: 0 10px 22px rgba(31, 16, 41, 0.22);
         }
         .a_app_menu_title {
             display: block;
@@ -69,7 +69,7 @@ html.hue_animated_home .fullscreen-menu {
     background:
         radial-gradient(60% 55% at 85% 0%, rgba($hue-blue, 0.08), transparent 70%),
         radial-gradient(45% 45% at 0% 100%, rgba($hue-orange, 0.07), transparent 70%),
-        linear-gradient(165deg, #F8FAFE 0%, #F0F4FC 50%, #E8EEF9 100%) !important;
+        linear-gradient(165deg, #FBFAFC 0%, #F6F4F8 50%, #F1EEF3 100%) !important;
     border: 0 !important;
     border-radius: 0 !important;
 
@@ -81,30 +81,20 @@ html.hue_animated_home .fullscreen-menu {
         z-index: -1;
         pointer-events: none;
         overflow: hidden;
-        > .hue_home_fluid {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: block;
-            opacity: 0;
-            transition: opacity 1.2s ease;
-            &.is-on { opacity: 1; }
-        }
     }
 
     .search-input .input-group {
         border-radius: 12px;
         overflow: hidden;
         background: rgba(255, 255, 255, 0.85);
-        border: 1px solid rgba(15, 23, 42, 0.1);
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        border: 1px solid rgba(31, 16, 41, 0.1);
+        box-shadow: 0 8px 24px rgba(31, 16, 41, 0.06);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
         &:focus-within {
             border-color: rgba($hue-blue, 0.55);
-            box-shadow: 0 0 0 3px rgba($hue-blue, 0.12), 0 8px 24px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 0 0 3px rgba($hue-blue, 0.12), 0 8px 24px rgba(31, 16, 41, 0.06);
         }
         .input-group-text,
         .form-control {
@@ -144,7 +134,7 @@ html.hue_animated_home .fullscreen-menu {
         &:hover,
         &:focus {
             background: rgba(255, 255, 255, 0.75) !important;
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1), inset 0 0 0 1px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 12px 30px rgba(31, 16, 41, 0.1), inset 0 0 0 1px rgba(31, 16, 41, 0.05);
         }
         .a_app_menu_title {
             color: $hue-ink !important;

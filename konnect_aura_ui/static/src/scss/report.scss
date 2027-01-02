@@ -1,0 +1,3 @@
+// Times New Roman for PDF and HTML reports (Liberation Serif has the same metrics)
+body.o_body_html, body.container, .o_report_layout_standard, .header, .footer, .article,
+[class*="o_company_"][class*="_layout"] { font-family: "Times New Roman", "Liberation Serif", Times, serif !important; }
